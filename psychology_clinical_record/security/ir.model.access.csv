@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_record_therapist,record therapist,model_psychology_record,psychology_base.group_therapist,1,1,1,0
+access_note_therapist,note therapist,model_psychology_note,psychology_base.group_therapist,1,1,1,0
+access_document_therapist,document therapist,model_psychology_document,psychology_base.group_therapist,1,1,1,0
+access_log_manager,access log manager,model_psychology_access_log,psychology_base.group_manager,1,0,0,0

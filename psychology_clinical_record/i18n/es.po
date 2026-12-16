@@ -1,0 +1,347 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* psychology_clinical_record
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 01:00+0000\n"
+"PO-Revision-Date: 2026-12-16 01:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: psychology_clinical_record
+#. odoo-python
+#: code:addons/psychology_clinical_record/models/psychology_document.py:0
+msgid "A document cannot be replaced. Add a new one."
+msgstr "Un documento no se puede reemplazar. Agrega uno nuevo."
+
+#. module: psychology_clinical_record
+#. odoo-python
+#: code:addons/psychology_clinical_record/models/psychology_record.py:0
+msgid "A record cannot be moved to another patient."
+msgstr "Un expediente no se puede mover a otro paciente."
+
+#. module: psychology_clinical_record
+#. odoo-python
+#: code:addons/psychology_clinical_record/models/psychology_note.py:0
+msgid "A signed note cannot be changed. Add a correction."
+msgstr "Una nota firmada no se puede modificar. Agrega una corrección."
+
+#. module: psychology_clinical_record
+#: model_terms:ir.ui.view,arch_db:psychology_clinical_record.psychology_note_view_form
+msgid "A signed note cannot be changed. Sign it?"
+msgstr "Una nota firmada no se puede modificar. ¿Firmar?"
+
+#. module: psychology_clinical_record
+#: model:ir.actions.act_window,name:psychology_clinical_record.psychology_access_log_action
+#: model:ir.ui.menu,name:psychology_clinical_record.menu_psychology_access_log
+msgid "Access Log"
+msgstr "Bitácora de accesos"
+
+#. module: psychology_clinical_record
+#: model_terms:ir.ui.view,arch_db:psychology_clinical_record.psychology_note_view_form
+msgid "Add Correction"
+msgstr "Agregar corrección"
+
+#. module: psychology_clinical_record
+#: model:ir.model,name:psychology_clinical_record.model_ir_attachment
+msgid "Attachment"
+msgstr ""
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_note__author_id
+msgid "Author"
+msgstr "Autor"
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_record__history
+msgid "Background"
+msgstr "Antecedentes"
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields.selection,name:psychology_clinical_record.selection__psychology_access_log__operation__write
+msgid "Change"
+msgstr "Cambio"
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_access_log__changed_fields
+msgid "Changed Fields"
+msgstr "Campos modificados"
+
+#. module: psychology_clinical_record
+#: model:ir.model,name:psychology_clinical_record.model_psychology_access_log
+msgid "Clinical Access Log"
+msgstr "Bitácora de acceso clínico"
+
+#. module: psychology_clinical_record
+#: model:ir.model,name:psychology_clinical_record.model_psychology_document
+msgid "Clinical Document"
+msgstr "Documento clínico"
+
+#. module: psychology_clinical_record
+#: model:ir.model,name:psychology_clinical_record.model_psychology_record
+msgid "Clinical Record"
+msgstr "Expediente clínico"
+
+#. module: psychology_clinical_record
+#: model:ir.actions.act_window,name:psychology_clinical_record.psychology_record_action
+#: model:ir.ui.menu,name:psychology_clinical_record.menu_psychology_record
+msgid "Clinical Records"
+msgstr "Expedientes clínicos"
+
+#. module: psychology_clinical_record
+#. odoo-python
+#: code:addons/psychology_clinical_record/models/ir_attachment.py:0
+#: code:addons/psychology_clinical_record/models/psychology_audit_mixin.py:0
+msgid "Clinical information cannot be deleted."
+msgstr "La información clínica no se puede borrar."
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_record__consultation_reason
+msgid "Consultation Reason"
+msgstr "Motivo de consulta"
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_note__content
+msgid "Content"
+msgstr "Contenido"
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_note__amends_id
+msgid "Corrects"
+msgstr "Corrige"
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields.selection,name:psychology_clinical_record.selection__psychology_access_log__operation__create
+msgid "Create"
+msgstr "Creación"
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_access_log__create_uid
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_document__create_uid
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_note__create_uid
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_record__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_access_log__create_date
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_document__create_date
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_note__create_date
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_record__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_note__date
+msgid "Date"
+msgstr "Fecha"
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_record__diagnosis
+msgid "Diagnosis"
+msgstr "Diagnóstico"
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_access_log__display_name
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_audit_mixin__display_name
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_document__display_name
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_note__display_name
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_patient__display_name
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_record__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_record__document_ids
+#: model_terms:ir.ui.view,arch_db:psychology_clinical_record.psychology_record_view_form
+msgid "Documents"
+msgstr "Documentos"
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields.selection,name:psychology_clinical_record.selection__psychology_note__state__draft
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_document__file
+msgid "File"
+msgstr "Archivo"
+
+#. module: psychology_clinical_record
+#: model_terms:ir.ui.view,arch_db:psychology_clinical_record.psychology_record_view_form
+msgid "History"
+msgstr "Historia"
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_ir_attachment__id
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_access_log__id
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_audit_mixin__id
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_document__id
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_note__id
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_patient__id
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_record__id
+msgid "ID"
+msgstr ""
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_access_log__write_uid
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_document__write_uid
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_note__write_uid
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_record__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_access_log__write_date
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_document__write_date
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_note__write_date
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_record__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_access_log__res_model
+msgid "Model"
+msgstr "Modelo"
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_document__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_record__note_ids
+#: model_terms:ir.ui.view,arch_db:psychology_clinical_record.psychology_record_view_form
+msgid "Notes"
+msgstr "Notas"
+
+#. module: psychology_clinical_record
+#. odoo-python
+#: code:addons/psychology_clinical_record/models/psychology_note.py:0
+msgid "Only a signed note of this record can be corrected."
+msgstr "Solo se puede corregir una nota firmada de este expediente."
+
+#. module: psychology_clinical_record
+#. odoo-python
+#: code:addons/psychology_clinical_record/models/psychology_note.py:0
+msgid "Only the author can change this note."
+msgstr "Solo quien escribió la nota puede modificarla."
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_access_log__operation
+msgid "Operation"
+msgstr "Operación"
+
+#. module: psychology_clinical_record
+#: model:ir.model,name:psychology_clinical_record.model_psychology_patient
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_access_log__patient_id
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_document__patient_id
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_note__patient_id
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_record__patient_id
+msgid "Patient"
+msgstr "Paciente"
+
+#. module: psychology_clinical_record
+#: model:ir.model,name:psychology_clinical_record.model_psychology_audit_mixin
+msgid "Psychology Audit Mixin"
+msgstr ""
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields.selection,name:psychology_clinical_record.selection__psychology_access_log__operation__read
+msgid "Read"
+msgstr "Lectura"
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_document__record_id
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_note__record_id
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_patient__record_ids
+msgid "Record"
+msgstr "Expediente"
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_access_log__res_id
+msgid "Record ID"
+msgstr "ID del registro"
+
+#. module: psychology_clinical_record
+#: model:ir.model,name:psychology_clinical_record.model_psychology_note
+msgid "Session Note"
+msgstr "Nota de sesión"
+
+#. module: psychology_clinical_record
+#: model_terms:ir.ui.view,arch_db:psychology_clinical_record.psychology_note_view_form
+msgid "Session note"
+msgstr "Nota de sesión"
+
+#. module: psychology_clinical_record
+#: model_terms:ir.ui.view,arch_db:psychology_clinical_record.psychology_note_view_form
+msgid "Sign"
+msgstr "Firmar"
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields.selection,name:psychology_clinical_record.selection__psychology_access_log__operation__sign
+msgid "Signature"
+msgstr "Firma"
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields.selection,name:psychology_clinical_record.selection__psychology_note__state__signed
+msgid "Signed"
+msgstr "Firmada"
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_note__signed_date
+msgid "Signed on"
+msgstr "Firmada el"
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_note__state
+msgid "State"
+msgstr "Estado"
+
+#. module: psychology_clinical_record
+#. odoo-python
+#: code:addons/psychology_clinical_record/models/psychology_access_log.py:0
+msgid "The access log cannot be changed."
+msgstr "La bitácora no se puede modificar."
+
+#. module: psychology_clinical_record
+#. odoo-python
+#: code:addons/psychology_clinical_record/models/psychology_access_log.py:0
+msgid "The access log cannot be deleted."
+msgstr "La bitácora no se puede borrar."
+
+#. module: psychology_clinical_record
+#: model:ir.model.constraint,message:psychology_clinical_record.constraint_psychology_record_patient_unique
+msgid "This patient already has a clinical record."
+msgstr "Este paciente ya tiene un expediente clínico."
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_record__treatment_goals
+msgid "Treatment Goals"
+msgstr "Objetivos del tratamiento"
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_record__treatment_plan
+#: model_terms:ir.ui.view,arch_db:psychology_clinical_record.psychology_record_view_form
+msgid "Treatment Plan"
+msgstr "Plan terapéutico"
+
+#. module: psychology_clinical_record
+#. odoo-python
+#: code:addons/psychology_clinical_record/models/psychology_note.py:0
+msgid "Use the Sign button to sign a note."
+msgstr "Usa el botón Firmar para firmar una nota."
+
+#. module: psychology_clinical_record
+#: model:ir.model.fields,field_description:psychology_clinical_record.field_psychology_access_log__user_id
+msgid "User"
+msgstr "Usuario"
