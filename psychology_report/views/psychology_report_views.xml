@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="psychology_appointment_report_view_search" model="ir.ui.view">
+        <field name="name">psychology.appointment.report.search</field>
+        <field name="model">psychology.appointment.report</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="therapist_id" />
+                <field name="room_id" />
+                <filter string="Date" name="filter_date" date="date" />
+                <group>
+                    <filter string="Therapist" name="group_therapist" context="{'group_by': 'therapist_id'}" />
+                    <filter string="Room" name="group_room" context="{'group_by': 'room_id'}" />
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}" />
+                    <filter string="Month" name="group_month" context="{'group_by': 'date:month'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="occupancy_view_pivot" model="ir.ui.view">
+        <field name="name">psychology.appointment.report.pivot.occupancy</field>
+        <field name="model">psychology.appointment.report</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="therapist_id" type="row" />
+                <field name="date" type="col" interval="month" />
+                <field name="occupied_hours" type="measure" widget="float_time" />
+                <field name="appointments" type="measure" />
+            </pivot>
+        </field>
+    </record>
+
+    <record id="occupancy_view_graph" model="ir.ui.view">
+        <field name="name">psychology.appointment.report.graph.occupancy</field>
+        <field name="model">psychology.appointment.report</field>
+        <field name="arch" type="xml">
+            <graph type="bar">
+                <field name="date" interval="week" />
+                <field name="therapist_id" />
+                <field name="occupied_hours" type="measure" />
+            </graph>
+        </field>
+    </record>
+
+    <record id="attendance_view_pivot" model="ir.ui.view">
+        <field name="name">psychology.appointment.report.pivot.attendance</field>
+        <field name="model">psychology.appointment.report</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="therapist_id" type="row" />
+                <field name="attended" type="measure" />
+                <field name="no_shows" type="measure" />
+                <field name="no_show_rate" type="measure" />
+                <field name="cancellations" type="measure" />
+                <field name="late_cancellations" type="measure" />
+            </pivot>
+        </field>
+    </record>
+
+    <record id="attendance_view_graph" model="ir.ui.view">
+        <field name="name">psychology.appointment.report.graph.attendance</field>
+        <field name="model">psychology.appointment.report</field>
+        <field name="arch" type="xml">
+            <graph type="line">
+                <field name="date" interval="month" />
+                <field name="no_show_rate" type="measure" />
+            </graph>
+        </field>
+    </record>
+
+    <record id="occupancy_action" model="ir.actions.act_window">
+        <field name="name">Occupancy</field>
+        <field name="res_model">psychology.appointment.report</field>
+        <field name="view_mode">pivot,graph</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('occupancy_view_pivot')}),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('occupancy_view_graph')})]" />
+    </record>
+
+    <record id="attendance_action" model="ir.actions.act_window">
+        <field name="name">No-shows</field>
+        <field name="res_model">psychology.appointment.report</field>
+        <field name="view_mode">pivot,graph</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('attendance_view_pivot')}),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('attendance_view_graph')})]" />
+    </record>
+
+    <!-- Income is what was invoiced: Odoo's invoice analysis, only for therapy. -->
+    <record id="income_action" model="ir.actions.act_window">
+        <field name="name">Income</field>
+        <field name="res_model">account.invoice.report</field>
+        <field name="view_mode">pivot,graph</field>
+        <field name="domain" eval="[
+            ('product_id', 'in', [ref('psychology_billing.product_session'), ref('psychology_billing.product_package')]),
+            ('move_type', 'in', ['out_invoice', 'out_refund']),
+            ('state', '=', 'posted'),
+        ]" />
+        <field name="context">{'group_by': ['invoice_date:month', 'product_id']}</field>
+    </record>
+
+    <menuitem
+        id="menu_psychology_report"
+        name="Reports"
+        parent="psychology_base.menu_psychology_root"
+        groups="psychology_base.group_manager"
+        sequence="45"
+    />
+    <menuitem id="menu_psychology_report_occupancy" parent="menu_psychology_report" action="occupancy_action" sequence="10" />
+    <menuitem id="menu_psychology_report_income" parent="menu_psychology_report" action="income_action" sequence="20" />
+    <menuitem id="menu_psychology_report_attendance" parent="menu_psychology_report" action="attendance_action" sequence="30" />
+</odoo>
