@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <!-- No patient name nor anything clinical: others may read the message. -->
+    <record id="mail_template_reminder" model="mail.template">
+        <field name="name">Appointment reminder</field>
+        <field name="model_id" ref="psychology_appointment.model_psychology_appointment" />
+        <field name="subject">Appointment reminder</field>
+        <field name="email_from">{{ object.company_id.email_formatted or user.email_formatted }}</field>
+        <field name="lang">{{ object._reminder_lang() }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+<div>
+    <t t-set="when" t-value="object._reminder_when(object._reminder_lang())" />
+    <p>Hello,</p>
+    <p>This is a reminder of your appointment on <strong t-out="when[0]" /> at <strong t-out="when[1]" />.</p>
+    <p>If you cannot attend, please let us know at least 24 hours in advance.</p>
+    <p t-out="object.company_id.name" />
+</div>
+        </field>
+    </record>
+
+    <record id="ir_cron_reminders" model="ir.cron">
+        <field name="name">Psychology: appointment reminders</field>
+        <field name="model_id" ref="psychology_appointment.model_psychology_appointment" />
+        <field name="state">code</field>
+        <field name="code">model._cron_send_reminders()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+    </record>
+</odoo>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="psychology_patient_view_form" model="ir.ui.view">
+        <field name="name">psychology.patient.form.reminder</field>
+        <field name="model">psychology.patient</field>
+        <field name="inherit_id" ref="psychology_base.psychology_patient_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='practice']" position="inside">
+                <field name="reminder_email" groups="psychology_base.group_reception" />
+                <field name="reminder_whatsapp" groups="psychology_base.group_reception" />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="psychology_appointment_view_form" model="ir.ui.view">
+        <field name="name">psychology.appointment.form.reminder</field>
+        <field name="model">psychology.appointment</field>
+        <field name="inherit_id" ref="psychology_appointment.psychology_appointment_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='state']" position="before">
+                <button
+                    name="action_send_reminder"
+                    type="object"
+                    string="Send Reminder"
+                    groups="psychology_base.group_reception"
+                    invisible="not id or state not in ('scheduled', 'confirmed')"
+                />
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <group string="Reminders" groups="psychology_base.group_reception">
+                    <field name="reminder_ids" nolabel="1" colspan="2">
+                        <list>
+                            <field name="date" />
+                            <field name="channel" />
+                            <field name="state" widget="badge" />
+                            <field name="error" />
+                        </list>
+                    </field>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="psychology_reminder_view_list" model="ir.ui.view">
+        <field name="name">psychology.reminder.list</field>
+        <field name="model">psychology.reminder</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="date" />
+                <field name="appointment_id" />
+                <field name="appointment_start" />
+                <field name="channel" />
+                <field name="state" widget="badge" />
+                <field name="error" />
+            </list>
+        </field>
+    </record>
+
+    <record id="psychology_reminder_action" model="ir.actions.act_window">
+        <field name="name">Reminders</field>
+        <field name="res_model">psychology.reminder</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem
+        id="menu_psychology_reminder"
+        name="Reminders"
+        parent="psychology_base.menu_psychology_root"
+        action="psychology_reminder_action"
+        groups="psychology_base.group_reception"
+        sequence="35"
+    />
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.psychology.reminder</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="Psychology" name="psychology_reminder" groups="base.group_system">
+                    <block title="Appointment reminders" name="reminders">
+                        <setting string="When" help="Hours before the appointment. Zero disables the automatic reminders.">
+                            <field name="reminder_hours" />
+                        </setting>
+                        <setting string="WhatsApp Cloud API" help="Leave empty to use email only. The approved template receives the date, the time and the company name.">
+                            <div class="content-group">
+                                <label for="whatsapp_phone_number_id" />
+                                <field name="whatsapp_phone_number_id" />
+                                <label for="whatsapp_token" />
+                                <field name="whatsapp_token" password="True" />
+                                <label for="whatsapp_template" />
+                                <field name="whatsapp_template" />
+                                <label for="whatsapp_template_lang" />
+                                <field name="whatsapp_template_lang" />
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>
