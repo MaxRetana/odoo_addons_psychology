@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_appointment_reception,appointment reception,model_psychology_appointment,psychology_base.group_reception,1,1,1,0
+access_appointment_therapist,appointment therapist,model_psychology_appointment,psychology_base.group_therapist,1,1,0,0
+access_appointment_manager,appointment manager,model_psychology_appointment,psychology_base.group_manager,1,1,1,1
+access_room_reception,room reception,model_psychology_room,psychology_base.group_reception,1,0,0,0
+access_room_therapist,room therapist,model_psychology_room,psychology_base.group_therapist,1,0,0,0
+access_room_manager,room manager,model_psychology_room,psychology_base.group_manager,1,1,1,1
+access_cancel_reception,cancel reception,model_psychology_appointment_cancel,psychology_base.group_reception,1,1,1,0
+access_cancel_therapist,cancel therapist,model_psychology_appointment_cancel,psychology_base.group_therapist,1,1,1,0
+access_repeat_reception,repeat reception,model_psychology_appointment_repeat,psychology_base.group_reception,1,1,1,0

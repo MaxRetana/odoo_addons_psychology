@@ -1,0 +1,303 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* psychology_appointment
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 00:55+0000\n"
+"PO-Revision-Date: 2026-12-16 00:55+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: psychology_appointment
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_room__active
+msgid "Active"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment_repeat__count
+msgid "Additional appointments"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.actions.act_window,name:psychology_appointment.psychology_appointment_action
+#: model:ir.ui.menu,name:psychology_appointment.menu_psychology_appointment
+msgid "Agenda"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment_cancel__following
+msgid "Also cancel the following of the series"
+msgstr ""
+
+#. module: psychology_appointment
+#: model_terms:ir.ui.view,arch_db:psychology_appointment.psychology_appointment_cancel_view_form
+#: model_terms:ir.ui.view,arch_db:psychology_appointment.psychology_appointment_repeat_view_form
+msgid "Apply"
+msgstr ""
+
+#. module: psychology_appointment
+#. odoo-python
+#: code:addons/psychology_appointment/models/psychology_appointment.py:0
+#: model:ir.model,name:psychology_appointment.model_psychology_appointment
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment_cancel__appointment_id
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment_repeat__appointment_id
+msgid "Appointment"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model,name:psychology_appointment.model_calendar_event
+msgid "Calendar Event"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.actions.act_window,name:psychology_appointment.psychology_appointment_cancel_action
+#: model:ir.model,name:psychology_appointment.model_psychology_appointment_cancel
+#: model_terms:ir.ui.view,arch_db:psychology_appointment.psychology_appointment_view_form
+msgid "Cancel Appointment"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment__cancel_reason
+msgid "Cancel Reason"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields.selection,name:psychology_appointment.selection__psychology_appointment__state__cancelled
+#: model_terms:ir.ui.view,arch_db:psychology_appointment.psychology_appointment_view_search
+msgid "Cancelled"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment__cancel_date
+msgid "Cancelled on"
+msgstr ""
+
+#. module: psychology_appointment
+#. odoo-python
+#: code:addons/psychology_appointment/models/calendar_event.py:0
+msgid "Change this event from the psychology appointment."
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment__company_id
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_room__company_id
+msgid "Company"
+msgstr ""
+
+#. module: psychology_appointment
+#: model_terms:ir.ui.view,arch_db:psychology_appointment.psychology_appointment_view_form
+msgid "Confirm"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields.selection,name:psychology_appointment.selection__psychology_appointment__state__confirmed
+msgid "Confirmed"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model,name:psychology_appointment.model_psychology_room
+msgid "Consulting Room"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.actions.act_window,name:psychology_appointment.psychology_room_action
+#: model:ir.ui.menu,name:psychology_appointment.menu_psychology_room
+msgid "Consulting Rooms"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment__create_uid
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment_cancel__create_uid
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment_repeat__create_uid
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_room__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment__create_date
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment_cancel__create_date
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment_repeat__create_date
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_room__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: psychology_appointment
+#: model_terms:ir.ui.view,arch_db:psychology_appointment.psychology_appointment_cancel_view_form
+#: model_terms:ir.ui.view,arch_db:psychology_appointment.psychology_appointment_repeat_view_form
+msgid "Discard"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields,field_description:psychology_appointment.field_calendar_event__display_name
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment__display_name
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment_cancel__display_name
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment_repeat__display_name
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_room__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields.selection,name:psychology_appointment.selection__psychology_appointment__state__done
+#: model_terms:ir.ui.view,arch_db:psychology_appointment.psychology_appointment_view_form
+msgid "Done"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment__duration
+msgid "Duration (hours)"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment__stop
+msgid "End"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment__event_id
+msgid "Event"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment_repeat__interval
+msgid "Every (weeks)"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment__series_id
+msgid "First of the series"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields,field_description:psychology_appointment.field_calendar_event__id
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment__id
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment_cancel__id
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment_repeat__id
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_room__id
+msgid "ID"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment__write_uid
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment_cancel__write_uid
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment_repeat__write_uid
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_room__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment__write_date
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment_cancel__write_date
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment_repeat__write_date
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_room__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment__late_cancel
+msgid "Late cancellation"
+msgstr ""
+
+#. module: psychology_appointment
+#: model_terms:ir.ui.view,arch_db:psychology_appointment.psychology_appointment_view_search
+msgid "My Agenda"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_room__name
+msgid "Name"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields.selection,name:psychology_appointment.selection__psychology_appointment__state__no_show
+#: model_terms:ir.ui.view,arch_db:psychology_appointment.psychology_appointment_view_form
+#: model_terms:ir.ui.view,arch_db:psychology_appointment.psychology_appointment_view_search
+msgid "No-show"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment__patient_id
+msgid "Patient"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment_cancel__reason
+msgid "Reason"
+msgstr ""
+
+#. module: psychology_appointment
+#: model_terms:ir.ui.view,arch_db:psychology_appointment.psychology_appointment_view_form
+msgid "Repeat"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.actions.act_window,name:psychology_appointment.psychology_appointment_repeat_action
+#: model:ir.model,name:psychology_appointment.model_psychology_appointment_repeat
+msgid "Repeat Appointment"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment__room_id
+msgid "Room"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields.selection,name:psychology_appointment.selection__psychology_appointment__state__scheduled
+msgid "Scheduled"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment__start
+msgid "Start"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment__state
+msgid "State"
+msgstr ""
+
+#. module: psychology_appointment
+#: model_terms:ir.ui.view,arch_db:psychology_appointment.psychology_appointment_view_search
+msgid "Status"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.constraint,message:psychology_appointment.constraint_psychology_appointment_positive_duration
+msgid "The duration must be positive."
+msgstr ""
+
+#. module: psychology_appointment
+#. odoo-python
+#: code:addons/psychology_appointment/models/psychology_appointment.py:0
+msgid "The therapist or the room is already booked."
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment__therapist_id
+#: model_terms:ir.ui.view,arch_db:psychology_appointment.psychology_appointment_view_search
+msgid "Therapist"
+msgstr ""
+
+#. module: psychology_appointment
+#. odoo-python
+#: code:addons/psychology_appointment/models/psychology_appointment.py:0
+msgid "Therapists can only change the appointment status."
+msgstr ""
+
+#. module: psychology_appointment
+#. odoo-python
+#: code:addons/psychology_appointment/models/psychology_appointment.py:0
+msgid "This appointment is already closed."
+msgstr ""
+
+#. module: psychology_appointment
+#. odoo-python
+#: code:addons/psychology_appointment/wizards/psychology_appointment_repeat.py:0
+msgid "Use an interval of 1 or more and up to %s appointments."
+msgstr ""
