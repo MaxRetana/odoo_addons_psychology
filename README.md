@@ -8,6 +8,7 @@ Odoo 19.0 (Community) addons to manage a psychology practice.
 | --- | --- |
 | [psychology_base](psychology_base) | Patients, guardians, therapists and roles |
 | [psychology_billing](psychology_billing) | Session prices, packages, invoices and balance |
+| [psychology_report](psychology_report) | Occupancy, income and no-show analysis |
 | [psychology_appointment](psychology_appointment) | Agenda, rooms, repetitions, cancellations |
 | [psychology_clinical_record](psychology_clinical_record) | Restricted clinical history, signed notes, audit log |
 
