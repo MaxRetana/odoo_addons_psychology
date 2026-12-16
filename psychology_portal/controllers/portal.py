@@ -1,0 +1,182 @@
+from itertools import groupby
+
+from werkzeug.exceptions import NotFound
+
+from odoo import fields, http
+from odoo.exceptions import ValidationError
+from odoo.http import content_disposition, request
+from odoo.tools import format_date, format_datetime
+
+from odoo.addons.portal.controllers.portal import CustomerPortal
+
+BASE = "/my/psychology"
+
+
+class PsychologyPortal(CustomerPortal):
+    def _patients(self):
+        return request.env["psychology.patient"]._portal_patients(
+            request.env.user.partner_id
+        )
+
+    def _patient(self, patient_id):
+        """The requested patient, only if the user acts for them."""
+        patients = self._patients()
+        if not patient_id:
+            return patients[:1]
+        found = patients.filtered(lambda p: str(p.id) == str(patient_id))
+        if not found:
+            raise NotFound()
+        return found
+
+    def _consents(self):
+        partner = request.env.user.partner_id
+        consents = request.env["psychology.consent"].sudo()
+        return consents.search([("patient_id", "in", self._patients().ids)]).filtered(
+            lambda c: c.state != "draft"
+            or (c.template_id.approved and c.signer_id.id in (False, partner.id))
+        )
+
+    def _consent(self, consent_id):
+        found = self._consents().filtered(lambda c: c.id == consent_id)
+        if not found:
+            raise NotFound()
+        return found
+
+    def _local(self, value, pattern="short"):
+        """Dates are shown in the time zone of the practice's working hours."""
+        calendar = request.env.company.sudo().resource_calendar_id
+        return format_datetime(
+            request.env, value, tz=calendar.tz or None, dt_format=pattern
+        )
+
+    @http.route(f"{BASE}/appointments", auth="user", website=True)
+    def psychology_appointments(self, booked=None):
+        appointments = (
+            request.env["psychology.appointment"]
+            .sudo()
+            .search([("patient_id", "in", self._patients().ids)], order="start desc")
+        )
+        now = fields.Datetime.now()
+        states = dict(
+            appointments._fields["state"]._description_selection(request.env)
+        )
+        return request.render(
+            "psychology_portal.portal_appointments",
+            {
+                "page_name": "psychology_appointments",
+                "upcoming": appointments.filtered(lambda a: a.start >= now)[::-1],
+                "past": appointments.filtered(lambda a: a.start < now),
+                "states": states,
+                "local": self._local,
+                "booked": booked,
+                "can_book": bool(self._patients()),
+            },
+        )
+
+    @http.route(
+        f"{BASE}/book", auth="user", website=True, methods=["GET", "POST"]
+    )
+    def psychology_book(self, patient_id=None, start=None):
+        patient = self._patient(patient_id)
+        if not patient:
+            raise NotFound()
+        appointment_model = request.env["psychology.appointment"]
+        error = None
+        if request.httprequest.method == "POST":
+            try:
+                # A booking that fails halfway must not stay: we catch the error.
+                with request.env.cr.savepoint():
+                    appointment_model._portal_book(
+                        patient, fields.Datetime.to_datetime(start)
+                    )
+                return request.redirect(f"{BASE}/appointments?booked=1")
+            except ValidationError as exception:
+                error = exception.args[0]
+            except ValueError:
+                error = request.env._("That time is no longer available.")
+        calendar = patient.company_id.resource_calendar_id
+        days = [
+            (
+                format_date(request.env, day, date_format="full"),
+                [
+                    (fields.Datetime.to_string(slot), self._local(slot, "HH:mm"))
+                    for slot in slots
+                ],
+            )
+            for day, slots in groupby(
+                appointment_model._portal_slots(patient),
+                key=lambda s: fields.Datetime.context_timestamp(
+                    patient.with_context(tz=calendar.tz), s
+                ).date(),
+            )
+        ]
+        return request.render(
+            "psychology_portal.portal_book",
+            {
+                "page_name": "psychology_book",
+                "patients": self._patients(),
+                "patient": patient,
+                "days": days,
+                "error": error,
+                "timezone": calendar.tz,
+            },
+        )
+
+    @http.route(f"{BASE}/documents", auth="user", website=True)
+    def psychology_documents(self):
+        return request.render(
+            "psychology_portal.portal_documents",
+            {"page_name": "psychology_documents", "consents": self._consents()},
+        )
+
+    @http.route(f"{BASE}/documents/<int:consent_id>", auth="user", website=True)
+    def psychology_document(self, consent_id, signed=None):
+        return request.render(
+            "psychology_portal.portal_document",
+            {
+                "page_name": "psychology_documents",
+                "consent": self._consent(consent_id),
+                "signed": signed,
+            },
+        )
+
+    @http.route(
+        f"{BASE}/documents/<int:consent_id>/sign",
+        type="jsonrpc",
+        auth="user",
+        website=True,
+    )
+    def psychology_sign(self, consent_id, signature=None, name=None):
+        consent = self._consent(consent_id)
+        if consent.state != "draft":
+            return {"error": request.env._("This document is already signed.")}
+        if not signature:
+            return {"error": request.env._("Draw your signature.")}
+        consent.write(
+            {"signer_id": request.env.user.partner_id.id, "signature": signature}
+        )
+        # Still sudo, but env.uid stays the portal user: it is who recorded it.
+        consent.action_sign()
+        return {
+            "force_refresh": True,
+            "redirect_url": f"{BASE}/documents/{consent.id}?signed=1",
+        }
+
+    @http.route(f"{BASE}/documents/<int:consent_id>/pdf", auth="user", website=True)
+    def psychology_document_pdf(self, consent_id):
+        consent = self._consent(consent_id)
+        content, kind = (
+            request.env["ir.actions.report"]
+            .sudo()
+            ._render_qweb_pdf("psychology_consent.action_report_consent", consent.ids)
+        )
+        return request.make_response(
+            content,
+            headers=[
+                (
+                    "Content-Type",
+                    "application/pdf" if kind == "pdf" else "text/html",
+                ),
+                ("Content-Disposition", content_disposition("consent.pdf")),
+            ],
+        )

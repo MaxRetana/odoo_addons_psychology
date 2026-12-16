@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_consent_reception,consent reception,model_psychology_consent,psychology_base.group_reception,1,1,1,0
+access_consent_therapist,consent therapist,model_psychology_consent,psychology_base.group_therapist,1,1,1,0
+access_consent_manager,consent manager,model_psychology_consent,psychology_base.group_manager,1,1,1,1
+access_template_reception,template reception,model_psychology_consent_template,psychology_base.group_reception,1,0,0,0
+access_template_therapist,template therapist,model_psychology_consent_template,psychology_base.group_therapist,1,0,0,0
+access_template_manager,template manager,model_psychology_consent_template,psychology_base.group_manager,1,1,1,1
