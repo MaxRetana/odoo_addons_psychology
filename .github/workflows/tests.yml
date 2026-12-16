@@ -1,0 +1,37 @@
+name: Tests
+
+on:
+  pull_request:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: odoo:19.0
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: odoo
+          POSTGRES_DB: postgres
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install and test modules
+        shell: bash
+        run: |
+          set -o pipefail
+          modules=$(find . -mindepth 2 -maxdepth 2 -name __manifest__.py -printf '%h\n' | sed 's|^\./||' | paste -sd, -)
+          if [ -z "$modules" ]; then echo "No modules yet"; exit 0; fi
+          tags=$(echo "$modules" | sed 's|[^,]*|/&|g')
+          odoo --db_host=postgres --db_user=odoo --db_password=odoo -d ci \
+            --addons-path="/usr/lib/python3/dist-packages/odoo/addons,$PWD" \
+            -i "$modules" --test-enable --test-tags "$tags" \
+            --stop-after-init 2>&1 | tee odoo.log
+          ! grep -E " (ERROR|CRITICAL) " odoo.log
