@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📩 Contactar a MaxRetana
+    url: https://github.com/MaxRetana
+    about: Si tienes dudas generales, puedes escribirme directamente.
+  - name: 🔒 Vulnerabilidades de seguridad
+    url: https://github.com/MaxRetana/odoo_addons_psychology/security/advisories/new
+    about: Reporta vulnerabilidades de forma privada, nunca en un issue público.

@@ -1,0 +1,22 @@
+# odoo_addons_psychology
+
+Odoo 19.0 (Community) addons to manage a psychology practice.
+
+## Modules
+
+| Module | Description |
+| --- | --- |
+
+## Branches
+
+- `main`: stable code. `develop`: integration. Both only change through pull requests.
+- Work branches start from `develop`, named after the Jira card:
+  `feature/OCP-<number>-<description>` or `fix/OCP-<number>-<description>`.
+
+## Data privacy
+
+This repository is public. Never commit real patient or client data.
+
+## License
+
+LGPL-3

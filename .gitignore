@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.coverage
+htmlcov/
+.pytest_cache/
+.ruff_cache/
+
+# Translations (compiled)
+*.mo
+
+# Entornos
+.env
+.venv/
+venv/
+
+# Logs
+*.log
+
+# Node
+node_modules/
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store
+
+# Odoo local
+filestore/
+odoo-filestore*/
+*.conf
+
+# Herramientas locales
+.claude/
+.graphify-out/
+graphify-out/
