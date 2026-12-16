@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="psychology_appointment_view_form" model="ir.ui.view">
+        <field name="name">psychology.appointment.form.billing</field>
+        <field name="model">psychology.appointment</field>
+        <field name="inherit_id" ref="psychology_appointment.psychology_appointment_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group name="billing" string="Billing" groups="psychology_base.group_reception">
+                    <group>
+                        <field name="currency_id" invisible="1" />
+                        <field name="price" readonly="billing_state in ('package', 'invoiced', 'paid')" />
+                        <field name="waived" readonly="billing_state in ('invoiced', 'paid')" />
+                    </group>
+                    <group>
+                        <field name="billing_state" />
+                        <field name="package_id" invisible="not package_id" />
+                        <field name="invoice_id" invisible="not invoice_id" />
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="psychology_appointment_view_list" model="ir.ui.view">
+        <field name="name">psychology.appointment.list.billing</field>
+        <field name="model">psychology.appointment</field>
+        <field name="inherit_id" ref="psychology_appointment.psychology_appointment_view_list" />
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="currency_id" column_invisible="1" />
+                <field name="price" sum="Total" optional="show" groups="psychology_base.group_reception" />
+                <field name="billing_state" optional="show" groups="psychology_base.group_reception" />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="psychology_appointment_view_search" model="ir.ui.view">
+        <field name="name">psychology.appointment.search.billing</field>
+        <field name="model">psychology.appointment</field>
+        <field name="inherit_id" ref="psychology_appointment.psychology_appointment_view_search" />
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='mine']" position="after">
+                <filter
+                    string="To invoice"
+                    name="to_invoice"
+                    domain="[('billing_state', '=', 'to_invoice')]"
+                    groups="psychology_base.group_reception"
+                />
+                <filter string="Date" name="filter_start" date="start" />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_appointment_invoice" model="ir.actions.server">
+        <field name="name">Create invoices</field>
+        <field name="model_id" ref="psychology_appointment.model_psychology_appointment" />
+        <field name="binding_model_id" ref="psychology_appointment.model_psychology_appointment" />
+        <field name="group_ids" eval="[(4, ref('psychology_base.group_reception'))]" />
+        <field name="state">code</field>
+        <field name="code">action = records.action_create_invoices()</field>
+    </record>
+
+    <record id="psychology_package_view_list" model="ir.ui.view">
+        <field name="name">psychology.package.list</field>
+        <field name="model">psychology.package</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="patient_id" />
+                <field name="sessions" />
+                <field name="used_sessions" />
+                <field name="remaining_sessions" />
+                <field name="currency_id" column_invisible="1" />
+                <field name="amount" />
+                <field name="payment_state" />
+            </list>
+        </field>
+    </record>
+
+    <record id="psychology_package_view_form" model="ir.ui.view">
+        <field name="name">psychology.package.form</field>
+        <field name="model">psychology.package</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_create_invoice" type="object" string="Create Invoice" class="btn-primary" invisible="not id or invoice_id" />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="patient_id" options="{'no_create': True}" readonly="invoice_id" />
+                            <field name="sessions" readonly="invoice_id" />
+                            <field name="currency_id" invisible="1" />
+                            <field name="amount" readonly="invoice_id" />
+                        </group>
+                        <group>
+                            <field name="used_sessions" />
+                            <field name="remaining_sessions" />
+                            <field name="invoice_id" />
+                            <field name="payment_state" invisible="not invoice_id" />
+                        </group>
+                    </group>
+                    <field name="appointment_ids">
+                        <list>
+                            <field name="start" />
+                            <field name="state" />
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="psychology_patient_view_form" model="ir.ui.view">
+        <field name="name">psychology.patient.form.billing</field>
+        <field name="model">psychology.patient</field>
+        <field name="inherit_id" ref="psychology_base.psychology_patient_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Billing" name="billing" groups="psychology_base.group_reception">
+                    <group>
+                        <field name="currency_id" invisible="1" />
+                        <field name="session_price" />
+                        <field name="payer_id" />
+                        <field name="payer_balance" />
+                    </group>
+                    <field name="package_ids" invisible="not id" context="{'default_patient_id': id}">
+                        <list>
+                            <field name="sessions" />
+                            <field name="remaining_sessions" />
+                            <field name="currency_id" column_invisible="1" />
+                            <field name="amount" />
+                            <field name="payment_state" />
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="psychology_package_action" model="ir.actions.act_window">
+        <field name="name">Packages</field>
+        <field name="res_model">psychology.package</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_psychology_package"
+        name="Packages"
+        parent="psychology_base.menu_psychology_root"
+        action="psychology_package_action"
+        groups="psychology_base.group_reception"
+        sequence="30"
+    />
+</odoo>
