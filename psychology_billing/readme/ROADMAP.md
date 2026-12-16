@@ -1,0 +1,5 @@
+- No CFDI stamping.
+- The products have no taxes: set them as your accountant says.
+- A package only covers sessions closed after it is created.
+- Packages do not expire.
+- The payer balance is the whole balance of that contact, not only of one patient.
