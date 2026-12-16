@@ -1,0 +1,288 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* psychology_billing
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 01:13+0000\n"
+"PO-Revision-Date: 2026-12-16 01:13+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: psychology_billing
+#. odoo-python
+#: code:addons/psychology_billing/models/psychology_appointment.py:0
+msgid "A billed appointment cannot be deleted."
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model.constraint,message:psychology_billing.constraint_psychology_package_positive
+msgid "A package needs sessions and a price that is not negative."
+msgstr ""
+
+#. module: psychology_billing
+#. odoo-python
+#: code:addons/psychology_billing/models/psychology_package.py:0
+msgid "An invoiced package cannot be changed."
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model,name:psychology_billing.model_psychology_appointment
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_package__appointment_ids
+msgid "Appointment"
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_patient__payer_id
+msgid "Bill to"
+msgstr ""
+
+#. module: psychology_billing
+#: model_terms:ir.ui.view,arch_db:psychology_billing.psychology_appointment_view_form
+#: model_terms:ir.ui.view,arch_db:psychology_billing.psychology_patient_view_form
+msgid "Billing"
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_appointment__billing_state
+msgid "Billing State"
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_package__company_id
+msgid "Company"
+msgstr ""
+
+#. module: psychology_billing
+#: model_terms:ir.ui.view,arch_db:psychology_billing.psychology_package_view_form
+msgid "Create Invoice"
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.actions.server,name:psychology_billing.action_appointment_invoice
+msgid "Create invoices"
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_package__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_package__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_appointment__currency_id
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_package__currency_id
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_patient__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: psychology_billing
+#: model_terms:ir.ui.view,arch_db:psychology_billing.psychology_appointment_view_search
+msgid "Date"
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_appointment__display_name
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_package__display_name
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_patient__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_appointment__waived
+msgid "Do not charge"
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_appointment__id
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_package__id
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_patient__id
+msgid "ID"
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model.fields.selection,name:psychology_billing.selection__psychology_appointment__billing_state__package
+msgid "In a package"
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_appointment__invoice_id
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_package__invoice_id
+msgid "Invoice"
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model.fields.selection,name:psychology_billing.selection__psychology_appointment__billing_state__invoiced
+msgid "Invoiced"
+msgstr ""
+
+#. module: psychology_billing
+#. odoo-python
+#: code:addons/psychology_billing/models/psychology_appointment.py:0
+msgid "Invoices"
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_package__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_package__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model.fields,help:psychology_billing.field_psychology_patient__payer_id
+msgid "Leave empty to bill the patient, or the first guardian of a minor."
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model.fields,help:psychology_billing.field_psychology_patient__session_price
+msgid "Leave empty to use the price of the session product."
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model.fields.selection,name:psychology_billing.selection__psychology_appointment__billing_state__none
+msgid "Nothing to charge"
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_appointment__package_id
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_patient__package_ids
+msgid "Package"
+msgstr ""
+
+#. module: psychology_billing
+#. odoo-python
+#: code:addons/psychology_billing/models/psychology_package.py:0
+msgid "Package of %s sessions"
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_package__amount
+msgid "Package price"
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.actions.act_window,name:psychology_billing.psychology_package_action
+#: model:ir.ui.menu,name:psychology_billing.menu_psychology_package
+msgid "Packages"
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model.fields.selection,name:psychology_billing.selection__psychology_appointment__billing_state__paid
+msgid "Paid"
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model,name:psychology_billing.model_psychology_patient
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_package__patient_id
+msgid "Patient"
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_patient__payer_balance
+msgid "Payer Balance"
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_package__payment_state
+msgid "Payment Status"
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model.fields,help:psychology_billing.field_psychology_patient__payer_balance
+msgid "Positive: owed by the payer. Negative: advance payments."
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_appointment__price
+msgid "Price"
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_package__remaining_sessions
+msgid "Remaining Sessions"
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model,name:psychology_billing.model_psychology_package
+msgid "Session Package"
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_patient__session_price
+msgid "Session Price"
+msgstr ""
+
+#. module: psychology_billing
+#. odoo-python
+#: code:addons/psychology_billing/models/psychology_appointment.py:0
+msgid "Session of %s"
+msgstr ""
+
+#. module: psychology_billing
+#: model:product.template,name:psychology_billing.product_package_product_template
+msgid "Session package"
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_package__sessions
+msgid "Sessions"
+msgstr ""
+
+#. module: psychology_billing
+#: model:product.template,name:psychology_billing.product_session_product_template
+msgid "Therapy session"
+msgstr ""
+
+#. module: psychology_billing
+#. odoo-python
+#: code:addons/psychology_billing/models/psychology_appointment.py:0
+msgid "There is nothing to invoice."
+msgstr ""
+
+#. module: psychology_billing
+#. odoo-python
+#: code:addons/psychology_billing/models/psychology_package.py:0
+msgid "This package is already in use."
+msgstr ""
+
+#. module: psychology_billing
+#. odoo-python
+#: code:addons/psychology_billing/models/psychology_package.py:0
+msgid "This package is already invoiced."
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model.fields.selection,name:psychology_billing.selection__psychology_appointment__billing_state__to_invoice
+#: model_terms:ir.ui.view,arch_db:psychology_billing.psychology_appointment_view_search
+msgid "To invoice"
+msgstr ""
+
+#. module: psychology_billing
+#: model_terms:ir.ui.view,arch_db:psychology_billing.psychology_appointment_view_list
+msgid "Total"
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_package__used_sessions
+msgid "Used Sessions"
+msgstr ""
+
+#. module: psychology_billing
+#. odoo-python
+#: code:addons/psychology_billing/models/psychology_appointment.py:0
+msgid "id"
+msgstr ""

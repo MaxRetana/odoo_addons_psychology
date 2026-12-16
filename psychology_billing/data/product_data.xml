@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <!-- Taxes are left empty: set them as your accountant says. -->
+    <record id="product_session" model="product.product">
+        <field name="name">Therapy session</field>
+        <field name="type">service</field>
+        <field name="taxes_id" eval="[(5, 0, 0)]" />
+    </record>
+
+    <record id="product_package" model="product.product">
+        <field name="name">Session package</field>
+        <field name="type">service</field>
+        <field name="taxes_id" eval="[(5, 0, 0)]" />
+    </record>
+</odoo>
