@@ -1,0 +1,181 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* psychology_portal
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 04:33+0000\n"
+"PO-Revision-Date: 2026-12-16 04:33+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_book
+msgid "<span>Times of the practice, time zone:</span>"
+msgstr ""
+
+#. module: psychology_portal
+#: model:ir.model,name:psychology_portal.model_psychology_appointment
+msgid "Appointment"
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_appointments
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_breadcrumbs
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_my_home
+msgid "Appointments"
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_appointments
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_book
+msgid "Book an appointment"
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_breadcrumbs
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_documents
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_my_home
+msgid "Consents"
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_appointment_table
+msgid "Date"
+msgstr ""
+
+#. module: psychology_portal
+#: model:ir.model.fields,field_description:psychology_portal.field_psychology_appointment__display_name
+#: model:ir.model.fields,field_description:psychology_portal.field_psychology_patient__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_document
+msgid "Download PDF"
+msgstr ""
+
+#. module: psychology_portal
+#. odoo-python
+#: code:addons/psychology_portal/controllers/portal.py:0
+msgid "Draw your signature."
+msgstr ""
+
+#. module: psychology_portal
+#: model:ir.model.fields,field_description:psychology_portal.field_psychology_appointment__id
+#: model:ir.model.fields,field_description:psychology_portal.field_psychology_patient__id
+msgid "ID"
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_appointments
+msgid "Past"
+msgstr ""
+
+#. module: psychology_portal
+#: model:ir.model,name:psychology_portal.model_psychology_patient
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_appointment_table
+msgid "Patient"
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_my_home
+msgid "Read, sign and download your documents"
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_documents
+msgid "Revoked"
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_my_home
+msgid "See and book your appointments"
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_document
+msgid "Signature"
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_documents
+msgid "Signed"
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_appointment_table
+msgid "Status"
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_document
+msgid "Thank you, your signature was saved."
+msgstr ""
+
+#. module: psychology_portal
+#. odoo-python
+#: code:addons/psychology_portal/controllers/portal.py:0
+#: code:addons/psychology_portal/models/psychology_appointment.py:0
+msgid "That time is no longer available."
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_appointment_table
+msgid "Therapist"
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_book
+msgid "There are no free times. Contact the practice."
+msgstr ""
+
+#. module: psychology_portal
+#. odoo-python
+#: code:addons/psychology_portal/controllers/portal.py:0
+msgid "This document is already signed."
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_documents
+msgid "To sign"
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_appointments
+msgid "Upcoming"
+msgstr ""
+
+#. module: psychology_portal
+#. odoo-python
+#: code:addons/psychology_portal/models/psychology_appointment.py:0
+msgid ""
+"You already have %s upcoming appointments. Contact the practice to book "
+"more."
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_documents
+msgid "You have no documents."
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_appointments
+msgid "You have no upcoming appointments."
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_appointments
+msgid "Your appointment was booked. The practice will confirm it."
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_appointments
+msgid "Your invoices and receipts"
+msgstr ""
