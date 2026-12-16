@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="psychology_record_view_list" model="ir.ui.view">
+        <field name="name">psychology.record.list</field>
+        <field name="model">psychology.record</field>
+        <field name="arch" type="xml">
+            <list delete="0">
+                <field name="patient_id" />
+                <field name="create_date" />
+            </list>
+        </field>
+    </record>
+
+    <record id="psychology_record_view_form" model="ir.ui.view">
+        <field name="name">psychology.record.form</field>
+        <field name="model">psychology.record</field>
+        <field name="arch" type="xml">
+            <form delete="0" duplicate="0">
+                <sheet>
+                    <group>
+                        <field name="patient_id" readonly="id" options="{'no_create': True}" />
+                    </group>
+                    <notebook>
+                        <page string="History" name="history">
+                            <group>
+                                <field name="consultation_reason" />
+                                <field name="history" />
+                                <field name="diagnosis" />
+                            </group>
+                        </page>
+                        <page string="Treatment Plan" name="plan">
+                            <group>
+                                <field name="treatment_goals" />
+                                <field name="treatment_plan" />
+                            </group>
+                        </page>
+                        <page string="Notes" name="notes" invisible="not id">
+                            <field name="note_ids">
+                                <list delete="0">
+                                    <field name="date" />
+                                    <field name="author_id" />
+                                    <field name="amends_id" />
+                                    <field name="state" widget="badge" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Documents" name="documents" invisible="not id">
+                            <field name="document_ids">
+                                <list delete="0">
+                                    <field name="name" />
+                                    <field name="create_date" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="psychology_note_view_form" model="ir.ui.view">
+        <field name="name">psychology.note.form</field>
+        <field name="model">psychology.note</field>
+        <field name="arch" type="xml">
+            <form delete="0" duplicate="0">
+                <header>
+                    <button
+                        name="action_sign"
+                        type="object"
+                        string="Sign"
+                        class="btn-primary"
+                        invisible="not id or state != 'draft'"
+                        confirm="A signed note cannot be changed. Sign it?"
+                    />
+                    <button
+                        name="action_amend"
+                        type="object"
+                        string="Add Correction"
+                        invisible="state != 'signed'"
+                    />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <group>
+                        <field name="record_id" invisible="1" />
+                        <field name="date" readonly="state == 'signed'" />
+                        <field name="author_id" />
+                        <field name="signed_date" invisible="not signed_date" />
+                        <field name="amends_id" invisible="not amends_id" readonly="1" />
+                    </group>
+                    <field name="content" readonly="state == 'signed'" placeholder="Session note" />
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="psychology_document_view_form" model="ir.ui.view">
+        <field name="name">psychology.document.form</field>
+        <field name="model">psychology.document</field>
+        <field name="arch" type="xml">
+            <form delete="0" duplicate="0">
+                <group>
+                    <field name="name" />
+                    <field name="file" readonly="id" filename="name" />
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record id="psychology_access_log_view_list" model="ir.ui.view">
+        <field name="name">psychology.access.log.list</field>
+        <field name="model">psychology.access.log</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="create_date" />
+                <field name="user_id" />
+                <field name="patient_id" />
+                <field name="operation" />
+                <field name="res_model" />
+                <field name="res_id" />
+                <field name="changed_fields" />
+            </list>
+        </field>
+    </record>
+
+    <record id="psychology_record_action" model="ir.actions.act_window">
+        <field name="name">Clinical Records</field>
+        <field name="res_model">psychology.record</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="psychology_access_log_action" model="ir.actions.act_window">
+        <field name="name">Access Log</field>
+        <field name="res_model">psychology.access.log</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem
+        id="menu_psychology_record"
+        name="Clinical Records"
+        parent="psychology_base.menu_psychology_root"
+        action="psychology_record_action"
+        groups="psychology_base.group_therapist"
+        sequence="20"
+    />
+    <menuitem
+        id="menu_psychology_access_log"
+        name="Access Log"
+        parent="psychology_base.menu_psychology_root"
+        action="psychology_access_log_action"
+        groups="psychology_base.group_manager"
+        sequence="60"
+    />
+</odoo>
