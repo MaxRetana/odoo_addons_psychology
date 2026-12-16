@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="psychology_appointment_view_calendar" model="ir.ui.view">
+        <field name="name">psychology.appointment.calendar</field>
+        <field name="model">psychology.appointment</field>
+        <field name="arch" type="xml">
+            <calendar date_start="start" date_stop="stop" mode="week" color="therapist_id">
+                <field name="patient_id" />
+                <field name="therapist_id" filters="1" />
+                <field name="room_id" />
+                <field name="state" />
+            </calendar>
+        </field>
+    </record>
+
+    <record id="psychology_appointment_view_list" model="ir.ui.view">
+        <field name="name">psychology.appointment.list</field>
+        <field name="model">psychology.appointment</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="start" />
+                <field name="patient_id" />
+                <field name="therapist_id" widget="many2one_avatar_user" />
+                <field name="room_id" />
+                <field name="state" widget="badge" />
+                <field name="late_cancel" optional="hide" />
+            </list>
+        </field>
+    </record>
+
+    <record id="psychology_appointment_view_form" model="ir.ui.view">
+        <field name="name">psychology.appointment.form</field>
+        <field name="model">psychology.appointment</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_confirm"
+                        type="object"
+                        string="Confirm"
+                        class="btn-primary"
+                        invisible="state != 'scheduled'"
+                    />
+                    <button
+                        name="action_done"
+                        type="object"
+                        string="Done"
+                        invisible="state not in ('scheduled', 'confirmed')"
+                    />
+                    <button
+                        name="action_no_show"
+                        type="object"
+                        string="No-show"
+                        invisible="state not in ('scheduled', 'confirmed')"
+                    />
+                    <button
+                        name="%(psychology_appointment_cancel_action)d"
+                        type="action"
+                        string="Cancel Appointment"
+                        invisible="not id or state not in ('scheduled', 'confirmed')"
+                    />
+                    <button
+                        name="%(psychology_appointment_repeat_action)d"
+                        type="action"
+                        string="Repeat"
+                        groups="psychology_base.group_reception"
+                        invisible="not id or state == 'cancelled'"
+                    />
+                    <field name="state" widget="statusbar" statusbar_visible="scheduled,confirmed,done" />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="patient_id" />
+                            <field name="therapist_id" />
+                            <field name="room_id" />
+                            <field name="company_id" groups="base.group_multi_company" />
+                        </group>
+                        <group>
+                            <field name="start" />
+                            <field name="duration" widget="float_time" />
+                            <field name="stop" />
+                            <field name="series_id" invisible="not series_id" readonly="1" />
+                        </group>
+                    </group>
+                    <group invisible="state != 'cancelled'">
+                        <field name="cancel_reason" readonly="1" />
+                        <field name="cancel_date" readonly="1" />
+                        <field name="late_cancel" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="psychology_appointment_view_search" model="ir.ui.view">
+        <field name="name">psychology.appointment.search</field>
+        <field name="model">psychology.appointment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="patient_id" />
+                <field name="therapist_id" />
+                <field name="room_id" />
+                <filter string="My Agenda" name="mine" domain="[('therapist_id', '=', uid)]" />
+                <filter string="No-show" name="no_show" domain="[('state', '=', 'no_show')]" />
+                <filter string="Cancelled" name="cancelled" domain="[('state', '=', 'cancelled')]" />
+                <group>
+                    <filter string="Therapist" name="group_therapist" context="{'group_by': 'therapist_id'}" />
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="psychology_room_view_list" model="ir.ui.view">
+        <field name="name">psychology.room.list</field>
+        <field name="model">psychology.room</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name" />
+                <field name="company_id" groups="base.group_multi_company" />
+            </list>
+        </field>
+    </record>
+
+    <record id="psychology_appointment_action" model="ir.actions.act_window">
+        <field name="name">Agenda</field>
+        <field name="res_model">psychology.appointment</field>
+        <field name="view_mode">calendar,list,form</field>
+    </record>
+
+    <record id="psychology_room_action" model="ir.actions.act_window">
+        <field name="name">Consulting Rooms</field>
+        <field name="res_model">psychology.room</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem
+        id="menu_psychology_appointment"
+        name="Agenda"
+        parent="psychology_base.menu_psychology_root"
+        action="psychology_appointment_action"
+        sequence="5"
+    />
+    <menuitem
+        id="menu_psychology_room"
+        name="Consulting Rooms"
+        parent="psychology_base.menu_psychology_root"
+        action="psychology_room_action"
+        groups="psychology_base.group_manager"
+        sequence="50"
+    />
+</odoo>

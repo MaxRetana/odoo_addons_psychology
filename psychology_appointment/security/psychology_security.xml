@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="rule_appointment_company" model="ir.rule">
+        <field name="name">Appointment: multi-company</field>
+        <field name="model_id" ref="model_psychology_appointment" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_room_company" model="ir.rule">
+        <field name="name">Room: multi-company</field>
+        <field name="model_id" ref="model_psychology_room" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_appointment_reception" model="ir.rule">
+        <field name="name">Appointment: reception sees all</field>
+        <field name="model_id" ref="model_psychology_appointment" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('psychology_base.group_reception'))]" />
+    </record>
+
+    <record id="rule_appointment_therapist" model="ir.rule">
+        <field name="name">Appointment: therapist sees own agenda</field>
+        <field name="model_id" ref="model_psychology_appointment" />
+        <field name="domain_force">[('therapist_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('psychology_base.group_therapist'))]" />
+    </record>
+</odoo>

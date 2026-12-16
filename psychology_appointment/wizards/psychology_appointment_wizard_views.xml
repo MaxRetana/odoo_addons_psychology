@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="psychology_appointment_cancel_view_form" model="ir.ui.view">
+        <field name="name">psychology.appointment.cancel.form</field>
+        <field name="model">psychology.appointment.cancel</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="appointment_id" invisible="1" />
+                    <field name="reason" />
+                    <field name="following" />
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Apply" class="btn-primary" />
+                    <button string="Discard" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="psychology_appointment_cancel_action" model="ir.actions.act_window">
+        <field name="name">Cancel Appointment</field>
+        <field name="res_model">psychology.appointment.cancel</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_appointment_id': active_id}</field>
+    </record>
+
+    <record id="psychology_appointment_repeat_view_form" model="ir.ui.view">
+        <field name="name">psychology.appointment.repeat.form</field>
+        <field name="model">psychology.appointment.repeat</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="appointment_id" invisible="1" />
+                    <field name="interval" />
+                    <field name="count" />
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Apply" class="btn-primary" />
+                    <button string="Discard" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="psychology_appointment_repeat_action" model="ir.actions.act_window">
+        <field name="name">Repeat Appointment</field>
+        <field name="res_model">psychology.appointment.repeat</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_appointment_id': active_id}</field>
+    </record>
+</odoo>
