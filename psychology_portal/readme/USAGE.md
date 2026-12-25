@@ -8,7 +8,9 @@
      hours to 14 days ahead, with at most 4 upcoming ones. The booking page shows
      the therapist's whole schedule: free hours in green, taken hours in grey.
      Taken hours show only the time, never who or why.
-     A patient with a pending payment sees it and cannot book until it is paid.
+     A patient with a pending payment sees it and cannot book until it is paid;
+     there they upload the receipt of the transfer (JPG, PNG or PDF, up to 5 MB)
+     and follow its status.
    - **Consents**: read, sign and download them. Only legally reviewed templates
      can be signed.
    - **Invoices**: Odoo's standard page, for whoever is billed.

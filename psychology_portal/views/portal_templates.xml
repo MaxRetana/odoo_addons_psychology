@@ -65,6 +65,7 @@
                         <span t-out="local(penalty.start, 'medium')" />
                     </li>
                 </ul>
+                <a t-attf-href="/my/psychology/receipts?patient_id=#{owed[0].patient_id.id}" class="btn btn-primary mt-2">Upload your receipt</a>
             </div>
             <h5>Upcoming</h5>
             <p t-if="not upcoming">You have no upcoming appointments.</p>
@@ -97,6 +98,7 @@
                         <span t-out="local(penalty.start, 'medium')" />
                     </li>
                 </ul>
+                <a t-attf-href="/my/psychology/receipts?patient_id=#{owed[0].patient_id.id}" class="btn btn-primary mt-2">Upload your receipt</a>
             </div>
             <p t-if="not owed and not has_free">There are no free times. Contact the practice.</p>
             <form t-if="days and not owed" action="/my/psychology/book" method="post">
@@ -118,6 +120,55 @@
                     </t>
                 </div>
             </form>
+        </t>
+    </template>
+
+    <template id="portal_receipts">
+        <t t-call="portal.portal_layout">
+            <h3>Payment receipts</h3>
+            <div t-if="error" class="alert alert-danger" t-out="error" />
+            <div t-if="sent" class="alert alert-success">Your receipt was sent. The practice will review it.</div>
+            <ul t-if="len(patients) > 1" class="nav nav-pills mb-3">
+                <li t-foreach="patients" t-as="other" class="nav-item">
+                    <a t-attf-href="/my/psychology/receipts?patient_id=#{other.id}" t-attf-class="nav-link #{'active' if other == patient else ''}" t-out="other.name" />
+                </li>
+            </ul>
+            <p t-if="not owed">There is nothing pending to pay.</p>
+            <form t-else="" action="/my/psychology/receipts" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()" />
+                <input type="hidden" name="patient_id" t-att-value="patient.id" />
+                <p>Upload the screenshot or PDF of your transfer (JPG, PNG or PDF, up to 5 MB).</p>
+                <div class="mb-3" t-foreach="owed" t-as="penalty">
+                    <label>
+                        <input type="checkbox" name="appointment_ids" t-att-value="penalty.id" checked="checked" />
+                        <span t-out="local(penalty.start, 'medium')" />
+                    </label>
+                </div>
+                <div class="mb-3">
+                    <label for="reference">Reference of the transfer (optional)</label>
+                    <input type="text" id="reference" name="reference" class="form-control" maxlength="100" />
+                </div>
+                <div class="mb-3">
+                    <label for="file">Receipt</label>
+                    <input type="file" id="file" name="file" class="form-control" accept="image/png,image/jpeg,application/pdf" required="required" />
+                </div>
+                <button type="submit" class="btn btn-primary">Send</button>
+            </form>
+            <t t-if="history">
+                <h5 class="mt-4">Your receipts</h5>
+                <table class="table">
+                    <thead>
+                        <tr><th>Sent</th><th>Status</th><th>Reason</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="history" t-as="receipt">
+                            <td t-out="local(receipt.create_date, 'medium')" />
+                            <td t-out="states[receipt.state]" />
+                            <td t-out="receipt.reject_reason" />
+                        </tr>
+                    </tbody>
+                </table>
+            </t>
         </t>
     </template>
 

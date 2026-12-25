@@ -13,6 +13,9 @@ PNG = base64.b64encode(
 ).decode()
 
 
+PNG_BYTES = b"\x89PNG\r\n\x1a\n" + b"0" * 32
+
+
 @tagged("post_install", "-at_install")
 class TestPsychologyPortal(HttpCase):
     @classmethod
@@ -231,11 +234,11 @@ class TestPsychologyPortal(HttpCase):
         self.assertIn("There are no free times", html)
         self.assertNotIn("btn-success", html)
 
-    def _owe(self, patient):
+    def _owe(self, patient, days=2):
         appointment = self.env["psychology.appointment"].create(
             {
                 "patient_id": patient.id,
-                "start": fields.Datetime.now() - timedelta(days=2),
+                "start": fields.Datetime.now() - timedelta(days=days),
             }
         )
         appointment.action_no_show()
@@ -255,3 +258,63 @@ class TestPsychologyPortal(HttpCase):
         for path in ("/my/psychology/appointments", "/my/psychology/book"):
             self.assertIn("pending payment", self.url_open(path).text, path)
         self.assertNotIn("btn-success", self.url_open("/my/psychology/book").text)
+
+    def _upload(self, data, content=PNG_BYTES, name="transfer.png", **extra):
+        return self.url_open(
+            "/my/psychology/receipts",
+            data={
+                "csrf_token": http.Request.csrf_token(self),
+                "patient_id": self.patient.id,
+                **data,
+            },
+            files={"file": (name, content, "application/octet-stream")},
+        )
+
+    def test_patient_uploads_a_receipt(self):
+        owed = self._owe(self.patient)
+        self.authenticate("portal_adult", "portal_adult")
+        html = self.url_open("/my/psychology/receipts").text
+        self.assertIn("Upload the screenshot or PDF", html)
+        response = self._upload({"appointment_ids": owed.id, "reference": "ABC123"})
+        self.assertIn("sent=1", response.url)
+        receipt = self.env["psychology.receipt"].search(
+            [("patient_id", "=", self.patient.id)]
+        )
+        self.assertEqual(receipt.state, "submitted")
+        self.assertEqual(receipt.appointment_ids, owed)
+        self.assertEqual(receipt.uploaded_by_id, self.adult)
+        self.assertEqual(receipt.reference, "ABC123")
+        self.assertIn("Submitted", self.url_open("/my/psychology/receipts").text)
+
+    def test_wrong_files_are_refused(self):
+        owed = self._owe(self.patient)
+        self.authenticate("portal_adult", "portal_adult")
+        for content in (b"#!/bin/sh\nrm -rf /", b"x" * 10):
+            response = self._upload({"appointment_ids": owed.id}, content=content)
+            self.assertIn("must be an image", response.text)
+        response = self._upload(
+            {"appointment_ids": owed.id}, content=PNG_BYTES + b"0" * (5 * 1024 * 1024)
+        )
+        self.assertIn("larger than 5 MB", response.text)
+        self.assertFalse(self.env["psychology.receipt"].search([]))
+
+    def test_receipt_needs_a_choice_and_only_own_debts(self):
+        owed = self._owe(self.patient)
+        self.authenticate("portal_adult", "portal_adult")
+        response = self._upload({})
+        self.assertIn("Choose what the payment is for", response.text)
+        # Somebody else's debt is not accepted: it is simply not in their list.
+        other = self.env["psychology.patient"].create(
+            {"name": "Someone Else", "therapist_id": self.therapist.id}
+        )
+        theirs = self._owe(other, days=3)
+        response = self._upload({"appointment_ids": theirs.id})
+        self.assertIn("Choose what the payment is for", response.text)
+        self.assertFalse(self.env["psychology.receipt"].search([]))
+        self.assertTrue(owed)
+
+    def test_nobody_uploads_for_another_patient(self):
+        self._owe(self.child)
+        self.authenticate("portal_stranger", "portal_stranger")
+        for method in (self.url_open("/my/psychology/receipts?patient_id=%s" % self.child.id),):
+            self.assertEqual(method.status_code, 404)

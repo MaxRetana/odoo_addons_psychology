@@ -207,3 +207,69 @@ msgstr "Ocupada"
 #: model_terms:ir.ui.view,arch_db:psychology_portal.portal_book
 msgid "You have a pending payment, so you cannot book new appointments until it is paid:"
 msgstr "Tienes un pago pendiente, por eso no puedes agendar nuevas citas hasta que se pague:"
+
+#. module: psychology_portal
+#: code:addons/psychology_portal/controllers/portal.py
+msgid "Attach your receipt."
+msgstr "Adjunta tu comprobante."
+
+#. module: psychology_portal
+#: code:addons/psychology_portal/controllers/portal.py
+msgid "The receipt cannot be larger than 5 MB."
+msgstr "El comprobante no puede pesar más de 5 MB."
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_appointments
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_book
+msgid "Upload your receipt"
+msgstr "Subir tu comprobante"
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_receipts
+msgid "Payment receipts"
+msgstr "Comprobantes de pago"
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_receipts
+msgid "Your receipt was sent. The practice will review it."
+msgstr "Tu comprobante fue enviado. El consultorio lo revisará."
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_receipts
+msgid "There is nothing pending to pay."
+msgstr "No tienes nada pendiente de pago."
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_receipts
+msgid "Upload the screenshot or PDF of your transfer (JPG, PNG or PDF, up to 5 MB)."
+msgstr "Sube la captura o el PDF de tu transferencia (JPG, PNG o PDF, hasta 5 MB)."
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_receipts
+msgid "Reference of the transfer (optional)"
+msgstr "Referencia de la transferencia (opcional)"
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_receipts
+msgid "Receipt"
+msgstr "Comprobante"
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_receipts
+msgid "Send"
+msgstr "Enviar"
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_receipts
+msgid "Your receipts"
+msgstr "Tus comprobantes"
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_receipts
+msgid "Sent"
+msgstr "Enviado"
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_receipts
+msgid "Reason"
+msgstr "Motivo"

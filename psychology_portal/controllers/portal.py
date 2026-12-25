@@ -1,3 +1,4 @@
+import base64
 from itertools import groupby
 
 from werkzeug.exceptions import NotFound
@@ -10,6 +11,7 @@ from odoo.tools import format_date, format_datetime
 from odoo.addons.portal.controllers.portal import CustomerPortal
 
 BASE = "/my/psychology"
+MAX_UPLOAD = 5 * 1024 * 1024
 
 
 class PsychologyPortal(CustomerPortal):
@@ -123,6 +125,61 @@ class PsychologyPortal(CustomerPortal):
                 "has_free": any(free for _day, slots in days for *_x, free in slots),
                 "error": error,
                 "timezone": calendar.tz,
+            },
+        )
+
+    @http.route(
+        f"{BASE}/receipts", auth="user", website=True, methods=["GET", "POST"]
+    )
+    def psychology_receipts(self, patient_id=None, reference=None, **post):
+        patient = self._patient(patient_id)
+        if not patient:
+            raise NotFound()
+        receipts = request.env["psychology.receipt"].sudo()
+        owed = patient._get_pending_penalties()
+        error = None
+        if request.httprequest.method == "POST":
+            upload = request.httprequest.files.get("file")
+            chosen = set(request.httprequest.form.getlist("appointment_ids"))
+            try:
+                if not upload:
+                    raise ValidationError(request.env._("Attach your receipt."))
+                content = upload.read(MAX_UPLOAD + 1)
+                if len(content) > MAX_UPLOAD:
+                    raise ValidationError(
+                        request.env._("The receipt cannot be larger than 5 MB.")
+                    )
+                # The patient can only point at what they owe.
+                appointments = owed.filtered(lambda a: str(a.id) in chosen)
+                with request.env.cr.savepoint():
+                    receipts.create(
+                        {
+                            "patient_id": patient.id,
+                            "appointment_ids": [fields.Command.set(appointments.ids)],
+                            "file": base64.b64encode(content),
+                            "filename": upload.filename,
+                            "reference": (reference or "")[:100],
+                            "uploaded_by_id": request.env.user.id,
+                        }
+                    )
+                return request.redirect(
+                    f"{BASE}/receipts?patient_id={patient.id}&sent=1"
+                )
+            except ValidationError as exception:
+                error = exception.args[0]
+        history = receipts.search([("patient_id", "=", patient.id)])
+        return request.render(
+            "psychology_portal.portal_receipts",
+            {
+                "page_name": "psychology_receipts",
+                "patients": self._patients(),
+                "patient": patient,
+                "owed": owed,
+                "history": history,
+                "states": dict(history._fields["state"]._description_selection(request.env)),
+                "local": self._local,
+                "sent": post.get("sent"),
+                "error": error,
             },
         )
 

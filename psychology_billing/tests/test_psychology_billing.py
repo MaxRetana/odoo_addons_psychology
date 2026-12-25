@@ -1,3 +1,4 @@
+import base64
 from datetime import datetime, timedelta
 
 from dateutil.relativedelta import relativedelta
@@ -7,6 +8,14 @@ from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import new_test_user, tagged
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
+
+
+PNG = b"\x89PNG\r\n\x1a\n" + b"0" * 32
+PDF = b"%PDF-1.4\n" + b"0" * 32
+
+
+def b64(content):
+    return base64.b64encode(content)
 
 
 @tagged("post_install", "-at_install")
@@ -209,3 +218,97 @@ class TestPsychologyBilling(AccountTestInvoicingCommon):
         self.assertEqual(covered.sudo().billing_state, "package")
         self.assertFalse(covered.sudo().penalty_pending)
         self._book(3)
+
+    def _receipt(self, appointments, user=None, **vals):
+        return (
+            self.env["psychology.receipt"]
+            .with_user(user or self.reception)
+            .create(
+                {
+                    "patient_id": appointments.patient_id.id,
+                    "appointment_ids": [Command.set(appointments.ids)],
+                    "file": b64(PNG),
+                    "filename": "transfer.png",
+                    **vals,
+                }
+            )
+        )
+
+    def test_receipt_covers_pending_payments(self):
+        owed = self._cancel(self._book(0))
+        receipt = self._receipt(owed)
+        self.assertEqual(receipt.state, "submitted")
+        self.assertEqual(receipt.uploaded_by_id, self.reception)
+        self.assertEqual(receipt.amount, 500)
+        self.assertEqual(receipt.sudo().patient_id, self.patient)
+
+    def test_receipt_amount_can_be_changed(self):
+        owed = self._cancel(self._book(0))
+        self.assertEqual(self._receipt(owed, amount=450).amount, 450)
+
+    def test_receipt_accepts_images_and_pdf_only(self):
+        owed = self._cancel(self._book(0))
+        self._receipt(owed, file=b64(PDF), filename="transfer.pdf")
+        self._receipt(owed, file=b64(b"\xff\xd8\xff\xe0" + b"0" * 8))
+        for content in (b"#!/bin/sh\nrm -rf /", b"<html></html>", b"GIF89a....."):
+            with self.assertRaises(ValidationError):
+                self._receipt(owed, file=b64(content), filename="transfer.png")
+
+    def test_receipt_size_limit(self):
+        owed = self._cancel(self._book(0))
+        with self.assertRaises(ValidationError):
+            self._receipt(owed, file=b64(PNG + b"0" * (5 * 1024 * 1024)))
+
+    def test_receipt_needs_a_pending_payment_of_the_patient(self):
+        owed = self._cancel(self._book(0))
+        other = self.env["psychology.patient"].sudo().create(
+            {"name": "Other Patient", "therapist_id": self.therapist.id}
+        )
+        with self.assertRaises(ValidationError):
+            self.env["psychology.receipt"].with_user(self.reception).create(
+                {
+                    "patient_id": other.id,
+                    "appointment_ids": [Command.set(owed.ids)],
+                    "file": b64(PNG),
+                }
+            )
+        with self.assertRaises(ValidationError):
+            self._receipt(self._book(2))
+        with self.assertRaises(ValidationError):
+            self.env["psychology.receipt"].with_user(self.reception).create(
+                {"patient_id": self.patient.id, "file": b64(PNG)}
+            )
+
+    def test_receipt_is_restricted(self):
+        owed = self._cancel(self._book(0))
+        receipt = self._receipt(owed)
+        other_therapist = new_test_user(
+            self.env,
+            "psy_other",
+            groups="psychology_base.group_therapist",
+            company_id=self.env.company.id,
+        )
+        employee = new_test_user(self.env, "psy_employee", groups="base.group_user")
+        self.assertEqual(receipt.with_user(self.therapist).file, b64(PNG))
+        search = [("id", "=", receipt.id)]
+        for user, found in (
+            (self.reception, True),
+            (self.therapist, True),
+            (other_therapist, False),
+        ):
+            result = self.env["psychology.receipt"].with_user(user).search(search)
+            self.assertEqual(bool(result), found, user.login)
+        with self.assertRaises(AccessError):
+            self.env["psychology.receipt"].with_user(employee).search(search)
+        with self.assertRaises(AccessError):
+            receipt.with_user(self.therapist).write({"amount": 1})
+        attachment = self.env["ir.attachment"].sudo().search(
+            [
+                ("res_model", "=", "psychology.receipt"),
+                ("res_id", "=", receipt.id),
+                ("res_field", "=", "file"),
+            ]
+        )
+        self.assertTrue(attachment)
+        with self.assertRaises(AccessError):
+            attachment.with_user(other_therapist).datas

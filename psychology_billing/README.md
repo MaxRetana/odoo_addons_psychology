@@ -19,8 +19,12 @@ Add the repository to the addons path and install *Psychology Billing*.
    Appointments already booked are not touched.
 3. In the agenda list, select appointments and use *Actions > Create invoices*.
    Review and post the drafts.
-4. Sell packages in *Psychology > Packages*: the next sessions use them.
-5. Advance payments are payments without an invoice; see *Payer balance*.
+4. A payment of a no-show or late cancellation is proven with a receipt (photo,
+   screenshot or PDF of the transfer, up to 5 MB) in *Psychology > Receipts*:
+   the patient sends it from the portal, or reception loads it for them.
+   Only reception and the patient's therapist can see it.
+5. Sell packages in *Psychology > Packages*: the next sessions use them.
+6. Advance payments are payments without an invoice; see *Payer balance*.
 
 Month end: filter *To invoice* and *Date* in the agenda until nothing is left.
 

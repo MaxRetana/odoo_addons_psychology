@@ -10,6 +10,12 @@ Cobrar sesiones sueltas y en paquete, registrar anticipos y cerrar el mes.
   ve importes aunque abra la cita.
 
 ## Decisiones
+- El comprobante (`psychology.receipt`) cubre una o más citas con pago pendiente
+  del mismo paciente. El archivo es un adjunto ligado al registro, así que hereda
+  su acceso: solo recepción y el terapeuta del paciente lo leen. Se valida por
+  los primeros bytes (JPG, PNG, PDF), no por el nombre, y pesa hasta 5 MB.
+- El portal crea el comprobante con `sudo()` pero solo con las citas que el
+  paciente debe; el paciente no recibe nunca el archivo de vuelta.
 - Una inasistencia o cancelación tardía sin pagar (`penalty_pending`) bloquea que
   se agende al paciente. El bloqueo está en `create`, no en pantallas, así que
   alcanza a recepción, terapeuta, series y portal. Las citas ya agendadas no se
