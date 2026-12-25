@@ -4,7 +4,6 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
 OPEN_STATES = ("scheduled", "confirmed")
-LATE_CANCEL_HOURS = 24
 THERAPIST_FIELDS = {"state", "cancel_reason", "cancel_date"}
 EVENT_FIELDS = {"start", "duration", "therapist_id", "state"}
 
@@ -90,8 +89,12 @@ class PsychologyAppointment(models.Model):
 
     @api.depends("cancel_date", "start")
     def _compute_late_cancel(self):
-        notice = timedelta(hours=LATE_CANCEL_HOURS)
+        # The tolerance of the company when it is cancelled: changing the setting
+        # later does not rewrite past cancellations (it is not a dependency).
         for appointment in self:
+            notice = timedelta(
+                hours=appointment.company_id.sudo().cancel_tolerance_hours
+            )
             appointment.late_cancel = bool(appointment.cancel_date) and (
                 appointment.start - appointment.cancel_date < notice
             )

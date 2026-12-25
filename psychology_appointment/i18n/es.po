@@ -302,3 +302,35 @@ msgstr "Esta cita ya está cerrada."
 #: code:addons/psychology_appointment/wizards/psychology_appointment_repeat.py:0
 msgid "Use an interval of 1 or more and up to %s appointments."
 msgstr "Usa un intervalo de 1 o más y hasta %s citas."
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/models/res_company.py
+msgid "The cancellation tolerance cannot be negative."
+msgstr "La tolerancia de cancelación no puede ser negativa."
+
+#. module: psychology_appointment
+#: model:ir.model.fields,field_description:psychology_appointment.field_res_company__cancel_tolerance_hours
+#: model:ir.model.fields,field_description:psychology_appointment.field_res_config_settings__cancel_tolerance_hours
+msgid "Cancellation tolerance (hours)"
+msgstr "Tolerancia de cancelación (horas)"
+
+#. module: psychology_appointment
+#: model_terms:ir.ui.view,arch_db:psychology_appointment.res_config_settings_view_form
+msgid "Cancellations"
+msgstr "Cancelaciones"
+
+#. module: psychology_appointment
+#: model_terms:ir.ui.view,arch_db:psychology_appointment.res_config_settings_view_form
+msgid "Tolerance"
+msgstr "Tolerancia"
+
+#. module: psychology_appointment
+#: model_terms:ir.ui.view,arch_db:psychology_appointment.res_config_settings_view_form
+msgid "Hours before the appointment up to which a patient can cancel for free. Later, the session is charged. Default 24 (one day); use less for same-day tolerance."
+msgstr "Horas antes de la cita hasta las que el paciente puede cancelar sin costo. Después se cobra la sesión. Por defecto 24 (un día); usa menos para una tolerancia dentro del mismo día."
+
+#. module: psychology_appointment
+#: model:ir.model.fields,help:psychology_appointment.field_res_company__cancel_tolerance_hours
+#: model:ir.model.fields,help:psychology_appointment.field_res_config_settings__cancel_tolerance_hours
+msgid "A patient who cancels with less notice than this pays the session. Hours, so that less than a day can be set."
+msgstr "Un paciente que cancela con menos aviso que esto paga la sesión. En horas, para poder usar menos de un día."

@@ -10,6 +10,9 @@ cancelaciones e inasistencias, sin revelar quién es paciente.
 - El calendario ofrece recurrencia sobre eventos, no sobre otros modelos.
 
 ## Decisiones
+- La tolerancia de cancelación es un campo de `res.company` (horas, 24 por
+  defecto, no negativa). `late_cancel` se calcula al cancelar y no depende del
+  ajuste: cambiarlo después no reescribe cancelaciones pasadas.
 - `psychology.appointment` es un modelo propio y guarda los datos del paciente.
   Cada cita tiene un evento enlazado llamado "Cita" que solo marca ocupado al
   terapeuta; no se puede modificar desde Calendario.
@@ -22,5 +25,4 @@ cancelaciones e inasistencias, sin revelar quién es paciente.
 
 ## Pendientes
 - Revisión visual de la interfaz y captura de pantalla.
-- Aviso de 24 horas para cancelación tardía fijo.
 - No se puede reprogramar una serie completa.

@@ -1,5 +1,4 @@
 - Calendar events only say "Appointment": patient data stays in this module.
 - Changes to the event must be made from the appointment.
-- The 24 hour notice for late cancellations is fixed.
 - Repetitions are created up front (up to 52), there is no open-ended series.
 - Changing a whole series to another time is not supported: cancel and book again.

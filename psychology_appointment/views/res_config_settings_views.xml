@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.psychology.appointment</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="Psychology" name="psychology_appointment" groups="base.group_system">
+                    <block title="Cancellations" name="cancellations">
+                        <setting string="Tolerance" help="Hours before the appointment up to which a patient can cancel for free. Later, the session is charged. Default 24 (one day); use less for same-day tolerance.">
+                            <field name="cancel_tolerance_hours" />
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

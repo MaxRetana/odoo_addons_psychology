@@ -2,7 +2,8 @@
 2. Book in *Psychology > Agenda*. The therapist defaults to the patient's one.
 3. Use *Repeat* to book the following weeks.
 4. Close each appointment with *Done*, *No-show* or *Cancel Appointment*.
-   A cancellation with less than 24 hours of notice is flagged as late.
+   A cancellation with less notice than the company's tolerance (*Settings >
+   Psychology > Cancellations*, in hours, 24 by default) is flagged as late.
 
 Reception manages every appointment. A therapist sees their own agenda and can
 only change the status.
