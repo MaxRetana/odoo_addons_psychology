@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="report_consent">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h3 t-field="doc.template_id.name" />
+                        <p>Paciente: <span t-field="doc.patient_id.partner_id.name" /></p>
+                        <div t-field="doc.body" />
+                        <p>Firma: <span t-field="doc.signer_id.name" /></p>
+                        <img
+                            t-if="doc.signature"
+                            t-att-src="image_data_uri(doc.signature)"
+                            style="max-height: 4cm; max-width: 8cm;"
+                            alt="Firma"
+                        />
+                        <div t-else="" style="height: 3cm; width: 8cm; border-bottom: 1px solid black;" />
+                        <p t-if="doc.signed_date">Fecha: <span t-field="doc.signed_date" /></p>
+                        <p t-if="doc.state == 'revoked'">
+                            <strong>REVOCADO</strong> el <span t-field="doc.revoked_date" />
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_consent" model="ir.actions.report">
+        <field name="name">Consent</field>
+        <field name="model">psychology.consent</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">psychology_consent.report_consent</field>
+        <field name="binding_model_id" ref="model_psychology_consent" />
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

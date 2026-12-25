@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="psychology_assessment_view_list" model="ir.ui.view">
+        <field name="name">psychology.assessment.list</field>
+        <field name="model">psychology.assessment</field>
+        <field name="arch" type="xml">
+            <list delete="0">
+                <field name="date" />
+                <field name="patient_id" />
+                <field name="scale_id" />
+                <field name="score" />
+                <field name="interpretation" />
+                <field name="state" widget="badge" />
+            </list>
+        </field>
+    </record>
+
+    <record id="psychology_assessment_view_form" model="ir.ui.view">
+        <field name="name">psychology.assessment.form</field>
+        <field name="model">psychology.assessment</field>
+        <field name="arch" type="xml">
+            <form delete="0" duplicate="0">
+                <header>
+                    <button
+                        name="action_finish"
+                        type="object"
+                        string="Finish"
+                        class="btn-primary"
+                        invisible="not id or state != 'draft'"
+                        confirm="A finished assessment cannot be changed. Finish it?"
+                    />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="patient_id" readonly="id" options="{'no_create': True}" />
+                            <field name="scale_id" readonly="id" options="{'no_create': True}" domain="[('license_confirmed', '=', True)]" />
+                            <field name="date" readonly="state == 'done'" />
+                        </group>
+                        <group invisible="state != 'done'">
+                            <field name="score" />
+                            <field name="interpretation" />
+                            <field name="done_date" />
+                        </group>
+                    </group>
+                    <field name="instructions" invisible="not instructions" />
+                    <field name="answer_ids" invisible="not id" readonly="state == 'done'">
+                        <list editable="bottom" create="0" delete="0">
+                            <field name="scale_id" column_invisible="1" />
+                            <field name="item_id" />
+                            <field name="option_id" options="{'no_create': True, 'no_open': True}" />
+                        </list>
+                    </field>
+                    <group>
+                        <field name="observations" readonly="state == 'done'" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="psychology_scale_view_list" model="ir.ui.view">
+        <field name="name">psychology.scale.list</field>
+        <field name="model">psychology.scale</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="license_note" />
+                <field name="license_confirmed" />
+            </list>
+        </field>
+    </record>
+
+    <record id="psychology_scale_view_form" model="ir.ui.view">
+        <field name="name">psychology.scale.form</field>
+        <field name="model">psychology.scale</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="license_note" />
+                            <field name="license_confirmed" />
+                        </group>
+                        <group>
+                            <field name="active" widget="boolean_toggle" />
+                            <field name="company_id" groups="base.group_multi_company" />
+                        </group>
+                    </group>
+                    <group>
+                        <field name="instructions" />
+                    </group>
+                    <notebook>
+                        <page string="Items" name="items">
+                            <field name="item_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle" />
+                                    <field name="name" />
+                                    <field name="reverse" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Answer options" name="options">
+                            <field name="option_ids">
+                                <list editable="bottom">
+                                    <field name="name" />
+                                    <field name="value" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Score ranges" name="ranges">
+                            <field name="range_ids">
+                                <list editable="bottom">
+                                    <field name="minimum" />
+                                    <field name="maximum" />
+                                    <field name="name" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="psychology_assessment_action" model="ir.actions.act_window">
+        <field name="name">Assessments</field>
+        <field name="res_model">psychology.assessment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="psychology_scale_action" model="ir.actions.act_window">
+        <field name="name">Scales</field>
+        <field name="res_model">psychology.scale</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_psychology_assessment"
+        name="Assessments"
+        parent="psychology_base.menu_psychology_root"
+        action="psychology_assessment_action"
+        groups="psychology_base.group_therapist"
+        sequence="25"
+    />
+    <menuitem
+        id="menu_psychology_scale"
+        name="Scales"
+        parent="psychology_base.menu_psychology_root"
+        action="psychology_scale_action"
+        groups="psychology_base.group_manager"
+        sequence="58"
+    />
+</odoo>

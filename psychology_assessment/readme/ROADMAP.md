@@ -1,0 +1,4 @@
+- Only a total sum: no subscales, weights, norms or percentiles.
+- The therapist fills in the answers: the patient cannot answer online.
+- It does not use the Surveys app, whose answers are open to every survey user.
+- No result charts over time and no PDF report.

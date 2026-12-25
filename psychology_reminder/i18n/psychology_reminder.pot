@@ -1,0 +1,303 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* psychology_reminder
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 04:17+0000\n"
+"PO-Revision-Date: 2026-12-16 04:17+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: psychology_reminder
+#: model:mail.template,body_html:psychology_reminder.mail_template_reminder
+msgid ""
+"<div>\n"
+"    <t t-set=\"when\" t-value=\"object._reminder_when(object._reminder_lang())\"/>\n"
+"    <p>Hello,</p>\n"
+"    <p>This is a reminder of your appointment on <strong t-out=\"when[0]\"/> at <strong t-out=\"when[1]\"/>.</p>\n"
+"    <p>If you cannot attend, please let us know at least 24 hours in advance.</p>\n"
+"    <p t-out=\"object.company_id.name\"/>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.model,name:psychology_reminder.model_psychology_appointment
+#: model:ir.model.fields,field_description:psychology_reminder.field_psychology_reminder__appointment_id
+msgid "Appointment"
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.model,name:psychology_reminder.model_psychology_reminder
+msgid "Appointment Reminder"
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.model.fields,field_description:psychology_reminder.field_psychology_reminder__appointment_start
+msgid "Appointment date"
+msgstr ""
+
+#. module: psychology_reminder
+#: model:mail.template,name:psychology_reminder.mail_template_reminder
+#: model:mail.template,subject:psychology_reminder.mail_template_reminder
+msgid "Appointment reminder"
+msgstr ""
+
+#. module: psychology_reminder
+#: model_terms:ir.ui.view,arch_db:psychology_reminder.res_config_settings_view_form
+msgid "Appointment reminders"
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.model.fields,field_description:psychology_reminder.field_psychology_reminder__channel
+msgid "Channel"
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.model.fields,help:psychology_reminder.field_psychology_patient__reminder_email
+#: model:ir.model.fields,help:psychology_reminder.field_psychology_patient__reminder_whatsapp
+msgid "Check only if the patient, or the guardian of a minor, agreed."
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.model,name:psychology_reminder.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.model.fields,field_description:psychology_reminder.field_psychology_reminder__company_id
+msgid "Company"
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.model,name:psychology_reminder.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.model.fields,field_description:psychology_reminder.field_psychology_reminder__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.model.fields,field_description:psychology_reminder.field_psychology_reminder__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.model.fields,field_description:psychology_reminder.field_psychology_appointment__display_name
+#: model:ir.model.fields,field_description:psychology_reminder.field_psychology_patient__display_name
+#: model:ir.model.fields,field_description:psychology_reminder.field_psychology_reminder__display_name
+#: model:ir.model.fields,field_description:psychology_reminder.field_res_company__display_name
+#: model:ir.model.fields,field_description:psychology_reminder.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.model.fields.selection,name:psychology_reminder.selection__psychology_reminder__channel__email
+msgid "Email"
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.model.fields,field_description:psychology_reminder.field_psychology_patient__reminder_email
+msgid "Email reminders"
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.model.fields,field_description:psychology_reminder.field_psychology_reminder__error
+msgid "Error"
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.model.fields.selection,name:psychology_reminder.selection__psychology_reminder__state__failed
+msgid "Failed"
+msgstr ""
+
+#. module: psychology_reminder
+#: model_terms:ir.ui.view,arch_db:psychology_reminder.res_config_settings_view_form
+msgid "Hours before the appointment. Zero disables the automatic reminders."
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.model.fields,field_description:psychology_reminder.field_psychology_appointment__id
+#: model:ir.model.fields,field_description:psychology_reminder.field_psychology_patient__id
+#: model:ir.model.fields,field_description:psychology_reminder.field_psychology_reminder__id
+#: model:ir.model.fields,field_description:psychology_reminder.field_res_company__id
+#: model:ir.model.fields,field_description:psychology_reminder.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.model.fields,field_description:psychology_reminder.field_psychology_reminder__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.model.fields,field_description:psychology_reminder.field_psychology_reminder__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.model.fields,field_description:psychology_reminder.field_psychology_reminder__date
+msgid "Last attempt"
+msgstr ""
+
+#. module: psychology_reminder
+#: model_terms:ir.ui.view,arch_db:psychology_reminder.res_config_settings_view_form
+msgid ""
+"Leave empty to use email only. The approved template receives the date, the "
+"time and the company name."
+msgstr ""
+
+#. module: psychology_reminder
+#. odoo-python
+#: code:addons/psychology_reminder/models/psychology_appointment.py:0
+msgid "Only reception sends reminders."
+msgstr ""
+
+#. module: psychology_reminder
+#. odoo-python
+#: code:addons/psychology_reminder/models/psychology_appointment.py:0
+msgid "Only upcoming open appointments are reminded."
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.model,name:psychology_reminder.model_psychology_patient
+msgid "Patient"
+msgstr ""
+
+#. module: psychology_reminder
+#: model_terms:ir.ui.view,arch_db:psychology_reminder.res_config_settings_view_form
+msgid "Psychology"
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.actions.server,name:psychology_reminder.ir_cron_reminders_ir_actions_server
+msgid "Psychology: appointment reminders"
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.model.fields,field_description:psychology_reminder.field_res_company__reminder_hours
+#: model:ir.model.fields,field_description:psychology_reminder.field_res_config_settings__reminder_hours
+msgid "Remind (hours before)"
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.model.fields,field_description:psychology_reminder.field_psychology_appointment__reminder_ids
+msgid "Reminder"
+msgstr ""
+
+#. module: psychology_reminder
+#. odoo-python
+#: code:addons/psychology_reminder/models/psychology_appointment.py:0
+msgid "Reminder sent."
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.actions.act_window,name:psychology_reminder.psychology_reminder_action
+#: model:ir.ui.menu,name:psychology_reminder.menu_psychology_reminder
+#: model_terms:ir.ui.view,arch_db:psychology_reminder.psychology_appointment_view_form
+msgid "Reminders"
+msgstr ""
+
+#. module: psychology_reminder
+#: model_terms:ir.ui.view,arch_db:psychology_reminder.psychology_appointment_view_form
+msgid "Send Reminder"
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.model.fields.selection,name:psychology_reminder.selection__psychology_reminder__state__sent
+msgid "Sent"
+msgstr ""
+
+#. module: psychology_reminder
+#. odoo-python
+#: code:addons/psychology_reminder/models/psychology_appointment.py:0
+msgid "Some reminders failed. See the reminder log."
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.model.fields,field_description:psychology_reminder.field_psychology_reminder__state
+msgid "State"
+msgstr ""
+
+#. module: psychology_reminder
+#. odoo-python
+#: code:addons/psychology_reminder/models/psychology_appointment.py:0
+msgid "The contact has no email address."
+msgstr ""
+
+#. module: psychology_reminder
+#. odoo-python
+#: code:addons/psychology_reminder/models/psychology_appointment.py:0
+msgid "The contact has no valid phone number."
+msgstr ""
+
+#. module: psychology_reminder
+#. odoo-python
+#: code:addons/psychology_reminder/models/psychology_appointment.py:0
+msgid "The patient did not agree to reminders, or the channel is not set up."
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.model.fields.selection,name:psychology_reminder.selection__psychology_reminder__channel__whatsapp
+msgid "WhatsApp"
+msgstr ""
+
+#. module: psychology_reminder
+#: model_terms:ir.ui.view,arch_db:psychology_reminder.res_config_settings_view_form
+msgid "WhatsApp Cloud API"
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.model.fields,field_description:psychology_reminder.field_res_company__whatsapp_token
+#: model:ir.model.fields,field_description:psychology_reminder.field_res_config_settings__whatsapp_token
+msgid "WhatsApp access token"
+msgstr ""
+
+#. module: psychology_reminder
+#. odoo-python
+#: code:addons/psychology_reminder/models/psychology_appointment.py:0
+msgid "WhatsApp could not be reached."
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.model.fields,field_description:psychology_reminder.field_res_company__whatsapp_phone_number_id
+#: model:ir.model.fields,field_description:psychology_reminder.field_res_config_settings__whatsapp_phone_number_id
+msgid "WhatsApp phone number ID"
+msgstr ""
+
+#. module: psychology_reminder
+#. odoo-python
+#: code:addons/psychology_reminder/models/psychology_appointment.py:0
+msgid "WhatsApp rejected the message (HTTP %s)."
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.model.fields,field_description:psychology_reminder.field_psychology_patient__reminder_whatsapp
+msgid "WhatsApp reminders"
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.model.fields,field_description:psychology_reminder.field_res_company__whatsapp_template_lang
+#: model:ir.model.fields,field_description:psychology_reminder.field_res_config_settings__whatsapp_template_lang
+msgid "WhatsApp template language"
+msgstr ""
+
+#. module: psychology_reminder
+#: model:ir.model.fields,field_description:psychology_reminder.field_res_company__whatsapp_template
+#: model:ir.model.fields,field_description:psychology_reminder.field_res_config_settings__whatsapp_template
+msgid "WhatsApp template name"
+msgstr ""
+
+#. module: psychology_reminder
+#: model_terms:ir.ui.view,arch_db:psychology_reminder.res_config_settings_view_form
+msgid "When"
+msgstr ""
