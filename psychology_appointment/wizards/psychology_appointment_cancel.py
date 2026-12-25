@@ -10,6 +10,13 @@ class PsychologyAppointmentCancel(models.TransientModel):
     appointment_id = fields.Many2one(
         "psychology.appointment", required=True, ondelete="cascade"
     )
+    cancelled_by = fields.Selection(
+        [("patient", "The patient"), ("practice", "The practice")],
+        string="Cancelled by",
+        required=True,
+        help="A cancellation by the patient with less notice than the tolerance "
+        "is charged and blocks new appointments until it is paid.",
+    )
     reason = fields.Char(required=True)
     following = fields.Boolean(string="Also cancel the following of the series")
 
@@ -32,6 +39,7 @@ class PsychologyAppointmentCancel(models.TransientModel):
             {
                 "state": "cancelled",
                 "cancel_reason": self.reason,
+                "cancelled_by": self.cancelled_by,
                 "cancel_date": fields.Datetime.now(),
             }
         )

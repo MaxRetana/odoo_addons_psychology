@@ -4,7 +4,7 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
 OPEN_STATES = ("scheduled", "confirmed")
-THERAPIST_FIELDS = {"state", "cancel_reason", "cancel_date"}
+THERAPIST_FIELDS = {"state", "cancel_reason", "cancel_date", "cancelled_by"}
 EVENT_FIELDS = {"start", "duration", "therapist_id", "state"}
 
 
@@ -55,8 +55,15 @@ class PsychologyAppointment(models.Model):
     )
     cancel_reason = fields.Char(copy=False)
     cancel_date = fields.Datetime(string="Cancelled on", copy=False)
+    cancelled_by = fields.Selection(
+        [("patient", "Patient"), ("practice", "Practice")], copy=False
+    )
     late_cancel = fields.Boolean(
-        string="Late cancellation", compute="_compute_late_cancel", store=True
+        string="Late cancellation",
+        compute="_compute_late_cancel",
+        store=True,
+        help="The patient cancelled with less notice than the tolerance. A "
+        "cancellation made by the practice is never late.",
     )
     series_id = fields.Many2one(
         "psychology.appointment",
@@ -87,7 +94,7 @@ class PsychologyAppointment(models.Model):
                 hours=appointment.duration
             )
 
-    @api.depends("cancel_date", "start")
+    @api.depends("cancel_date", "cancelled_by", "start")
     def _compute_late_cancel(self):
         # The tolerance of the company when it is cancelled: changing the setting
         # later does not rewrite past cancellations (it is not a dependency).
@@ -95,8 +102,10 @@ class PsychologyAppointment(models.Model):
             notice = timedelta(
                 hours=appointment.company_id.sudo().cancel_tolerance_hours
             )
-            appointment.late_cancel = bool(appointment.cancel_date) and (
-                appointment.start - appointment.cancel_date < notice
+            appointment.late_cancel = (
+                bool(appointment.cancel_date)
+                and appointment.cancelled_by == "patient"
+                and appointment.start - appointment.cancel_date < notice
             )
 
     # A therapist may cover a patient that is not assigned to them: they see the

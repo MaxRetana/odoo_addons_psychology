@@ -70,6 +70,7 @@ class PsychologyPortal(CustomerPortal):
                 "local": self._local,
                 "booked": booked,
                 "can_book": bool(self._patients()),
+                "owed": self._patients()._get_pending_penalties(),
             },
         )
 
@@ -117,6 +118,8 @@ class PsychologyPortal(CustomerPortal):
                 "patients": self._patients(),
                 "patient": patient,
                 "days": days,
+                "owed": patient._get_pending_penalties(),
+                "local": self._local,
                 "has_free": any(free for _day, slots in days for *_x, free in slots),
                 "error": error,
                 "timezone": calendar.tz,

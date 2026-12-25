@@ -87,7 +87,10 @@ class TestPsychologyAppointment(TransactionCase):
     def test_cancel_frees_the_slot(self):
         event = self.appointment.sudo().event_id
         self._wizard(
-            "psychology.appointment.cancel", self.therapist, reason="Sick"
+            "psychology.appointment.cancel",
+            self.therapist,
+            reason="Sick",
+            cancelled_by="practice",
         ).action_apply()
         self.assertEqual(self.appointment.state, "cancelled")
         self.assertFalse(self.appointment.late_cancel)
@@ -97,17 +100,25 @@ class TestPsychologyAppointment(TransactionCase):
     def test_late_cancellation(self):
         now = fields.Datetime.now()
         self.appointment.start = now + timedelta(hours=2)
-        self._wizard("psychology.appointment.cancel", reason="Late").action_apply()
+        self._wizard(
+            "psychology.appointment.cancel", reason="Late", cancelled_by="patient"
+        ).action_apply()
         self.assertTrue(self.appointment.late_cancel)
 
     def test_cancellation_tolerance_default_is_one_day(self):
         self.assertEqual(self.env.company.cancel_tolerance_hours, 24)
 
-    def _cancel_in(self, hours_ahead):
-        appointment = self._book(self.start + timedelta(days=30))
+    def _cancel_in(self, hours_ahead, by="patient"):
+        # A new patient each time: a late cancellation blocks the same patient.
+        patient = self.env["psychology.patient"].create(
+            {"name": "Tolerance Patient", "therapist_id": self.therapist.id}
+        )
+        appointment = self.env["psychology.appointment"].create(
+            {"patient_id": patient.id, "start": self.start + timedelta(days=30)}
+        )
         appointment.start = fields.Datetime.now() + timedelta(hours=hours_ahead)
         wizard = self.env["psychology.appointment.cancel"].create(
-            {"appointment_id": appointment.id, "reason": "x"}
+            {"appointment_id": appointment.id, "reason": "x", "cancelled_by": by}
         )
         wizard.action_apply()
         return appointment
@@ -143,6 +154,9 @@ class TestPsychologyAppointment(TransactionCase):
         settings.execute()
         self.assertEqual(self.env.company.cancel_tolerance_hours, 6)
 
+    def test_practice_cancellation_is_never_late(self):
+        self.assertFalse(self._cancel_in(1, by="practice").late_cancel)
+
     def test_repeat_and_cancel_series(self):
         self._wizard("psychology.appointment.repeat", count=3).action_apply()
         series = self.env["psychology.appointment"].search(
@@ -153,7 +167,10 @@ class TestPsychologyAppointment(TransactionCase):
             [self.start + timedelta(weeks=i) for i in (1, 2, 3)],
         )
         self._wizard(
-            "psychology.appointment.cancel", reason="Ends", following=True
+            "psychology.appointment.cancel",
+            reason="Ends",
+            following=True,
+            cancelled_by="practice",
         ).action_apply()
         self.assertEqual(set(series.mapped("state")), {"cancelled"})
 

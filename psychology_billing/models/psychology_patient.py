@@ -26,6 +26,27 @@ class PsychologyPatient(models.Model):
         groups="psychology_base.group_reception",
     )
 
+    penalty_pending_count = fields.Integer(
+        compute="_compute_penalty_pending_count",
+        groups="psychology_base.group_reception",
+    )
+
+    def _get_pending_penalties(self):
+        """No-shows and late cancellations still owed, oldest first."""
+        return (
+            self.env["psychology.appointment"]
+            .sudo()
+            .search(
+                [("patient_id", "in", self.ids), ("penalty_pending", "=", True)],
+                order="start",
+            )
+        )
+
+    def _compute_penalty_pending_count(self):
+        counts = self._get_pending_penalties().grouped("patient_id")
+        for patient in self:
+            patient.penalty_pending_count = len(counts.get(patient, []))
+
     def _get_billing_partner(self):
         self.ensure_one()
         patient = self.sudo()

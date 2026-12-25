@@ -333,3 +333,29 @@ msgstr ""
 #: model:ir.model.fields,help:psychology_appointment.field_res_config_settings__cancel_tolerance_hours
 msgid "A patient who cancels with less notice than this pays the session. Hours, so that less than a day can be set."
 msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment__cancelled_by
+#: model:ir.model.fields,field_description:psychology_appointment.field_psychology_appointment_cancel__cancelled_by
+msgid "Cancelled by"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields.selection,name:psychology_appointment.selection__psychology_appointment_cancel__cancelled_by__patient
+msgid "The patient"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields.selection,name:psychology_appointment.selection__psychology_appointment_cancel__cancelled_by__practice
+msgid "The practice"
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields,help:psychology_appointment.field_psychology_appointment_cancel__cancelled_by
+msgid "A cancellation by the patient with less notice than the tolerance is charged and blocks new appointments until it is paid."
+msgstr ""
+
+#. module: psychology_appointment
+#: model:ir.model.fields,help:psychology_appointment.field_psychology_appointment__late_cancel
+msgid "The patient cancelled with less notice than the tolerance. A cancellation made by the practice is never late."
+msgstr ""

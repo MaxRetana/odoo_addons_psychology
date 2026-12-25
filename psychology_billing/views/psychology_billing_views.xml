@@ -11,9 +11,12 @@
                         <field name="currency_id" invisible="1" />
                         <field name="price" readonly="billing_state in ('package', 'invoiced', 'paid')" />
                         <field name="waived" readonly="billing_state in ('invoiced', 'paid')" />
+                        <field name="waive_reason" invisible="not waived" required="waived and state in ('no_show', 'cancelled')" />
                     </group>
                     <group>
                         <field name="billing_state" />
+                        <field name="penalty_pending" invisible="not penalty_pending" />
+                        <field name="penalty_paid" invisible="not penalty_paid" />
                         <field name="package_id" invisible="not package_id" />
                         <field name="invoice_id" invisible="not invoice_id" />
                     </group>
@@ -45,6 +48,12 @@
                     string="To invoice"
                     name="to_invoice"
                     domain="[('billing_state', '=', 'to_invoice')]"
+                    groups="psychology_base.group_reception"
+                />
+                <filter
+                    string="Pending payment"
+                    name="penalty_pending"
+                    domain="[('penalty_pending', '=', True)]"
                     groups="psychology_base.group_reception"
                 />
                 <filter string="Date" name="filter_start" date="start" />
@@ -116,6 +125,12 @@
         <field name="model">psychology.patient</field>
         <field name="inherit_id" ref="psychology_base.psychology_patient_view_form" />
         <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="before">
+                <field name="penalty_pending_count" invisible="1" />
+                <div class="alert alert-warning" role="alert" invisible="penalty_pending_count == 0" groups="psychology_base.group_reception">
+                    This patient owes a no-show or late cancellation and cannot be given new appointments until it is paid or forgiven.
+                </div>
+            </xpath>
             <xpath expr="//notebook" position="inside">
                 <page string="Billing" name="billing" groups="psychology_base.group_reception">
                     <group>

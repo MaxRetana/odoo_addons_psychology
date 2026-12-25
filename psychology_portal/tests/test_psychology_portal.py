@@ -1,5 +1,5 @@
 import base64
-from datetime import date
+from datetime import date, timedelta
 
 from odoo import fields, http
 from odoo.exceptions import AccessError, ValidationError
@@ -230,3 +230,28 @@ class TestPsychologyPortal(HttpCase):
         html = self.url_open("/my/psychology/book").text
         self.assertIn("There are no free times", html)
         self.assertNotIn("btn-success", html)
+
+    def _owe(self, patient):
+        appointment = self.env["psychology.appointment"].create(
+            {
+                "patient_id": patient.id,
+                "start": fields.Datetime.now() - timedelta(days=2),
+            }
+        )
+        appointment.action_no_show()
+        return appointment
+
+    def test_patient_with_a_pending_payment_cannot_book(self):
+        self._owe(self.patient)
+        start = self._slots()[0]
+        with self.assertRaises(ValidationError):
+            self.env["psychology.appointment"]._portal_book(self.patient, start)
+
+    def test_pages_tell_about_the_pending_payment(self):
+        self.authenticate("portal_adult", "portal_adult")
+        for path in ("/my/psychology/appointments", "/my/psychology/book"):
+            self.assertNotIn("pending payment", self.url_open(path).text)
+        self._owe(self.patient)
+        for path in ("/my/psychology/appointments", "/my/psychology/book"):
+            self.assertIn("pending payment", self.url_open(path).text, path)
+        self.assertNotIn("btn-success", self.url_open("/my/psychology/book").text)
