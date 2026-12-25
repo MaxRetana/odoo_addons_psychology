@@ -15,5 +15,9 @@
         "psychology_billing",
         "psychology_consent",
     ],
-    "data": ["views/portal_templates.xml"],
+    "data": [
+        "data/res_config_data.xml",
+        "views/portal_templates.xml",
+        "views/psychology_patient_views.xml",
+    ],
 }

@@ -11,7 +11,9 @@ Add the repository to the addons path and install *Psychology Portal*.
 
 ## Usage
 
-1. Grant portal access to the patient's contact (or to the guardian's).
+1. Reception opens the patient and presses *Invite to Portal*: the invitation goes
+   to the patient, or to the guardians if a minor. Patients never register by
+   themselves nor choose their therapist.
 2. Set the therapist of the patient, the company working hours and their time
    zone. Holidays are the global time off of those working hours.
 3. In **My account** the patient can:

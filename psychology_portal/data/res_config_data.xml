@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <!-- Patients never sign up by themselves: the practice registers them and
+         invites them to the portal. -->
+    <function
+        model="ir.config_parameter"
+        name="set_param"
+        eval="('auth_signup.invitation_scope', 'b2b')"
+    />
+</odoo>

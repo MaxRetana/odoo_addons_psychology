@@ -179,3 +179,13 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:psychology_portal.portal_appointments
 msgid "Your invoices and receipts"
 msgstr ""
+
+#. module: psychology_portal
+#: code:addons/psychology_portal/models/psychology_patient.py
+msgid "Only reception can give access to the portal."
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.psychology_patient_view_form
+msgid "Invite to Portal"
+msgstr ""
