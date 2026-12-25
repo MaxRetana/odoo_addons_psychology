@@ -1,0 +1,324 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* psychology_consent
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 01:07+0000\n"
+"PO-Revision-Date: 2026-12-16 01:07+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: psychology_consent
+#: model_terms:ir.ui.view,arch_db:psychology_consent.report_consent
+msgid "<strong>REVOCADO</strong> el"
+msgstr ""
+
+#. module: psychology_consent
+#. odoo-python
+#: code:addons/psychology_consent/models/psychology_consent.py:0
+msgid "A revoked consent cannot be changed."
+msgstr "Un consentimiento revocado no se puede modificar."
+
+#. module: psychology_consent
+#. odoo-python
+#: code:addons/psychology_consent/models/ir_attachment.py:0
+#: code:addons/psychology_consent/models/psychology_consent.py:0
+msgid "A signed consent cannot be changed."
+msgstr "Un consentimiento firmado no se puede modificar."
+
+#. module: psychology_consent
+#. odoo-python
+#: code:addons/psychology_consent/models/psychology_consent.py:0
+msgid "A signed consent cannot be deleted."
+msgstr "Un consentimiento firmado no se puede borrar."
+
+#. module: psychology_consent
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent_template__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: psychology_consent
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent__allowed_signer_ids
+msgid "Allowed Signer"
+msgstr "Firmantes permitidos"
+
+#. module: psychology_consent
+#. odoo-python
+#: code:addons/psychology_consent/models/psychology_consent.py:0
+msgid ""
+"An adult patient signs for themselves. For a minor, one of the guardians "
+"signs."
+msgstr ""
+"Un paciente adulto firma por sí mismo. Por un menor firma uno de sus "
+"tutores."
+
+#. module: psychology_consent
+#: model:ir.model,name:psychology_consent.model_ir_attachment
+msgid "Attachment"
+msgstr ""
+
+#. module: psychology_consent
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent__body
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent_template__body
+msgid "Body"
+msgstr "Texto"
+
+#. module: psychology_consent
+#. odoo-python
+#: code:addons/psychology_consent/models/psychology_consent.py:0
+msgid "Capture the signature or attach the signed copy."
+msgstr "Captura la firma o adjunta la copia firmada."
+
+#. module: psychology_consent
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent_template__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: psychology_consent
+#: model:ir.actions.report,name:psychology_consent.action_report_consent
+#: model:ir.model,name:psychology_consent.model_psychology_consent
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_patient__consent_ids
+msgid "Consent"
+msgstr "Consentimiento"
+
+#. module: psychology_consent
+#: model:ir.model,name:psychology_consent.model_psychology_consent_template
+msgid "Consent Template"
+msgstr "Plantilla de consentimiento"
+
+#. module: psychology_consent
+#: model:ir.actions.act_window,name:psychology_consent.psychology_consent_template_action
+#: model:ir.ui.menu,name:psychology_consent.menu_psychology_consent_template
+msgid "Consent Templates"
+msgstr "Plantillas de consentimiento"
+
+#. module: psychology_consent
+#: model:ir.actions.act_window,name:psychology_consent.psychology_consent_action
+#: model:ir.ui.menu,name:psychology_consent.menu_psychology_consent
+#: model_terms:ir.ui.view,arch_db:psychology_consent.psychology_patient_view_form
+msgid "Consents"
+msgstr "Consentimientos"
+
+#. module: psychology_consent
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent__create_uid
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent_template__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: psychology_consent
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent__create_date
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent_template__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: psychology_consent
+#: model:ir.model.fields,field_description:psychology_consent.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent__display_name
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent_template__display_name
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_patient__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: psychology_consent
+#: model:ir.model.fields.selection,name:psychology_consent.selection__psychology_consent__state__draft
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: psychology_consent
+#: model_terms:ir.ui.view,arch_db:psychology_consent.report_consent
+msgid "Fecha:"
+msgstr ""
+
+#. module: psychology_consent
+#: model_terms:ir.ui.view,arch_db:psychology_consent.report_consent
+msgid "Firma"
+msgstr ""
+
+#. module: psychology_consent
+#: model_terms:ir.ui.view,arch_db:psychology_consent.report_consent
+msgid "Firma:"
+msgstr ""
+
+#. module: psychology_consent
+#: model:ir.model.fields,field_description:psychology_consent.field_ir_attachment__id
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent__id
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent_template__id
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_patient__id
+msgid "ID"
+msgstr ""
+
+#. module: psychology_consent
+#: model:ir.model.fields.selection,name:psychology_consent.selection__psychology_consent_template__kind__treatment
+msgid "Informed Consent"
+msgstr "Consentimiento informado"
+
+#. module: psychology_consent
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent__write_uid
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent_template__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: psychology_consent
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent__write_date
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent_template__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: psychology_consent
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent_template__approved
+msgid "Legally reviewed"
+msgstr "Revisada legalmente"
+
+#. module: psychology_consent
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_patient__missing_consent
+msgid "Missing Consent"
+msgstr "Falta consentimiento"
+
+#. module: psychology_consent
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent_template__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: psychology_consent
+#: model:ir.model.fields,help:psychology_consent.field_psychology_consent_template__approved
+msgid "Only reviewed templates can be signed."
+msgstr "Solo se pueden firmar plantillas revisadas."
+
+#. module: psychology_consent
+#: model_terms:ir.ui.view,arch_db:psychology_consent.report_consent
+msgid "Paciente:"
+msgstr ""
+
+#. module: psychology_consent
+#: model:ir.model,name:psychology_consent.model_psychology_patient
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent__patient_id
+msgid "Patient"
+msgstr "Paciente"
+
+#. module: psychology_consent
+#: model:ir.model.fields.selection,name:psychology_consent.selection__psychology_consent_template__kind__privacy
+msgid "Privacy Notice"
+msgstr "Aviso de privacidad"
+
+#. module: psychology_consent
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent__recorded_by_id
+msgid "Recorded by"
+msgstr "Registrado por"
+
+#. module: psychology_consent
+#: model_terms:ir.ui.view,arch_db:psychology_consent.psychology_consent_view_form
+msgid "Revoke"
+msgstr "Revocar"
+
+#. module: psychology_consent
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent__revoke_reason
+msgid "Revoke Reason"
+msgstr "Motivo de revocación"
+
+#. module: psychology_consent
+#: model_terms:ir.ui.view,arch_db:psychology_consent.psychology_consent_view_form
+msgid "Revoke this consent?"
+msgstr "¿Revocar este consentimiento?"
+
+#. module: psychology_consent
+#: model:ir.model.fields.selection,name:psychology_consent.selection__psychology_consent__state__revoked
+msgid "Revoked"
+msgstr "Revocado"
+
+#. module: psychology_consent
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent__revoked_date
+msgid "Revoked on"
+msgstr "Revocado el"
+
+#. module: psychology_consent
+#: model_terms:ir.ui.view,arch_db:psychology_consent.psychology_consent_view_form
+msgid "Sign"
+msgstr "Firmar"
+
+#. module: psychology_consent
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent__signature
+msgid "Signature"
+msgstr "Firma"
+
+#. module: psychology_consent
+#: model:ir.model.fields.selection,name:psychology_consent.selection__psychology_consent__state__signed
+msgid "Signed"
+msgstr "Firmado"
+
+#. module: psychology_consent
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent__signer_id
+msgid "Signed by"
+msgstr "Firmante"
+
+#. module: psychology_consent
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent__signed_date
+msgid "Signed on"
+msgstr "Firmado el"
+
+#. module: psychology_consent
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent__scanned_file
+msgid "Signed paper copy"
+msgstr "Copia firmada en papel"
+
+#. module: psychology_consent
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent__state
+msgid "State"
+msgstr "Estado"
+
+#. module: psychology_consent
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent__template_id
+msgid "Template"
+msgstr "Plantilla"
+
+#. module: psychology_consent
+#: model_terms:ir.ui.view,arch_db:psychology_consent.psychology_patient_view_form
+msgid "The privacy notice or the informed consent is not signed."
+msgstr "Falta firmar el aviso de privacidad o el consentimiento informado."
+
+#. module: psychology_consent
+#. odoo-python
+#: code:addons/psychology_consent/models/psychology_consent.py:0
+msgid "The template has not been legally reviewed."
+msgstr "La plantilla no ha sido revisada legalmente."
+
+#. module: psychology_consent
+#. odoo-python
+#: code:addons/psychology_consent/models/psychology_consent.py:0
+msgid "This consent is already signed."
+msgstr "Este consentimiento ya está firmado."
+
+#. module: psychology_consent
+#. odoo-python
+#: code:addons/psychology_consent/models/psychology_consent_template.py:0
+msgid ""
+"This template is already in use. Duplicate it to make a new version and "
+"archive this one."
+msgstr ""
+"Esta plantilla ya está en uso. Duplícala para crear una versión nueva y "
+"archiva esta."
+
+#. module: psychology_consent
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent__kind
+#: model:ir.model.fields,field_description:psychology_consent.field_psychology_consent_template__kind
+msgid "Type"
+msgstr "Tipo"
+
+#. module: psychology_consent
+#. odoo-python
+#: code:addons/psychology_consent/models/psychology_consent.py:0
+msgid "Use the buttons to change the status."
+msgstr "Usa los botones para cambiar el estado."
+
+#. module: psychology_consent
+#. odoo-python
+#: code:addons/psychology_consent/models/psychology_consent.py:0
+msgid "Write the reason to revoke a signed consent."
+msgstr "Escribe el motivo para revocar un consentimiento firmado."
