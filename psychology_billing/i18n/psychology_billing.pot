@@ -311,3 +311,39 @@ msgstr ""
 #: model:ir.model.fields,field_description:psychology_billing.field_psychology_appointment__waive_reason
 msgid "Waive reason"
 msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "The receipt cannot be larger than 5 MB."
+msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "The receipt must be an image (JPG, PNG) or a PDF."
+msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Choose what the payment is for."
+msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "A receipt only covers pending payments of its patient."
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.actions.act_window,name:psychology_billing.psychology_receipt_action
+#: model:ir.ui.menu,name:psychology_billing.menu_psychology_receipt
+msgid "Receipts"
+msgstr ""
+
+#. module: psychology_billing
+#: model:ir.model,name:psychology_billing.model_psychology_receipt
+msgid "Payment Receipt"
+msgstr ""
+
+#. module: psychology_billing
+#: model_terms:ir.ui.view,arch_db:psychology_billing.psychology_receipt_view_search
+msgid "To review"
+msgstr ""

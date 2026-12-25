@@ -313,3 +313,39 @@ msgstr "Este paciente debe una inasistencia o cancelación tardía y no se le pu
 #: model:ir.model.fields,field_description:psychology_billing.field_psychology_appointment__waive_reason
 msgid "Waive reason"
 msgstr "Motivo del perdón"
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "The receipt cannot be larger than 5 MB."
+msgstr "El comprobante no puede pesar más de 5 MB."
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "The receipt must be an image (JPG, PNG) or a PDF."
+msgstr "El comprobante debe ser una imagen (JPG, PNG) o un PDF."
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Choose what the payment is for."
+msgstr "Elige para qué es el pago."
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "A receipt only covers pending payments of its patient."
+msgstr "Un comprobante solo cubre pagos pendientes de su paciente."
+
+#. module: psychology_billing
+#: model:ir.actions.act_window,name:psychology_billing.psychology_receipt_action
+#: model:ir.ui.menu,name:psychology_billing.menu_psychology_receipt
+msgid "Receipts"
+msgstr "Comprobantes"
+
+#. module: psychology_billing
+#: model:ir.model,name:psychology_billing.model_psychology_receipt
+msgid "Payment Receipt"
+msgstr "Comprobante de pago"
+
+#. module: psychology_billing
+#: model_terms:ir.ui.view,arch_db:psychology_billing.psychology_receipt_view_search
+msgid "To review"
+msgstr "Por revisar"

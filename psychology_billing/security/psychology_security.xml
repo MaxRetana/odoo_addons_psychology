@@ -10,4 +10,24 @@
         <field name="model_id" ref="model_psychology_package" />
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+
+    <record id="rule_receipt_company" model="ir.rule">
+        <field name="name">Receipt: multi-company</field>
+        <field name="model_id" ref="model_psychology_receipt" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_receipt_reception" model="ir.rule">
+        <field name="name">Receipt: reception sees all</field>
+        <field name="model_id" ref="model_psychology_receipt" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('psychology_base.group_reception'))]" />
+    </record>
+
+    <record id="rule_receipt_therapist" model="ir.rule">
+        <field name="name">Receipt: therapist sees those of own patients</field>
+        <field name="model_id" ref="model_psychology_receipt" />
+        <field name="domain_force">[('patient_id.therapist_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('psychology_base.group_therapist'))]" />
+    </record>
 </odoo>

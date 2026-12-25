@@ -1,2 +1,4 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_package_reception,package reception,model_psychology_package,psychology_base.group_reception,1,1,1,1
+access_receipt_reception,receipt reception,model_psychology_receipt,psychology_base.group_reception,1,1,1,0
+access_receipt_therapist,receipt therapist,model_psychology_receipt,psychology_base.group_therapist,1,0,0,0

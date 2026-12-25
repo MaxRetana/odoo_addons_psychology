@@ -205,3 +205,69 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:psychology_portal.portal_book
 msgid "You have a pending payment, so you cannot book new appointments until it is paid:"
 msgstr ""
+
+#. module: psychology_portal
+#: code:addons/psychology_portal/controllers/portal.py
+msgid "Attach your receipt."
+msgstr ""
+
+#. module: psychology_portal
+#: code:addons/psychology_portal/controllers/portal.py
+msgid "The receipt cannot be larger than 5 MB."
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_appointments
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_book
+msgid "Upload your receipt"
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_receipts
+msgid "Payment receipts"
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_receipts
+msgid "Your receipt was sent. The practice will review it."
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_receipts
+msgid "There is nothing pending to pay."
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_receipts
+msgid "Upload the screenshot or PDF of your transfer (JPG, PNG or PDF, up to 5 MB)."
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_receipts
+msgid "Reference of the transfer (optional)"
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_receipts
+msgid "Receipt"
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_receipts
+msgid "Send"
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_receipts
+msgid "Your receipts"
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_receipts
+msgid "Sent"
+msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_receipts
+msgid "Reason"
+msgstr ""
