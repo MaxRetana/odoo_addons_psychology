@@ -286,6 +286,20 @@ class TestPsychologyPortal(HttpCase):
         self.assertEqual(receipt.reference, "ABC123")
         self.assertIn("Submitted", self.url_open("/my/psychology/receipts").text)
 
+    def test_the_uploaded_file_reaches_the_chatter(self):
+        owed = self._owe(self.patient)
+        self.authenticate("portal_adult", "portal_adult")
+        self._upload({"appointment_ids": owed.id})
+        receipt = self.env["psychology.receipt"].search(
+            [("patient_id", "=", self.patient.id)]
+        )
+        [message] = receipt.message_ids.filtered(
+            lambda m: m.message_type == "comment"
+        )
+        # Even though a portal user is the one who uploads.
+        self.assertEqual(len(message.attachment_ids), 1)
+        self.assertEqual(message.attachment_ids.mimetype, "image/png")
+
     def test_wrong_files_are_refused(self):
         owed = self._owe(self.patient)
         self.authenticate("portal_adult", "portal_adult")

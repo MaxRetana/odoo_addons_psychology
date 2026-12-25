@@ -30,4 +30,18 @@
         <field name="domain_force">[('patient_id.therapist_id', '=', user.id)]</field>
         <field name="groups" eval="[(4, ref('psychology_base.group_therapist'))]" />
     </record>
+
+    <record id="rule_receipt_log_reception" model="ir.rule">
+        <field name="name">Receipt log: reception sees all</field>
+        <field name="model_id" ref="model_psychology_receipt_log" />
+        <field name="domain_force">[('receipt_id.company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('psychology_base.group_reception'))]" />
+    </record>
+
+    <record id="rule_receipt_log_therapist" model="ir.rule">
+        <field name="name">Receipt log: therapist sees those of own patients</field>
+        <field name="model_id" ref="model_psychology_receipt_log" />
+        <field name="domain_force">[('receipt_id.patient_id.therapist_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('psychology_base.group_therapist'))]" />
+    </record>
 </odoo>

@@ -183,13 +183,59 @@
         </field>
     </record>
 
+    <record id="psychology_receipt_reject_view_form" model="ir.ui.view">
+        <field name="name">psychology.receipt.reject.form</field>
+        <field name="model">psychology.receipt.reject</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="receipt_id" invisible="1" />
+                    <field name="reason" />
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Reject" class="btn-primary" />
+                    <button string="Discard" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="psychology_receipt_reject_action" model="ir.actions.act_window">
+        <field name="name">Reject Receipt</field>
+        <field name="res_model">psychology.receipt.reject</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_receipt_id': active_id}</field>
+    </record>
+
     <record id="psychology_receipt_view_form" model="ir.ui.view">
         <field name="name">psychology.receipt.form</field>
         <field name="model">psychology.receipt</field>
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <field name="state" widget="statusbar" />
+                    <button
+                        name="action_reception_approve"
+                        type="object"
+                        string="Approve (Reception)"
+                        class="btn-primary"
+                        invisible="state != 'submitted'"
+                        groups="psychology_base.group_reception"
+                    />
+                    <button
+                        name="action_approve"
+                        type="object"
+                        string="Approve (Therapist)"
+                        class="btn-primary"
+                        invisible="state != 'reception_approved'"
+                    />
+                    <button
+                        name="%(psychology_receipt_reject_action)d"
+                        type="action"
+                        string="Reject"
+                        invisible="state not in ('submitted', 'reception_approved')"
+                    />
+                    <field name="state" widget="statusbar" statusbar_visible="submitted,reception_approved,approved" />
                 </header>
                 <sheet>
                     <group>
@@ -212,7 +258,20 @@
                             <field name="reject_reason" invisible="not reject_reason" />
                         </group>
                     </group>
+                    <notebook>
+                        <page string="Log" name="log">
+                            <field name="log_ids">
+                                <list>
+                                    <field name="create_date" string="Date" />
+                                    <field name="user_id" />
+                                    <field name="action" />
+                                    <field name="reason" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
                 </sheet>
+                <chatter />
             </form>
         </field>
     </record>

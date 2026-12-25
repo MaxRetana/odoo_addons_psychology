@@ -279,6 +279,29 @@ class TestPsychologyBilling(AccountTestInvoicingCommon):
                 {"patient_id": self.patient.id, "file": b64(PNG)}
             )
 
+    def test_the_file_is_in_the_chatter_with_its_preview(self):
+        owed = self._cancel(self._book(0))
+        receipt = self._receipt(owed, reference="TRF-1")
+        [message] = receipt.message_ids.filtered(
+            lambda m: m.message_type == "comment"
+        )
+        [attachment] = message.attachment_ids
+        self.assertEqual(attachment.name, "transfer.png")
+        self.assertEqual(attachment.mimetype, "image/png")
+        self.assertEqual(attachment.res_model, "psychology.receipt")
+        self.assertEqual(attachment.res_id, receipt.id)
+        self.assertEqual(receipt.display_name, "%s - TRF-1" % self.patient.name)
+        # Whoever cannot read the receipt cannot read its attachment either.
+        other = new_test_user(
+            self.env,
+            "psy_other_chat",
+            groups="psychology_base.group_therapist",
+            company_id=self.env.company.id,
+        )
+        self.assertTrue(attachment.with_user(self.therapist).datas)
+        with self.assertRaises(AccessError):
+            attachment.with_user(other).datas  # noqa: B018
+
     def test_receipt_is_restricted(self):
         owed = self._cancel(self._book(0))
         receipt = self._receipt(owed)
@@ -312,3 +335,159 @@ class TestPsychologyBilling(AccountTestInvoicingCommon):
         self.assertTrue(attachment)
         with self.assertRaises(AccessError):
             attachment.with_user(other_therapist).datas
+
+    def _owed_receipt(self, email="patient@example.com"):
+        self.patient.sudo().email = email
+        return self._receipt(self._cancel(self._book(0)))
+
+    def _approve_fully(self, receipt):
+        receipt.with_user(self.reception).action_reception_approve()
+        receipt.with_user(self.therapist).action_approve()
+
+    def test_two_step_approval_unblocks_the_patient(self):
+        receipt = self._owed_receipt()
+        owed = receipt.appointment_ids
+        # Uploading tells reception, and only reception.
+        activities = receipt.sudo().activity_ids
+        self.assertEqual(activities.user_id, self.reception)
+        with self.assertRaises(ValidationError):
+            self._book(5)
+
+        receipt.with_user(self.reception).action_reception_approve()
+        self.assertEqual(receipt.state, "reception_approved")
+        self.assertIn(self.therapist, receipt.sudo().activity_ids.user_id)
+        with self.assertRaises(ValidationError):
+            self._book(5)  # still blocked: the therapist has not reviewed it
+
+        receipt.with_user(self.therapist).action_approve()
+        self.assertEqual(receipt.state, "approved")
+        self.assertTrue(owed.sudo().penalty_paid)
+        self.assertFalse(owed.sudo().penalty_pending)
+        self._book(5)
+        mail = self.env["mail.mail"].sudo().search([("email_to", "=", "patient@example.com")])
+        self.assertTrue(mail)
+        self.assertEqual(
+            receipt.sudo().log_ids.mapped("action"),
+            ["submitted", "reception_approved", "approved"],
+        )
+        self.assertEqual(
+            receipt.sudo().log_ids.user_id, self.reception | self.therapist
+        )
+
+    def test_the_order_and_the_roles_are_enforced(self):
+        receipt = self._owed_receipt()
+        other = new_test_user(
+            self.env,
+            "psy_other",
+            groups="psychology_base.group_therapist",
+            company_id=self.env.company.id,
+        )
+        with self.assertRaises(UserError):
+            receipt.with_user(self.therapist).action_approve()  # reception first
+        with self.assertRaises(AccessError):
+            receipt.with_user(self.therapist).action_reception_approve()
+        receipt.with_user(self.reception).action_reception_approve()
+        with self.assertRaises(UserError):
+            receipt.with_user(self.reception).action_reception_approve()
+        for user in (self.reception, other):
+            with self.assertRaises(AccessError):
+                receipt.with_user(user).action_approve()
+        receipt.with_user(self.therapist).action_approve()
+
+    def test_nobody_approves_both_steps(self):
+        boss = new_test_user(
+            self.env,
+            "psy_boss",
+            groups="psychology_base.group_manager",
+            company_id=self.env.company.id,
+        )
+        self.patient.sudo().therapist_id = boss
+        receipt = self._owed_receipt()
+        receipt.with_user(boss).action_reception_approve()
+        with self.assertRaises(UserError):
+            receipt.with_user(boss).action_approve()
+        self.assertEqual(receipt.state, "reception_approved")
+
+    def test_rejection_by_reception_keeps_the_block(self):
+        receipt = self._owed_receipt()
+        with self.assertRaises(UserError):
+            receipt.with_user(self.reception).action_reject("")
+        self.env["psychology.receipt.reject"].with_user(self.reception).create(
+            {"receipt_id": receipt.id, "reason": "Blurry"}
+        ).action_apply()
+        self.assertEqual(receipt.state, "rejected")
+        self.assertEqual(receipt.reject_reason, "Blurry")
+        self.assertTrue(receipt.appointment_ids.sudo().penalty_pending)
+        with self.assertRaises(ValidationError):
+            self._book(5)
+        mail = self.env["mail.mail"].sudo().search([("email_to", "=", "patient@example.com")])
+        self.assertIn("Blurry", mail[0].body_html)
+        # They can try again.
+        again = self._receipt(receipt.appointment_ids)
+        self._approve_fully(again)
+        self._book(5)
+
+    def test_rejection_by_the_therapist(self):
+        receipt = self._owed_receipt()
+        with self.assertRaises(AccessError):
+            receipt.with_user(self.therapist).action_reject("Not mine")
+        receipt.with_user(self.reception).action_reception_approve()
+        with self.assertRaises(AccessError):
+            receipt.with_user(self.reception).action_reject("Not yours")
+        receipt.with_user(self.therapist).action_reject("Wrong amount")
+        self.assertEqual(receipt.state, "rejected")
+        self.assertEqual(receipt.sudo().log_ids[-1].reason, "Wrong amount")
+
+    def test_each_step_closes_the_activities_it_answers(self):
+        def open_for(receipt):
+            return receipt.sudo().activity_ids.user_id
+
+        receipt = self._owed_receipt()
+        self.assertIn(self.reception, open_for(receipt))
+        receipt.with_user(self.reception).action_reception_approve()
+        self.assertEqual(open_for(receipt), self.therapist)
+        receipt.with_user(self.therapist).action_approve()
+        self.assertFalse(open_for(receipt))
+        rejected = self._owed_receipt()
+        rejected.with_user(self.reception).action_reject("Blurry")
+        self.assertFalse(open_for(rejected))
+
+    def test_reviewed_receipts_and_the_log_are_final(self):
+        receipt = self._owed_receipt()
+        self._approve_fully(receipt)
+        for vals in ({"amount": 1}, {"reference": "x"}, {"file": b64(PDF)}):
+            with self.assertRaises(UserError):
+                receipt.with_user(self.reception).write(vals)
+        with self.assertRaises(AccessError):
+            receipt.with_user(self.reception).unlink()
+        with self.assertRaises(UserError):
+            receipt.sudo().unlink()
+        log = receipt.sudo().log_ids[0]
+        with self.assertRaises(UserError):
+            log.write({"reason": "edited"})
+        with self.assertRaises(UserError):
+            log.unlink()
+        with self.assertRaises(AccessError):
+            self.env["psychology.receipt.log"].with_user(self.reception).create(
+                {"receipt_id": receipt.id, "action": "approved", "user_id": 1}
+            )
+
+    def test_a_guardian_is_notified_for_a_minor(self):
+        guardian = self.env["res.partner"].create(
+            {"name": "Test Guardian", "email": "guardian@example.com"}
+        )
+        minor = self.env["psychology.patient"].sudo().create(
+            {
+                "name": "Test Minor Two",
+                "therapist_id": self.therapist.id,
+                "birthdate": fields.Date.today() - relativedelta(years=9),
+                "guardian_ids": [Command.link(guardian.id)],
+                "email": "minor@example.com",
+            }
+        )
+        receipt = self._receipt(self._cancel(self._book(0, patient=minor)))
+        self._approve_fully(receipt)
+        mails = self.env["mail.mail"].sudo().search(
+            [("email_to", "in", ["guardian@example.com", "minor@example.com"])]
+        )
+        self.assertEqual(mails.mapped("email_to"), ["guardian@example.com"])
