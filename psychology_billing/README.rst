@@ -25,7 +25,8 @@ Usage
 4. A payment of a no-show or late cancellation is proven with a receipt (photo,
    screenshot or PDF of the transfer, up to 5 MB) in *Psychology > Receipts*:
    the patient sends it from the portal, or reception loads it for them.
-   Only reception and the patient's therapist can see it. It is reviewed in two
+   Only reception and the patient's therapist can see it, and the file also
+   shows in the chatter of the receipt, with its preview. It is reviewed in two
    steps, in order: reception approves, then the patient's therapist approves
    (nobody can approve both). Each step is told by an activity. When both
    approve, the payment counts as paid and the patient can book again; if one

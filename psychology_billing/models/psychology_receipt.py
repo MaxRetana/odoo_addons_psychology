@@ -17,7 +17,7 @@ READERS = "psychology_base.group_reception,psychology_base.group_therapist"
 class PsychologyReceipt(models.Model):
     _name = "psychology.receipt"
     _description = "Payment Receipt"
-    # Only for the activities that tell each reviewer: the form shows no chatter.
+    # The activities tell each reviewer; the chatter shows the uploaded file.
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "id desc"
 
@@ -116,8 +116,39 @@ class PsychologyReceipt(models.Model):
         ).create(vals_list)
         for receipt in receipts:
             receipt._log("submitted")
+            receipt._post_file()
             receipt._notify_reception()
         return receipts
+
+    @api.depends("patient_id", "reference")
+    def _compute_display_name(self):
+        for receipt in self:
+            receipt.display_name = " - ".join(
+                filter(None, [receipt.patient_id.name, receipt.reference])
+            ) or self.env._("New")
+
+    def _post_file(self):
+        """Put the receipt in the chatter as an attachment, so whoever reviews it
+        sees the preview there. The chatter is only read by those who can read
+        the receipt: the attachment follows the access of the record.
+        """
+        self.ensure_one()
+        receipt = self.sudo()
+        attachment = self.env["ir.attachment"].sudo().create(
+            {
+                "name": receipt.filename or self.env._("Receipt"),
+                "datas": receipt.file,
+                "res_model": self._name,
+                "res_id": self.id,
+            }
+        )
+        receipt.message_post(
+            body=self.env._("Payment receipt uploaded."),
+            attachment_ids=attachment.ids,
+            message_type="comment",
+            subtype_xmlid="mail.mt_note",
+            author_id=self.env.user.partner_id.id,
+        )
 
     def write(self, vals):
         # Once it has been reviewed, what was reviewed cannot change: corrections

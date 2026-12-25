@@ -13,8 +13,12 @@ Cobrar sesiones sueltas y en paquete, registrar anticipos y cerrar el mes.
 - La revisión del comprobante va en orden: recepción y después el terapeuta del
   paciente (los dos grupos ya existentes), y nadie aprueba los dos pasos. Cada
   paso deja una línea en `psychology.receipt.log`, que no se edita ni se borra.
-  Los avisos son actividades de Odoo (el modelo hereda `mail.thread` solo por
-  eso; el formulario no muestra chatter) y un correo al paciente o a los tutores.
+  Los avisos son actividades de Odoo y un correo al paciente o a los tutores. Al
+  subirlo, el archivo también se publica en el chatter del formulario como un
+  adjunto aparte (`ir.attachment` ligado al comprobante, para que se vea su vista
+  previa); el campo `file` sigue siendo la copia que valida y que se revisa. El
+  adjunto sigue el acceso del comprobante: solo recepción y el terapeuta del
+  paciente lo leen.
   Un comprobante revisado queda fijo: las correcciones son otro comprobante.
 - El comprobante (`psychology.receipt`) cubre una o más citas con pago pendiente
   del mismo paciente. El archivo es un adjunto ligado al registro, así que hereda

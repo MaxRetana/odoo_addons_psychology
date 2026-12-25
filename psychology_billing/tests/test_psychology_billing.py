@@ -279,6 +279,29 @@ class TestPsychologyBilling(AccountTestInvoicingCommon):
                 {"patient_id": self.patient.id, "file": b64(PNG)}
             )
 
+    def test_the_file_is_in_the_chatter_with_its_preview(self):
+        owed = self._cancel(self._book(0))
+        receipt = self._receipt(owed, reference="TRF-1")
+        [message] = receipt.message_ids.filtered(
+            lambda m: m.message_type == "comment"
+        )
+        [attachment] = message.attachment_ids
+        self.assertEqual(attachment.name, "transfer.png")
+        self.assertEqual(attachment.mimetype, "image/png")
+        self.assertEqual(attachment.res_model, "psychology.receipt")
+        self.assertEqual(attachment.res_id, receipt.id)
+        self.assertEqual(receipt.display_name, "%s - TRF-1" % self.patient.name)
+        # Whoever cannot read the receipt cannot read its attachment either.
+        other = new_test_user(
+            self.env,
+            "psy_other_chat",
+            groups="psychology_base.group_therapist",
+            company_id=self.env.company.id,
+        )
+        self.assertTrue(attachment.with_user(self.therapist).datas)
+        with self.assertRaises(AccessError):
+            attachment.with_user(other).datas  # noqa: B018
+
     def test_receipt_is_restricted(self):
         owed = self._cancel(self._book(0))
         receipt = self._receipt(owed)

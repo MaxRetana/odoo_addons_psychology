@@ -487,3 +487,8 @@ msgstr ""
 #: code:addons/psychology_billing/models/psychology_receipt.py
 msgid "Log"
 msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Payment receipt uploaded."
+msgstr ""
