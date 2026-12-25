@@ -1,4 +1,4 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_patient_reception,patient reception,model_psychology_patient,group_reception,1,1,1,0
-access_patient_therapist,patient therapist,model_psychology_patient,group_therapist,1,0,0,0
+access_patient_therapist,patient therapist,model_psychology_patient,group_therapist,1,0,1,0
 access_patient_manager,patient manager,model_psychology_patient,group_manager,1,1,1,1

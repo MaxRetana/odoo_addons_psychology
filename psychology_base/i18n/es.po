@@ -813,3 +813,18 @@ msgstr ""
 #: model:ir.model.fields,field_description:psychology_base.field_psychology_patient__zip
 msgid "Zip"
 msgstr ""
+
+#. module: psychology_base
+#: code:addons/psychology_base/models/psychology_patient.py
+msgid "A therapist can only register their own patients."
+msgstr "Un terapeuta solo puede registrar a sus propios pacientes."
+
+#. module: psychology_base
+#: code:addons/psychology_base/models/psychology_patient.py
+msgid "Every patient needs an assigned therapist."
+msgstr "Todo paciente necesita un terapeuta asignado."
+
+#. module: psychology_base
+#: model_terms:ir.ui.view,arch_db:psychology_base.psychology_patient_view_search
+msgid "Without Therapist"
+msgstr "Sin terapeuta"

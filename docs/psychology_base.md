@@ -13,7 +13,11 @@ cada terapeuta vea a los pacientes de los demás.
 ## Decisiones
 - Modelo propio en vez de campos en `res.partner`: las reglas sobre contactos
   dejarían ver pacientes a usuarios sin rol de psicología.
-- Terapeuta no hereda Recepción y solo tiene lectura.
+- Terapeuta no hereda Recepción y solo tiene lectura, salvo que puede dar de alta
+  pacientes: se le asignan a él y no puede dárselos a otro. Como no puede crear
+  contactos, el alta se hace con permisos elevados tras validar esa regla.
+- El terapeuta es obligatorio (restricción en modelo y vista). Los pacientes
+  anteriores sin terapeuta se listan con el filtro «Sin terapeuta».
 
 ## Cómo probar
     odoo-bin -d pruebas -i psychology_base --test-enable --test-tags /psychology_base --stop-after-init

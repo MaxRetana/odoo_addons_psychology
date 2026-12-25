@@ -1,7 +1,7 @@
 from dateutil.relativedelta import relativedelta
 
 from odoo import api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessError, ValidationError
 
 ADULT_AGE = 18
 
@@ -30,6 +30,7 @@ class PsychologyPatient(models.Model):
         "res.users",
         string="Therapist",
         index=True,
+        default=lambda self: self._default_therapist(),
         domain=lambda self: [
             (
                 "all_group_ids",
@@ -50,6 +51,43 @@ class PsychologyPatient(models.Model):
         "UNIQUE(partner_id, company_id)",
         "This contact is already a patient.",
     )
+
+    @api.model
+    def _default_therapist(self):
+        """A therapist who registers a patient is, by default, their therapist."""
+        return self.env.user if self._is_therapist_only() else self.env["res.users"]
+
+    @api.model
+    def _is_therapist_only(self):
+        user = self.env.user
+        return user.has_group("psychology_base.group_therapist") and not (
+            user.has_group("psychology_base.group_reception")
+        )
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        if not self._is_therapist_only():
+            return super().create(vals_list)
+        # A therapist only registers patients for themselves. They cannot create
+        # contacts, so the record is created with elevated rights once checked.
+        user = self.env.user
+        for vals in vals_list:
+            if vals.get("therapist_id", user.id) != user.id:
+                raise AccessError(
+                    self.env._("A therapist can only register their own patients.")
+                )
+            vals["therapist_id"] = user.id
+        return (
+            super(PsychologyPatient, self.sudo()).create(vals_list).with_env(self.env)
+        )
+
+    @api.constrains("therapist_id", "partner_id")
+    def _check_therapist(self):
+        for patient in self:
+            if not patient.therapist_id:
+                raise ValidationError(
+                    self.env._("Every patient needs an assigned therapist.")
+                )
 
     @api.depends("birthdate")
     def _compute_age(self):
