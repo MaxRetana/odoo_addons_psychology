@@ -273,3 +273,13 @@ msgstr "Enviado"
 #: model_terms:ir.ui.view,arch_db:psychology_portal.portal_receipts
 msgid "Reason"
 msgstr "Motivo"
+
+#. module: psychology_portal
+#: code:addons/psychology_portal/models/psychology_appointment.py
+msgid "%(patient)s booked an appointment with %(therapist)s for %(when)s."
+msgstr "%(patient)s reservó una cita con %(therapist)s para el %(when)s."
+
+#. module: psychology_portal
+#: code:addons/psychology_portal/models/psychology_appointment.py
+msgid "New appointment booked"
+msgstr "Nueva cita reservada"

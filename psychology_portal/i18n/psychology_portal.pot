@@ -271,3 +271,13 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:psychology_portal.portal_receipts
 msgid "Reason"
 msgstr ""
+
+#. module: psychology_portal
+#: code:addons/psychology_portal/models/psychology_appointment.py
+msgid "%(patient)s booked an appointment with %(therapist)s for %(when)s."
+msgstr ""
+
+#. module: psychology_portal
+#: code:addons/psychology_portal/models/psychology_appointment.py
+msgid "New appointment booked"
+msgstr ""
