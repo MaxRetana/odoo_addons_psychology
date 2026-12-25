@@ -347,3 +347,143 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:psychology_billing.psychology_receipt_view_search
 msgid "To review"
 msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Only reception reviews this step."
+msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "This receipt is not waiting for reception."
+msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Only the therapist of the patient reviews this step."
+msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Reception must approve the receipt first."
+msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "You cannot approve both steps of the same receipt."
+msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Your payment was accepted"
+msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Your receipt was approved. You can book appointments again."
+msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "This receipt was already reviewed."
+msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "You cannot review this step."
+msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Say why the receipt is rejected."
+msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Your receipt was rejected"
+msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Your receipt was rejected: %s. You can upload another one."
+msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Review a payment receipt"
+msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "%s uploaded a payment receipt."
+msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Reception approved the receipt of %s."
+msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "A reviewed receipt cannot be changed."
+msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "A receipt cannot be deleted."
+msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "The log cannot be changed."
+msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "The log cannot be deleted."
+msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Approve (Reception)"
+msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Approve (Therapist)"
+msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Reject"
+msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Reject Receipt"
+msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Approved by reception"
+msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Approved"
+msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Rejected"
+msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Submitted"
+msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Log"
+msgstr ""

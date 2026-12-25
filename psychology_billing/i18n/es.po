@@ -349,3 +349,143 @@ msgstr "Comprobante de pago"
 #: model_terms:ir.ui.view,arch_db:psychology_billing.psychology_receipt_view_search
 msgid "To review"
 msgstr "Por revisar"
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Only reception reviews this step."
+msgstr "Solo recepción revisa este paso."
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "This receipt is not waiting for reception."
+msgstr "Este comprobante no espera a recepción."
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Only the therapist of the patient reviews this step."
+msgstr "Solo el terapeuta del paciente revisa este paso."
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Reception must approve the receipt first."
+msgstr "Primero debe aprobarlo recepción."
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "You cannot approve both steps of the same receipt."
+msgstr "No puedes aprobar los dos pasos del mismo comprobante."
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Your payment was accepted"
+msgstr "Tu pago fue aceptado"
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Your receipt was approved. You can book appointments again."
+msgstr "Tu comprobante fue aprobado. Ya puedes agendar citas de nuevo."
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "This receipt was already reviewed."
+msgstr "Este comprobante ya fue revisado."
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "You cannot review this step."
+msgstr "No puedes revisar este paso."
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Say why the receipt is rejected."
+msgstr "Indica por qué se rechaza el comprobante."
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Your receipt was rejected"
+msgstr "Tu comprobante fue rechazado"
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Your receipt was rejected: %s. You can upload another one."
+msgstr "Tu comprobante fue rechazado: %s. Puedes subir otro."
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Review a payment receipt"
+msgstr "Revisar un comprobante de pago"
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "%s uploaded a payment receipt."
+msgstr "%s subió un comprobante de pago."
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Reception approved the receipt of %s."
+msgstr "Recepción aprobó el comprobante de %s."
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "A reviewed receipt cannot be changed."
+msgstr "Un comprobante revisado no se puede cambiar."
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "A receipt cannot be deleted."
+msgstr "Un comprobante no se puede borrar."
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "The log cannot be changed."
+msgstr "La bitácora no se puede cambiar."
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "The log cannot be deleted."
+msgstr "La bitácora no se puede borrar."
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Approve (Reception)"
+msgstr "Aprobar (recepción)"
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Approve (Therapist)"
+msgstr "Aprobar (terapeuta)"
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Reject"
+msgstr "Rechazar"
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Reject Receipt"
+msgstr "Rechazar comprobante"
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Approved by reception"
+msgstr "Aprobado por recepción"
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Approved"
+msgstr "Aprobado"
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Rejected"
+msgstr "Rechazado"
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Submitted"
+msgstr "Enviado"
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Log"
+msgstr "Bitácora"

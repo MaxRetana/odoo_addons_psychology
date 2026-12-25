@@ -1,7 +1,8 @@
 import base64
 
 from odoo import api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.tools import html_escape
 
 MAX_SIZE = 5 * 1024 * 1024
 # Magic bytes of the accepted files: the name is not trusted.
@@ -16,6 +17,8 @@ READERS = "psychology_base.group_reception,psychology_base.group_therapist"
 class PsychologyReceipt(models.Model):
     _name = "psychology.receipt"
     _description = "Payment Receipt"
+    # Only for the activities that tell each reviewer: the form shows no chatter.
+    _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "id desc"
 
     patient_id = fields.Many2one(
@@ -54,6 +57,11 @@ class PsychologyReceipt(models.Model):
         index=True,
     )
     reject_reason = fields.Char(readonly=True, copy=False)
+    reception_user_id = fields.Many2one("res.users", readonly=True, copy=False)
+    therapist_user_id = fields.Many2one("res.users", readonly=True, copy=False)
+    log_ids = fields.One2many(
+        "psychology.receipt.log", "receipt_id", readonly=True, groups=READERS
+    )
     uploaded_by_id = fields.Many2one(
         "res.users", default=lambda self: self.env.user, readonly=True, copy=False
     )
@@ -94,3 +102,190 @@ class PsychologyReceipt(models.Model):
                         "A receipt only covers pending payments of its patient."
                     )
                 )
+
+    # ------------------------------------------------------------------
+    # Review: reception first, then the therapist of the patient
+    # ------------------------------------------------------------------
+
+    _FINAL = ("approved", "rejected")
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        receipts = super(
+            PsychologyReceipt, self.with_context(mail_create_nolog=True)
+        ).create(vals_list)
+        for receipt in receipts:
+            receipt._log("submitted")
+            receipt._notify_reception()
+        return receipts
+
+    def write(self, vals):
+        # Once it has been reviewed, what was reviewed cannot change: corrections
+        # are new receipts.
+        if not self.env.context.get("receipt_flow") and any(
+            receipt.state != "submitted" for receipt in self
+        ):
+            raise UserError(self.env._("A reviewed receipt cannot be changed."))
+        return super().write(vals)
+
+    @api.ondelete(at_uninstall=False)
+    def _unlink_never(self):
+        raise UserError(self.env._("A receipt cannot be deleted."))
+
+    def _log(self, action, reason=False):
+        self.ensure_one()
+        self.env["psychology.receipt.log"].sudo().create(
+            {
+                "receipt_id": self.id,
+                "user_id": self.env.user.id,
+                "action": action,
+                "reason": reason,
+            }
+        )
+
+    def _flow(self, vals):
+        return self.sudo().with_context(receipt_flow=True).write(vals)
+
+    def action_reception_approve(self):
+        for receipt in self:
+            if not self.env.user.has_group("psychology_base.group_reception"):
+                raise AccessError(self.env._("Only reception reviews this step."))
+            if receipt.state != "submitted":
+                raise UserError(self.env._("This receipt is not waiting for reception."))
+            receipt._flow(
+                {"state": "reception_approved", "reception_user_id": self.env.user.id}
+            )
+            receipt._log("reception_approved")
+            receipt._notify_therapist()
+
+    def action_approve(self):
+        for receipt in self:
+            patient = receipt.sudo().patient_id
+            if self.env.user != patient.therapist_id:
+                raise AccessError(
+                    self.env._("Only the therapist of the patient reviews this step.")
+                )
+            if receipt.state != "reception_approved":
+                raise UserError(
+                    self.env._("Reception must approve the receipt first.")
+                )
+            if receipt.sudo().reception_user_id == self.env.user:
+                raise UserError(
+                    self.env._("You cannot approve both steps of the same receipt.")
+                )
+            receipt._flow({"state": "approved", "therapist_user_id": self.env.user.id})
+            receipt._log("approved")
+            # What the patient owed is now paid: they can book again.
+            receipt.sudo().appointment_ids.penalty_paid = True
+            receipt._notify_patient(
+                self.env._("Your payment was accepted"),
+                self.env._("Your receipt was approved. You can book appointments again."),
+            )
+
+    def action_reject(self, reason):
+        for receipt in self:
+            user = self.env.user
+            if receipt.state == "submitted":
+                allowed = user.has_group("psychology_base.group_reception")
+            elif receipt.state == "reception_approved":
+                allowed = user == receipt.sudo().patient_id.therapist_id
+            else:
+                raise UserError(self.env._("This receipt was already reviewed."))
+            if not allowed:
+                raise AccessError(self.env._("You cannot review this step."))
+            if not reason:
+                raise UserError(self.env._("Say why the receipt is rejected."))
+            receipt._flow({"state": "rejected", "reject_reason": reason})
+            receipt._log("rejected", reason)
+            receipt._notify_patient(
+                self.env._("Your receipt was rejected"),
+                self.env._(
+                    "Your receipt was rejected: %s. You can upload another one.", reason
+                ),
+            )
+
+    def _notify_reception(self):
+        self.ensure_one()
+        receipt = self.sudo()
+        group = self.env.ref("psychology_base.group_reception").sudo()
+        users = group.all_user_ids.filtered(
+            lambda u: receipt.company_id in u.company_ids and not u.share
+        )
+        for user in users:
+            receipt.activity_schedule(
+                "mail.mail_activity_data_todo",
+                user_id=user.id,
+                summary=self.env._("Review a payment receipt"),
+                note=self.env._("%s uploaded a payment receipt.", receipt.patient_id.name),
+            )
+
+    def _notify_therapist(self):
+        self.ensure_one()
+        receipt = self.sudo()
+        if receipt.patient_id.therapist_id:
+            receipt.activity_schedule(
+                "mail.mail_activity_data_todo",
+                user_id=receipt.patient_id.therapist_id.id,
+                summary=self.env._("Review a payment receipt"),
+                note=self.env._(
+                    "Reception approved the receipt of %s.", receipt.patient_id.name
+                ),
+            )
+
+    def _notify_patient(self, subject, body):
+        """Mail to who acts for the patient: themselves, or the guardians."""
+        self.ensure_one()
+        patient = self.sudo().patient_id
+        partners = patient.guardian_ids if patient.is_minor else patient.partner_id
+        for partner in partners.filtered("email"):
+            self.env["mail.mail"].sudo().create(
+                {
+                    "subject": subject,
+                    "body_html": f"<p>{html_escape(body)}</p>",
+                    "email_to": partner.email,
+                    "auto_delete": True,
+                }
+            ).send()
+
+
+class PsychologyReceiptLog(models.Model):
+    _name = "psychology.receipt.log"
+    _description = "Receipt Review Log"
+    _order = "id"
+
+    receipt_id = fields.Many2one(
+        "psychology.receipt", required=True, ondelete="restrict", index=True
+    )
+    user_id = fields.Many2one("res.users", required=True, readonly=True)
+    action = fields.Selection(
+        [
+            ("submitted", "Submitted"),
+            ("reception_approved", "Approved by reception"),
+            ("approved", "Approved"),
+            ("rejected", "Rejected"),
+        ],
+        required=True,
+        readonly=True,
+    )
+    reason = fields.Char(readonly=True)
+
+    def write(self, vals):
+        raise UserError(self.env._("The log cannot be changed."))
+
+    @api.ondelete(at_uninstall=False)
+    def _unlink_never(self):
+        raise UserError(self.env._("The log cannot be deleted."))
+
+
+class PsychologyReceiptReject(models.TransientModel):
+    _name = "psychology.receipt.reject"
+    _description = "Reject Receipt"
+
+    receipt_id = fields.Many2one(
+        "psychology.receipt", required=True, ondelete="cascade"
+    )
+    reason = fields.Char(required=True)
+
+    def action_apply(self):
+        self.ensure_one()
+        self.receipt_id.action_reject(self.reason)
