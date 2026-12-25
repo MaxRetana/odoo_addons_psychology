@@ -72,6 +72,11 @@
                     domain="[('therapist_id', '=', uid)]"
                 />
                 <filter
+                    string="Without Therapist"
+                    name="no_therapist"
+                    domain="[('therapist_id', '=', False)]"
+                />
+                <filter
                     string="Archived"
                     name="archived"
                     domain="[('active', '=', False)]"

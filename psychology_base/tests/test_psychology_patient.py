@@ -67,3 +67,40 @@ class TestPsychologyPatient(TransactionCase):
     def test_future_birthdate(self):
         with self.assertRaises(ValidationError):
             self.patient.birthdate = fields.Date.today() + relativedelta(days=1)
+
+    def test_therapist_registers_own_patient(self):
+        patient = (
+            self.env["psychology.patient"]
+            .with_user(self.therapist)
+            .create({"name": "Own Patient"})
+        )
+        self.assertEqual(patient.therapist_id, self.therapist)
+        self.assertEqual(patient.create_uid, self.therapist)
+
+    def test_therapist_cannot_register_for_another(self):
+        with self.assertRaises(AccessError):
+            self.env["psychology.patient"].with_user(self.therapist).create(
+                {"name": "Other Patient", "therapist_id": self.other.id}
+            )
+
+    def test_reception_must_choose_therapist(self):
+        with self.assertRaises(ValidationError):
+            self.env["psychology.patient"].with_user(self.reception).create(
+                {"name": "No Therapist"}
+            )
+
+    def test_reception_changes_therapist(self):
+        self.patient.with_user(self.reception).therapist_id = self.other
+        self.assertEqual(self.patient.therapist_id, self.other)
+        with self.assertRaises(ValidationError):
+            self.patient.with_user(self.reception).therapist_id = False
+
+    def test_therapist_cannot_hand_over_patient(self):
+        with self.assertRaises(AccessError):
+            self.patient.with_user(self.therapist).therapist_id = self.other
+
+    def test_employee_cannot_register(self):
+        with self.assertRaises(AccessError):
+            self.env["psychology.patient"].with_user(self.employee).create(
+                {"name": "Nobody", "therapist_id": self.therapist.id}
+            )

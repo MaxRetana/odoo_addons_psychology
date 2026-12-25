@@ -26,7 +26,12 @@ class TestPsychologyConsent(TransactionCase):
         cls.other = new_test_user(
             cls.env, "other", groups="psychology_base.group_therapist"
         )
-        cls.patient = cls.env["psychology.patient"].create({"name": "Test Adult"})
+        cls.owner = new_test_user(
+            cls.env, "owner", groups="psychology_base.group_therapist"
+        )
+        cls.patient = cls.env["psychology.patient"].create(
+            {"name": "Test Adult", "therapist_id": cls.owner.id}
+        )
         cls.template = cls.env.ref("psychology_consent.template_privacy")
         cls.template.approved = True
 
@@ -62,6 +67,7 @@ class TestPsychologyConsent(TransactionCase):
         minor = self.env["psychology.patient"].create(
             {
                 "name": "Test Minor",
+                "therapist_id": self.owner.id,
                 "birthdate": fields.Date.today() - relativedelta(years=10),
                 "guardian_ids": [Command.link(guardian.id)],
             }
