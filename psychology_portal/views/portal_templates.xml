@@ -101,25 +101,63 @@
                 <a t-attf-href="/my/psychology/receipts?patient_id=#{owed[0].patient_id.id}" class="btn btn-primary mt-2">Upload your receipt</a>
             </div>
             <p t-if="not owed and not has_free">There are no free times. Contact the practice.</p>
-            <form t-if="days and not owed" action="/my/psychology/book" method="post">
-                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()" />
-                <input type="hidden" name="patient_id" t-att-value="patient.id" />
-                <p class="text-muted">
-                    <span>Times of the practice, time zone:</span>
-                    <span t-out="timezone" />
-                </p>
-                <p class="small">
-                    <span class="badge text-bg-success">Free</span>
-                    <span class="badge text-bg-secondary">Taken</span>
-                </p>
-                <div t-foreach="days" t-as="day" class="mb-3">
-                    <h6 t-out="day[0]" />
-                    <t t-foreach="day[1]" t-as="slot">
-                        <button t-if="slot[2]" type="submit" name="start" t-att-value="slot[0]" class="btn btn-success me-2 mb-2" t-out="slot[1]" />
-                        <button t-else="" type="button" disabled="disabled" class="o_psychology_busy btn btn-secondary me-2 mb-2" t-out="slot[1]" />
-                    </t>
-                </div>
-            </form>
+            <t t-if="days and not owed" t-call="psychology_portal.portal_schedule_form">
+                <t t-set="action_url" t-value="'/my/psychology/book'" />
+            </t>
+        </t>
+    </template>
+
+    <template id="portal_schedule_form">
+        <form t-att-action="action_url" method="post">
+            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()" />
+            <input type="hidden" name="patient_id" t-att-value="patient.id" />
+            <p class="text-muted">
+                <span>Times of the practice, time zone:</span>
+                <span t-out="timezone" />
+            </p>
+            <p class="small">
+                <span class="badge text-bg-success">Free</span>
+                <span class="badge text-bg-secondary">Taken</span>
+            </p>
+            <div t-foreach="days" t-as="day" class="mb-3">
+                <h6 t-out="day[0]" />
+                <t t-foreach="day[1]" t-as="slot">
+                    <button t-if="slot[2]" type="submit" name="start" t-att-value="slot[0]" class="btn btn-success me-2 mb-2" t-out="slot[1]" />
+                    <button t-else="" type="button" disabled="disabled" class="o_psychology_busy btn btn-secondary me-2 mb-2" t-out="slot[1]" />
+                </t>
+            </div>
+        </form>
+    </template>
+
+    <template id="portal_reschedule">
+        <t t-call="portal.portal_layout">
+            <h3>Choose a new time</h3>
+            <div t-if="error" class="alert alert-danger" t-out="error" />
+            <div t-if="expired" class="alert alert-warning">This proposal has expired. These are the nearest free times now.</div>
+            <p>
+                <span>Your appointment of</span>
+                <strong t-out="local(proposal.appointment_id.start, 'medium')" />
+                <span>was cancelled by the practice.</span>
+            </p>
+            <p t-if="proposal.state == 'accepted'" class="alert alert-success">
+                <span>You already have a new appointment on</span>
+                <strong t-out="local(proposal.new_appointment_id.start, 'medium')" />.
+            </p>
+            <t t-else="">
+                <t t-if="offers">
+                    <h5>The nearest free times</h5>
+                    <form t-att-action="action_url" method="post">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()" />
+                        <input type="hidden" name="patient_id" t-att-value="patient.id" />
+                        <button t-foreach="offers" t-as="offer" type="submit" name="start" t-att-value="offer[0]" class="btn btn-primary me-2 mb-2" t-out="offer[1]" />
+                    </form>
+                </t>
+                <p t-else="">There are no free times. Contact the practice.</p>
+                <t t-if="days">
+                    <h5 class="mt-4">None suits you? Choose any other free time</h5>
+                    <t t-call="psychology_portal.portal_schedule_form" />
+                </t>
+            </t>
         </t>
     </template>
 

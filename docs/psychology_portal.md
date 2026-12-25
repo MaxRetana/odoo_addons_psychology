@@ -11,6 +11,11 @@ citas y recibos sin llamar al consultorio.
 - Las horas hábiles salen de `resource.calendar`.
 
 ## Decisiones
+- Reprogramar: el enlace del correo lleva a `/my/psychology/reschedule/<id>`, que
+  solo abre quien actúa por el paciente. Lo ofrecido es siempre lo libre ahora
+  (las opciones guardadas que siguen libres más las 5 más cercanas hoy), y la
+  reserva usa `_portal_book` con la propuesta: acepta esas horas aunque tengan
+  menos de 24 horas de aviso, y la propuesta se toma una sola vez.
 - Los usuarios del portal no tienen permisos sobre los modelos: cada ruta busca
   con `sudo()` a partir de `_portal_patients`, que decide por quién actúa cada
   contacto.
