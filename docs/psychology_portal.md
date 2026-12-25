@@ -16,6 +16,10 @@ citas y recibos sin llamar al consultorio.
   contacto.
 - Un adulto actúa por sí mismo; un menor, por medio de sus tutores. Al cumplir
   18 años el tutor deja de ver sus datos.
+- La página de reserva muestra la agenda completa del terapeuta del paciente:
+  horas libres en verde y ocupadas en gris. `_portal_schedule` devuelve solo
+  (hora, libre): de una hora ocupada el portal no recibe paciente, motivo ni
+  consultorio, así que no hay forma de que se filtren en la plantilla.
 - La reserva queda como «Programada» para que el consultorio la confirme.
 - La firma desde el portal queda registrada por el usuario del portal.
 - No se instala el módulo de sitio web: con `portal` basta.

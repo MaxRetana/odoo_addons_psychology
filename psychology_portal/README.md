@@ -18,7 +18,9 @@ Add the repository to the addons path and install *Psychology Portal*.
    zone. Holidays are the global time off of those working hours.
 3. In **My account** the patient can:
    - **Appointments**: see them and book one hour with their therapist, from 24
-     hours to 14 days ahead, with at most 4 upcoming ones.
+     hours to 14 days ahead, with at most 4 upcoming ones. The booking page shows
+     the therapist's whole schedule: free hours in green, taken hours in grey.
+     Taken hours show only the time, never who or why.
    - **Consents**: read, sign and download them. Only legally reviewed templates
      can be signed.
    - **Invoices**: Odoo's standard page, for whoever is billed.

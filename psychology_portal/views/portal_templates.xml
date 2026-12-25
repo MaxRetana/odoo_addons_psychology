@@ -82,17 +82,24 @@
                     <a t-attf-href="/my/psychology/book?patient_id=#{other.id}" t-attf-class="nav-link #{'active' if other == patient else ''}" t-out="other.name" />
                 </li>
             </ul>
-            <p t-if="not days">There are no free times. Contact the practice.</p>
-            <form t-else="" action="/my/psychology/book" method="post">
+            <p t-if="not has_free">There are no free times. Contact the practice.</p>
+            <form t-if="days" action="/my/psychology/book" method="post">
                 <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()" />
                 <input type="hidden" name="patient_id" t-att-value="patient.id" />
                 <p class="text-muted">
                     <span>Times of the practice, time zone:</span>
                     <span t-out="timezone" />
                 </p>
+                <p class="small">
+                    <span class="badge text-bg-success">Free</span>
+                    <span class="badge text-bg-secondary">Taken</span>
+                </p>
                 <div t-foreach="days" t-as="day" class="mb-3">
                     <h6 t-out="day[0]" />
-                    <button t-foreach="day[1]" t-as="slot" type="submit" name="start" t-att-value="slot[0]" class="btn btn-outline-primary me-2 mb-2" t-out="slot[1]" />
+                    <t t-foreach="day[1]" t-as="slot">
+                        <button t-if="slot[2]" type="submit" name="start" t-att-value="slot[0]" class="btn btn-success me-2 mb-2" t-out="slot[1]" />
+                        <button t-else="" type="button" disabled="disabled" class="o_psychology_busy btn btn-secondary me-2 mb-2" t-out="slot[1]" />
+                    </t>
                 </div>
             </form>
         </t>

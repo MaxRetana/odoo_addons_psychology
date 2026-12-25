@@ -191,3 +191,13 @@ msgstr "Solo recepción puede dar acceso al portal."
 #: model_terms:ir.ui.view,arch_db:psychology_portal.psychology_patient_view_form
 msgid "Invite to Portal"
 msgstr "Invitar al portal"
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_book
+msgid "Free"
+msgstr "Libre"
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_book
+msgid "Taken"
+msgstr "Ocupada"

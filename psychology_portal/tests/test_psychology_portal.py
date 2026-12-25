@@ -1,7 +1,7 @@
 import base64
 from datetime import date
 
-from odoo import http
+from odoo import fields, http
 from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import HttpCase, new_test_user, tagged
 
@@ -177,3 +177,56 @@ class TestPsychologyPortal(HttpCase):
         )
         self.patient.invalidate_recordset()
         self.assertFalse(self._slots())
+
+    def _book_for_child(self, start):
+        return self.env["psychology.appointment"]._portal_book(self.child, start)
+
+    def test_schedule_marks_taken_hours(self):
+        first, second = self._slots()[:2]
+        self._book_for_child(first)
+        schedule = dict(
+            self.env["psychology.appointment"]._portal_schedule(self.patient)
+        )
+        self.assertIs(schedule[first], False)
+        self.assertIs(schedule[second], True)
+        self.assertNotIn(first, self._slots())
+        self.assertIn(second, self._slots())
+
+    def test_schedule_ignores_other_therapists(self):
+        other = new_test_user(
+            self.env, "psy_other", groups="psychology_base.group_therapist"
+        )
+        other_patient = self.env["psychology.patient"].create(
+            {"name": "Other Therapist Patient", "therapist_id": other.id}
+        )
+        start = self._slots()[0]
+        self.env["psychology.appointment"]._portal_book(other_patient, start)
+        schedule = dict(
+            self.env["psychology.appointment"]._portal_schedule(self.patient)
+        )
+        self.assertIs(schedule[start], True)
+
+    def test_page_shows_taken_hours_without_who_or_why(self):
+        taken = self._slots()[0]
+        self._book_for_child(taken)
+        self.authenticate("portal_adult", "portal_adult")
+        html = self.url_open("/my/psychology/book").text
+        self.assertIn("o_psychology_busy", html)
+        self.assertIn("btn-success", html)
+        self.assertNotIn("Test Child", html)
+        self.assertNotIn(self.therapist.name, html)
+        self.assertNotIn(fields.Datetime.to_string(taken), html)
+
+    def test_page_all_taken_says_so(self):
+        for start in self._slots():
+            self.env["psychology.appointment"].sudo().create(
+                {
+                    "patient_id": self.child.id,
+                    "therapist_id": self.therapist.id,
+                    "start": start,
+                }
+            )
+        self.authenticate("portal_adult", "portal_adult")
+        html = self.url_open("/my/psychology/book").text
+        self.assertIn("There are no free times", html)
+        self.assertNotIn("btn-success", html)

@@ -99,14 +99,14 @@ class PsychologyPortal(CustomerPortal):
             (
                 format_date(request.env, day, date_format="full"),
                 [
-                    (fields.Datetime.to_string(slot), self._local(slot, "HH:mm"))
-                    for slot in slots
+                    (fields.Datetime.to_string(slot), self._local(slot, "HH:mm"), free)
+                    for slot, free in slots
                 ],
             )
             for day, slots in groupby(
-                appointment_model._portal_slots(patient),
+                appointment_model._portal_schedule(patient),
                 key=lambda s: fields.Datetime.context_timestamp(
-                    patient.with_context(tz=calendar.tz), s
+                    patient.with_context(tz=calendar.tz), s[0]
                 ).date(),
             )
         ]
@@ -117,6 +117,7 @@ class PsychologyPortal(CustomerPortal):
                 "patients": self._patients(),
                 "patient": patient,
                 "days": days,
+                "has_free": any(free for _day, slots in days for *_x, free in slots),
                 "error": error,
                 "timezone": calendar.tz,
             },
