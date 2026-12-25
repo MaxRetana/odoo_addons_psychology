@@ -91,6 +91,7 @@ class TestPsychologyAppointment(TransactionCase):
             self.therapist,
             reason="Sick",
             cancelled_by="practice",
+            reschedule="choose",
         ).action_apply()
         self.assertEqual(self.appointment.state, "cancelled")
         self.assertFalse(self.appointment.late_cancel)
@@ -118,7 +119,12 @@ class TestPsychologyAppointment(TransactionCase):
         )
         appointment.start = fields.Datetime.now() + timedelta(hours=hours_ahead)
         wizard = self.env["psychology.appointment.cancel"].create(
-            {"appointment_id": appointment.id, "reason": "x", "cancelled_by": by}
+            {
+                "appointment_id": appointment.id,
+                "reason": "x",
+                "cancelled_by": by,
+                "reschedule": "choose" if by == "practice" else False,
+            }
         )
         wizard.action_apply()
         return appointment
@@ -171,6 +177,7 @@ class TestPsychologyAppointment(TransactionCase):
             reason="Ends",
             following=True,
             cancelled_by="practice",
+            reschedule="choose",
         ).action_apply()
         self.assertEqual(set(series.mapped("state")), {"cancelled"})
 
@@ -189,3 +196,133 @@ class TestPsychologyAppointment(TransactionCase):
             form.patient_id = self.patient
             form.start = self.start + timedelta(days=2)
         self.assertEqual(form.record.therapist_id, self.therapist)
+
+    def _cancel_by_practice(self, user=None, **vals):
+        return self._wizard(
+            "psychology.appointment.cancel",
+            user,
+            reason="Therapist is ill",
+            cancelled_by="practice",
+            **vals,
+        )
+
+    def _mails(self, email="patient@example.com"):
+        return self.env["mail.mail"].sudo().search([("email_to", "=", email)])
+
+    def _free(self):
+        return self.env["psychology.reschedule"]._next_free_hours(
+            self.therapist, self.env.company, self.room
+        )
+
+    def test_practice_cancels_with_a_new_day_already_agreed(self):
+        self.patient.sudo().email = "patient@example.com"
+        new_start = self._free()[0]
+        self._cancel_by_practice(
+            self.therapist, reschedule="agreed", new_start=new_start
+        ).action_apply()
+        self.assertEqual(self.appointment.state, "cancelled")
+        self.assertEqual(self.appointment.cancelled_by, "practice")
+        self.assertFalse(self.appointment.late_cancel)
+        new = self.env["psychology.appointment"].search(
+            [("patient_id", "=", self.patient.id), ("state", "=", "scheduled")]
+        )
+        self.assertEqual(new.start, new_start)
+        self.assertEqual(new.therapist_id, self.therapist)
+        self.assertEqual(new.room_id, self.room)
+        [proposal] = self.env["psychology.reschedule"].search(
+            [("appointment_id", "=", self.appointment.id)]
+        )
+        self.assertEqual(proposal.state, "accepted")
+        self.assertEqual(proposal.new_appointment_id, new)
+        [mail] = self._mails()
+        self.assertIn("As agreed", mail.body_html)
+
+    def test_agreed_needs_a_free_future_time(self):
+        for vals in (
+            {"reschedule": "agreed"},
+            {"reschedule": "agreed", "new_start": datetime(2020, 1, 6, 9)},
+        ):
+            with self.assertRaises(UserError):
+                self._cancel_by_practice(**vals).action_apply()
+        # The same hour of another appointment of the therapist: nothing happens.
+        busy = self._book(self.start + timedelta(days=1))
+        with self.assertRaises(ValidationError), self.env.cr.savepoint():
+            self._cancel_by_practice(
+                reschedule="agreed", new_start=busy.start
+            ).action_apply()
+        self.assertEqual(self.appointment.state, "scheduled")
+
+    def test_practice_must_say_how_to_offer_another_day(self):
+        with self.assertRaises(UserError):
+            self._cancel_by_practice().action_apply()
+        self.assertEqual(self.appointment.state, "scheduled")
+
+    def test_the_patient_is_sent_the_nearest_free_times(self):
+        self.patient.sudo().email = "patient@example.com"
+        wizard = self._cancel_by_practice(reschedule="choose")
+        self.assertEqual(len(wizard.options_preview.splitlines()), 5)
+        busy_hour = self._free()[0]
+        self._book(busy_hour)  # same therapist: that hour is not offered
+        wizard.action_apply()
+        [proposal] = self.env["psychology.reschedule"].search(
+            [("appointment_id", "=", self.appointment.id)]
+        )
+        options = proposal.option_ids.mapped("start")
+        self.assertEqual(proposal.state, "open")
+        self.assertEqual(len(options), 5)
+        self.assertEqual(options, sorted(options))
+        self.assertNotIn(busy_hour, options)
+        self.assertFalse(
+            self.env["psychology.appointment"].search(
+                [("start", "in", options), ("state", "!=", "cancelled")]
+            )
+        )
+        [mail] = self._mails()
+        self.assertIn("choose the one that suits you", mail.body_html)
+        self.assertNotIn("Secret", mail.body_html)
+
+    def test_the_options_never_overlap_the_room(self):
+        other = new_test_user(
+            self.env, "other_two", groups="psychology_base.group_therapist"
+        )
+        patient = self.env["psychology.patient"].create(
+            {"name": "Other Patient", "therapist_id": other.id}
+        )
+        first = self._free()[0]
+        self.env["psychology.appointment"].create(
+            {"patient_id": patient.id, "room_id": self.room.id, "start": first}
+        )
+        self.assertNotIn(first, self._free())
+
+    def test_cancelling_for_the_patient_offers_nothing(self):
+        self.patient.sudo().email = "patient@example.com"
+        self._wizard(
+            "psychology.appointment.cancel", reason="Away", cancelled_by="patient"
+        ).action_apply()
+        self.assertFalse(self.env["psychology.reschedule"].search([]))
+        self.assertFalse(self._mails())
+
+    def test_a_guardian_is_told_for_a_minor(self):
+        guardian = self.env["res.partner"].create(
+            {"name": "Test Guardian", "email": "guardian@example.com"}
+        )
+        minor = self.env["psychology.patient"].create(
+            {
+                "name": "Test Minor",
+                "therapist_id": self.therapist.id,
+                "email": "minor@example.com",
+                "birthdate": fields.Date.today() - timedelta(days=365 * 9),
+                "guardian_ids": [fields.Command.link(guardian.id)],
+            }
+        )
+        appointment = self._book(self.start + timedelta(days=2), patient_id=minor.id)
+        self.env["psychology.appointment.cancel"].create(
+            {
+                "appointment_id": appointment.id,
+                "cancelled_by": "practice",
+                "reason": "x",
+                "reschedule": "choose",
+            }
+        ).action_apply()
+        self.assertTrue(self._mails("guardian@example.com"))
+        self.assertFalse(self._mails("minor@example.com"))

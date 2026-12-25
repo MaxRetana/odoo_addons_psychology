@@ -133,7 +133,12 @@ class TestPsychologyBilling(AccountTestInvoicingCommon):
     def _cancel(self, appointment, by="patient", hours_ahead=1):
         appointment.sudo().start = fields.Datetime.now() + timedelta(hours=hours_ahead)
         self.env["psychology.appointment.cancel"].with_user(self.reception).create(
-            {"appointment_id": appointment.id, "reason": "x", "cancelled_by": by}
+            {
+                "appointment_id": appointment.id,
+                "reason": "x",
+                "cancelled_by": by,
+                "reschedule": "choose" if by == "practice" else False,
+            }
         ).action_apply()
         return appointment
 

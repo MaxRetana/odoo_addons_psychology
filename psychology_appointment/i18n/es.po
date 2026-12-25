@@ -360,3 +360,88 @@ msgstr "Una cancelación del paciente con menos aviso que la tolerancia se cobra
 #: model:ir.model.fields,help:psychology_appointment.field_psychology_appointment__late_cancel
 msgid "The patient cancelled with less notice than the tolerance. A cancellation made by the practice is never late."
 msgstr "El paciente canceló con menos aviso que la tolerancia. Una cancelación del consultorio nunca es tardía."
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "Choose how the patient will be offered another day."
+msgstr "Elige cómo se le ofrecerá otro día al paciente."
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "Set the new day and time, in the future."
+msgstr "Indica el nuevo día y hora, a futuro."
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "There are no free times to offer. Choose a day instead."
+msgstr "No hay horas libres que ofrecer. Elige un día."
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "Your appointment was moved"
+msgstr "Tu cita fue movida"
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "Your appointment of %s was cancelled."
+msgstr "Tu cita del %s fue cancelada."
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "As agreed, your new appointment is on %s."
+msgstr "Como acordamos, tu nueva cita es el %s."
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "Choose a new time for your appointment"
+msgstr "Elige un nuevo horario para tu cita"
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "These times are free, choose the one that suits you:"
+msgstr "Estos horarios están libres, elige el que te convenga:"
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "Contact the practice to confirm the time you choose."
+msgstr "Contacta al consultorio para confirmar el horario que elijas."
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "Already agreed a new day and time with the patient"
+msgstr "Ya acordé un nuevo día y hora con el paciente"
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "Send the patient the nearest free times to choose"
+msgstr "Enviar al paciente los horarios libres más cercanos"
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "Reschedule Proposals"
+msgstr "Propuestas de reprogramación"
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "Reschedule Proposal"
+msgstr "Propuesta de reprogramación"
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "The patient will be offered"
+msgstr "Se le ofrecerá al paciente"
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "New day and time"
+msgstr "Nuevo día y hora"
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "Waiting for the patient"
+msgstr "Esperando al paciente"
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "Rescheduled"
+msgstr "Reprogramada"

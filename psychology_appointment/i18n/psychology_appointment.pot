@@ -359,3 +359,88 @@ msgstr ""
 #: model:ir.model.fields,help:psychology_appointment.field_psychology_appointment__late_cancel
 msgid "The patient cancelled with less notice than the tolerance. A cancellation made by the practice is never late."
 msgstr ""
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "Choose how the patient will be offered another day."
+msgstr ""
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "Set the new day and time, in the future."
+msgstr ""
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "There are no free times to offer. Choose a day instead."
+msgstr ""
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "Your appointment was moved"
+msgstr ""
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "Your appointment of %s was cancelled."
+msgstr ""
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "As agreed, your new appointment is on %s."
+msgstr ""
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "Choose a new time for your appointment"
+msgstr ""
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "These times are free, choose the one that suits you:"
+msgstr ""
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "Contact the practice to confirm the time you choose."
+msgstr ""
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "Already agreed a new day and time with the patient"
+msgstr ""
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "Send the patient the nearest free times to choose"
+msgstr ""
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "Reschedule Proposals"
+msgstr ""
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "Reschedule Proposal"
+msgstr ""
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "The patient will be offered"
+msgstr ""
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "New day and time"
+msgstr ""
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "Waiting for the patient"
+msgstr ""
+
+#. module: psychology_appointment
+#: code:addons/psychology_appointment/wizards/psychology_appointment_cancel.py
+msgid "Rescheduled"
+msgstr ""
