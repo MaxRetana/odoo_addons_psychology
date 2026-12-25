@@ -10,6 +10,9 @@
                     <field name="cancelled_by" widget="radio" />
                     <field name="reason" />
                     <field name="following" />
+                    <field name="reschedule" widget="radio" invisible="cancelled_by != 'practice'" required="cancelled_by == 'practice'" />
+                    <field name="new_start" invisible="cancelled_by != 'practice' or reschedule != 'agreed'" required="cancelled_by == 'practice' and reschedule == 'agreed'" />
+                    <field name="options_preview" invisible="cancelled_by != 'practice' or reschedule != 'choose'" readonly="1" string="The patient will be offered" />
                 </group>
                 <footer>
                     <button name="action_apply" type="object" string="Apply" class="btn-primary" />

@@ -20,6 +20,12 @@ Usage
    Psychology > Cancellations*, in hours, 24 by default) is flagged as late, but
    only if the patient cancelled: when cancelling, say who cancels. A
    cancellation by the practice is never late.
+   When the practice cancels, the wizard asks how to offer another day: either
+   *already agreed* with the patient (day and time, which must be free: the new
+   appointment is made), or *send the patient the nearest free times* (the next 5
+   free hours of the therapist and room, shown in the wizard). In both cases the
+   patient, or the guardians of a minor, get an email. Proposals are listed in
+   *Psychology > Reschedule Proposals*.
 
 Reception manages every appointment. A therapist sees their own agenda and can
 only change the status.
