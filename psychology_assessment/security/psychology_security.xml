@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="rule_assessment_therapist" model="ir.rule">
+        <field name="name">Assessment: assigned therapist only</field>
+        <field name="model_id" ref="model_psychology_assessment" />
+        <field name="domain_force">[('patient_id.therapist_id', '=', user.id), ('patient_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_answer_therapist" model="ir.rule">
+        <field name="name">Assessment answer: assigned therapist only</field>
+        <field name="model_id" ref="model_psychology_assessment_answer" />
+        <field name="domain_force">[('patient_id.therapist_id', '=', user.id), ('patient_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_scale_company" model="ir.rule">
+        <field name="name">Scale: multi-company</field>
+        <field name="model_id" ref="model_psychology_scale" />
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+</odoo>

@@ -1,0 +1,5 @@
+- "Sent" for email means handed to the Odoo mail queue, not delivered.
+- WhatsApp delivery and read receipts are not tracked (no webhook).
+- The company name is part of the message and may reveal the kind of practice.
+- The WhatsApp integration has only been tested with a simulated API.
+- The patient cannot confirm or cancel by replying.

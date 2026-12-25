@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_assessment_therapist,assessment therapist,model_psychology_assessment,psychology_base.group_therapist,1,1,1,0
+access_answer_therapist,answer therapist,model_psychology_assessment_answer,psychology_base.group_therapist,1,1,0,0
+access_scale_therapist,scale therapist,model_psychology_scale,psychology_base.group_therapist,1,0,0,0
+access_item_therapist,item therapist,model_psychology_scale_item,psychology_base.group_therapist,1,0,0,0
+access_option_therapist,option therapist,model_psychology_scale_option,psychology_base.group_therapist,1,0,0,0
+access_range_therapist,range therapist,model_psychology_scale_range,psychology_base.group_therapist,1,0,0,0
+access_scale_manager,scale manager,model_psychology_scale,psychology_base.group_manager,1,1,1,1
+access_item_manager,item manager,model_psychology_scale_item,psychology_base.group_manager,1,1,1,1
+access_option_manager,option manager,model_psychology_scale_option,psychology_base.group_manager,1,1,1,1
+access_range_manager,range manager,model_psychology_scale_range,psychology_base.group_manager,1,1,1,1
