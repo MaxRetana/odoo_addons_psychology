@@ -68,7 +68,7 @@ class PsychologyAppointment(models.Model):
         return slots
 
     @api.model
-    def _portal_book(self, patient, start):
+    def _portal_book(self, patient, start, proposal=None):
         patient = patient.sudo()
         open_count = self.sudo().search_count(
             [
@@ -85,7 +85,10 @@ class PsychologyAppointment(models.Model):
                     open_count,
                 )
             )
-        if start not in self._portal_slots(patient):
+        allowed = set(self._portal_slots(patient))
+        if proposal:
+            allowed |= set(proposal._portal_offers())
+        if start not in allowed:
             raise ValidationError(self.env._("That time is no longer available."))
         appointment = (
             self.sudo()
@@ -98,6 +101,10 @@ class PsychologyAppointment(models.Model):
                 }
             )
         )
+        if proposal:
+            proposal.sudo().write(
+                {"state": "accepted", "new_appointment_id": appointment.id}
+            )
         appointment._portal_notify_booking()
         return appointment
 

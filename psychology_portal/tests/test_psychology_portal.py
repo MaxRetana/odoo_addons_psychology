@@ -372,3 +372,110 @@ class TestPsychologyPortal(HttpCase):
             )
         self.assertTrue(appointment.exists())
         self.assertEqual(appointment.state, "scheduled")
+
+    def _propose(self):
+        """The practice cancels an appointment of the patient: they choose."""
+        appointment = self.env["psychology.appointment"]._portal_book(
+            self.patient, self._slots()[0]
+        )
+        self.env["psychology.appointment.cancel"].with_user(self.therapist).create(
+            {
+                "appointment_id": appointment.id,
+                "cancelled_by": "practice",
+                "reason": "Ill",
+                "reschedule": "choose",
+            }
+        ).action_apply()
+        [proposal] = self.env["psychology.reschedule"].search(
+            [("appointment_id", "=", appointment.id)]
+        )
+        return proposal
+
+    def _choose(self, proposal, start, **extra):
+        return self.url_open(
+            f"/my/psychology/reschedule/{proposal.id}",
+            data={
+                "csrf_token": http.Request.csrf_token(self),
+                "patient_id": self.patient.id,
+                "start": fields.Datetime.to_string(start),
+                **extra,
+            },
+        )
+
+    def test_patient_chooses_among_the_nearest_times(self):
+        self.patient.sudo().email = "patient@example.com"
+        proposal = self._propose()
+        before = self._booking_messages()
+        [mail] = self.env["mail.mail"].sudo().search(
+            [("email_to", "=", "patient@example.com")]
+        )
+        self.assertIn(f"/my/psychology/reschedule/{proposal.id}", mail.body_html)
+        self.authenticate("portal_adult", "portal_adult")
+        html = self.url_open(f"/my/psychology/reschedule/{proposal.id}").text
+        self.assertIn("The nearest free times", html)
+        self.assertIn("btn-primary", html)
+        chosen = proposal.option_ids.mapped("start")[1]
+        response = self._choose(proposal, chosen)
+        self.assertIn("booked=1", response.url)
+        new = self.env["psychology.appointment"].search(
+            [("patient_id", "=", self.patient.id), ("state", "=", "scheduled")]
+        )
+        self.assertEqual(new.start, chosen)
+        self.assertEqual(new.therapist_id, self.therapist)
+        self.assertEqual(proposal.state, "accepted")
+        self.assertEqual(proposal.new_appointment_id, new)
+        # The booking tells reception and the therapist like any other.
+        self.assertEqual(len(self._booking_messages() - before), 1)
+        html = self.url_open(f"/my/psychology/reschedule/{proposal.id}").text
+        self.assertIn("You already have a new appointment", html)
+
+    def test_patient_can_choose_any_other_free_time(self):
+        proposal = self._propose()
+        offered = proposal.option_ids.mapped("start")
+        other = next(s for s in self._slots() if s not in offered)
+        self.authenticate("portal_adult", "portal_adult")
+        html = self.url_open(f"/my/psychology/reschedule/{proposal.id}").text
+        self.assertIn("None suits you?", html)
+        self.assertIn("btn-success", html)
+        self.assertIn("booked=1", self._choose(proposal, other).url)
+        self.assertEqual(proposal.new_appointment_id.start, other)
+
+    def test_a_taken_time_shows_the_updated_options(self):
+        proposal = self._propose()
+        taken = proposal.option_ids.mapped("start")[0]
+        self.env["psychology.appointment"].create(
+            {"patient_id": self.child.id, "start": taken}
+        )
+        self.authenticate("portal_adult", "portal_adult")
+        response = self._choose(proposal, taken)
+        self.assertIn("no longer available", response.text)
+        self.assertEqual(proposal.state, "open")
+        self.assertNotIn(fields.Datetime.to_string(taken), response.text.split("None suits")[0])
+
+    def test_an_expired_proposal_shows_fresh_options(self):
+        proposal = self._propose()
+        proposal.appointment_id.sudo().start = fields.Datetime.now() - timedelta(hours=1)
+        self.authenticate("portal_adult", "portal_adult")
+        html = self.url_open(f"/my/psychology/reschedule/{proposal.id}").text
+        self.assertIn("This proposal has expired", html)
+        fresh = proposal.sudo()._portal_offers()[0]
+        self.assertIn(fields.Datetime.to_string(fresh), html)
+        self.assertIn("booked=1", self._choose(proposal, fresh).url)
+
+    def test_nobody_else_sees_a_proposal_and_it_is_taken_once(self):
+        proposal = self._propose()
+        url = f"/my/psychology/reschedule/{proposal.id}"
+        self.authenticate("portal_stranger", "portal_stranger")
+        self.assertEqual(self.url_open(url).status_code, 404)
+        self.authenticate("portal_parent", "portal_parent")
+        self.assertEqual(self.url_open(url).status_code, 404)
+        self.authenticate("portal_adult", "portal_adult")
+        first, second = proposal.option_ids.mapped("start")[:2]
+        self._choose(proposal, first)
+        self._choose(proposal, second)
+        self.assertEqual(
+            self.env["psychology.appointment"].search_count(
+                [("patient_id", "=", self.patient.id), ("state", "=", "scheduled")]
+            ),
+            1,
+        )

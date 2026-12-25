@@ -1,1 +1,1 @@
-from . import psychology_appointment, psychology_patient
+from . import psychology_appointment, psychology_reschedule, psychology_patient

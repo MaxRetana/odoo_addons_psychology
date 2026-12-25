@@ -10,6 +10,10 @@
      Taken hours show only the time, never who or why. Booking tells reception
      and the patient's therapist (inbox and email, according to each user's
      preference), with who, when and with whom, nothing clinical.
+     When the practice cancels and lets the patient choose, the email has a link
+     to the nearest free times; if none suits, any other free time of the
+     therapist can be taken. A proposal is taken once, shows only what is free
+     now and, once the cancelled date went by, offers fresh times.
      A patient with a pending payment sees it and cannot book until it is paid;
      there they upload the receipt of the transfer (JPG, PNG or PDF, up to 5 MB)
      and follow its status.

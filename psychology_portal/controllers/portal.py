@@ -51,6 +51,26 @@ class PsychologyPortal(CustomerPortal):
             request.env, value, tz=calendar.tz or None, dt_format=pattern
         )
 
+    def _schedule_days(self, patient):
+        """The schedule of the patient's therapist, grouped by local day."""
+        calendar = patient.company_id.resource_calendar_id
+        days = [
+            (
+                format_date(request.env, day, date_format="full"),
+                [
+                    (fields.Datetime.to_string(slot), self._local(slot, "HH:mm"), free)
+                    for slot, free in slots
+                ],
+            )
+            for day, slots in groupby(
+                request.env["psychology.appointment"]._portal_schedule(patient),
+                key=lambda s: fields.Datetime.context_timestamp(
+                    patient.with_context(tz=calendar.tz), s[0]
+                ).date(),
+            )
+        ]
+        return days, calendar
+
     @http.route(f"{BASE}/appointments", auth="user", website=True)
     def psychology_appointments(self, booked=None):
         appointments = (
@@ -97,22 +117,7 @@ class PsychologyPortal(CustomerPortal):
                 error = exception.args[0]
             except ValueError:
                 error = request.env._("That time is no longer available.")
-        calendar = patient.company_id.resource_calendar_id
-        days = [
-            (
-                format_date(request.env, day, date_format="full"),
-                [
-                    (fields.Datetime.to_string(slot), self._local(slot, "HH:mm"), free)
-                    for slot, free in slots
-                ],
-            )
-            for day, slots in groupby(
-                appointment_model._portal_schedule(patient),
-                key=lambda s: fields.Datetime.context_timestamp(
-                    patient.with_context(tz=calendar.tz), s[0]
-                ).date(),
-            )
-        ]
+        days, calendar = self._schedule_days(patient)
         return request.render(
             "psychology_portal.portal_book",
             {
@@ -179,6 +184,53 @@ class PsychologyPortal(CustomerPortal):
                 "states": dict(history._fields["state"]._description_selection(request.env)),
                 "local": self._local,
                 "sent": post.get("sent"),
+                "error": error,
+            },
+        )
+
+    @http.route(
+        f"{BASE}/reschedule/<int:proposal_id>",
+        auth="user",
+        website=True,
+        methods=["GET", "POST"],
+    )
+    def psychology_reschedule(self, proposal_id, start=None, patient_id=None):
+        proposal = request.env["psychology.reschedule"].sudo().browse(proposal_id)
+        if not proposal.exists() or proposal.patient_id not in self._patients():
+            raise NotFound()
+        patient = proposal.patient_id
+        appointment_model = request.env["psychology.appointment"]
+        action_url = f"{BASE}/reschedule/{proposal.id}"
+        error = None
+        if request.httprequest.method == "POST" and proposal.state == "open":
+            try:
+                with request.env.cr.savepoint():
+                    appointment_model._portal_book(
+                        patient, fields.Datetime.to_datetime(start), proposal
+                    )
+                return request.redirect(f"{BASE}/appointments?booked=1")
+            except ValidationError as exception:
+                error = exception.args[0]
+            except ValueError:
+                error = request.env._("That time is no longer available.")
+        # What is shown is always what is free now.
+        offers = [
+            (fields.Datetime.to_string(slot), self._local(slot, "medium"))
+            for slot in proposal._portal_offers()
+        ]
+        days, calendar = self._schedule_days(patient)
+        return request.render(
+            "psychology_portal.portal_reschedule",
+            {
+                "page_name": "psychology_reschedule",
+                "proposal": proposal,
+                "patient": patient,
+                "offers": offers,
+                "days": days,
+                "timezone": calendar.tz,
+                "expired": proposal.state == "open" and proposal._portal_expired(),
+                "action_url": action_url,
+                "local": self._local,
                 "error": error,
             },
         )

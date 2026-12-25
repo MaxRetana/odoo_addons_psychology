@@ -283,3 +283,43 @@ msgstr "%(patient)s reservó una cita con %(therapist)s para el %(when)s."
 #: code:addons/psychology_portal/models/psychology_appointment.py
 msgid "New appointment booked"
 msgstr "Nueva cita reservada"
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_reschedule
+msgid "Choose a new time"
+msgstr "Elige un nuevo horario"
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_reschedule
+msgid "This proposal has expired. These are the nearest free times now."
+msgstr "Esta propuesta caducó. Estos son los horarios libres más cercanos ahora."
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_reschedule
+msgid "Your appointment of"
+msgstr "Tu cita del"
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_reschedule
+msgid "was cancelled by the practice."
+msgstr "fue cancelada por el consultorio."
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_reschedule
+msgid "You already have a new appointment on"
+msgstr "Ya tienes una nueva cita el"
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_reschedule
+msgid "The nearest free times"
+msgstr "Los horarios libres más cercanos"
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_reschedule
+msgid "None suits you? Choose any other free time"
+msgstr "¿Ninguno te sirve? Elige cualquier otro horario libre"
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_reschedule
+msgid "Choose your new time here: %(url)s"
+msgstr "Elige tu nuevo horario aquí: %(url)s"
