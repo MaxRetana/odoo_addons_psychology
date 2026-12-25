@@ -76,26 +76,24 @@
         <field name="model">res.config.settings</field>
         <field name="inherit_id" ref="base.res_config_settings_view_form" />
         <field name="arch" type="xml">
-            <xpath expr="//form" position="inside">
-                <app string="Psychology" name="psychology_reminder" groups="base.group_system">
-                    <block title="Appointment reminders" name="reminders">
-                        <setting string="When" help="Hours before the appointment. Zero disables the automatic reminders.">
-                            <field name="reminder_hours" />
-                        </setting>
-                        <setting string="WhatsApp Cloud API" help="Leave empty to use email only. The approved template receives the date, the time and the company name.">
-                            <div class="content-group">
-                                <label for="whatsapp_phone_number_id" />
-                                <field name="whatsapp_phone_number_id" />
-                                <label for="whatsapp_token" />
-                                <field name="whatsapp_token" password="True" />
-                                <label for="whatsapp_template" />
-                                <field name="whatsapp_template" />
-                                <label for="whatsapp_template_lang" />
-                                <field name="whatsapp_template_lang" />
-                            </div>
-                        </setting>
-                    </block>
-                </app>
+            <xpath expr="//app[@name='psychology_appointment']" position="inside">
+                <block title="Appointment reminders" name="reminders">
+                    <setting string="When" help="Hours before the appointment. Zero disables the automatic reminders.">
+                        <field name="reminder_hours" />
+                    </setting>
+                    <setting string="WhatsApp Cloud API" help="Leave empty to use email only. The approved template receives the date, the time and the company name.">
+                        <div class="content-group">
+                            <label for="whatsapp_phone_number_id" />
+                            <field name="whatsapp_phone_number_id" />
+                            <label for="whatsapp_token" />
+                            <field name="whatsapp_token" password="True" />
+                            <label for="whatsapp_template" />
+                            <field name="whatsapp_template" />
+                            <label for="whatsapp_template_lang" />
+                            <field name="whatsapp_template_lang" />
+                        </div>
+                    </setting>
+                </block>
             </xpath>
         </field>
     </record>

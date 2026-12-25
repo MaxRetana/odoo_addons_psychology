@@ -14,5 +14,6 @@
         "security/ir.model.access.csv",
         "wizards/psychology_appointment_wizard_views.xml",
         "views/psychology_appointment_views.xml",
+        "views/res_config_settings_views.xml",
     ],
 }

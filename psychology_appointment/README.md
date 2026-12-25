@@ -13,7 +13,8 @@ Add the repository to the addons path and install *Psychology Appointments*.
 2. Book in *Psychology > Agenda*. The therapist defaults to the patient's one.
 3. Use *Repeat* to book the following weeks.
 4. Close each appointment with *Done*, *No-show* or *Cancel Appointment*.
-   A cancellation with less than 24 hours of notice is flagged as late.
+   A cancellation with less notice than the company's tolerance (*Settings >
+   Psychology > Cancellations*, in hours, 24 by default) is flagged as late.
 
 Reception manages every appointment. A therapist sees their own agenda and can
 only change the status.
@@ -22,7 +23,6 @@ only change the status.
 
 - Calendar events only say "Appointment": patient data stays in this module.
 - Changes to the event must be made from the appointment.
-- The 24 hour notice for late cancellations is fixed.
 - Repetitions are created up front (up to 52), there is no open-ended series.
 - Changing a whole series to another time is not supported: cancel and book again.
 

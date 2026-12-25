@@ -100,6 +100,49 @@ class TestPsychologyAppointment(TransactionCase):
         self._wizard("psychology.appointment.cancel", reason="Late").action_apply()
         self.assertTrue(self.appointment.late_cancel)
 
+    def test_cancellation_tolerance_default_is_one_day(self):
+        self.assertEqual(self.env.company.cancel_tolerance_hours, 24)
+
+    def _cancel_in(self, hours_ahead):
+        appointment = self._book(self.start + timedelta(days=30))
+        appointment.start = fields.Datetime.now() + timedelta(hours=hours_ahead)
+        wizard = self.env["psychology.appointment.cancel"].create(
+            {"appointment_id": appointment.id, "reason": "x"}
+        )
+        wizard.action_apply()
+        return appointment
+
+    def test_tolerance_in_hours_shorter_than_a_day(self):
+        self.env.company.cancel_tolerance_hours = 2
+        self.assertFalse(self._cancel_in(3).late_cancel)
+        self.assertTrue(self._cancel_in(1).late_cancel)
+
+    def test_tolerance_longer_than_a_day(self):
+        self.env.company.cancel_tolerance_hours = 72
+        self.assertTrue(self._cancel_in(48).late_cancel)
+        self.assertFalse(self._cancel_in(80).late_cancel)
+
+    def test_tolerance_zero_never_late(self):
+        self.env.company.cancel_tolerance_hours = 0
+        self.assertFalse(self._cancel_in(1).late_cancel)
+
+    def test_tolerance_cannot_be_negative(self):
+        with self.assertRaises(ValidationError):
+            self.env.company.cancel_tolerance_hours = -1
+
+    def test_changing_tolerance_keeps_past_cancellations(self):
+        cancelled = self._cancel_in(12)
+        self.assertTrue(cancelled.late_cancel)
+        self.env.company.cancel_tolerance_hours = 1
+        self.assertTrue(cancelled.late_cancel)
+
+    def test_tolerance_in_settings(self):
+        settings = self.env["res.config.settings"].create(
+            {"cancel_tolerance_hours": 6}
+        )
+        settings.execute()
+        self.assertEqual(self.env.company.cancel_tolerance_hours, 6)
+
     def test_repeat_and_cancel_series(self):
         self._wizard("psychology.appointment.repeat", count=3).action_apply()
         series = self.env["psychology.appointment"].search(
