@@ -134,17 +134,16 @@ class PsychologyReceipt(models.Model):
         """
         self.ensure_one()
         receipt = self.sudo()
-        attachment = self.env["ir.attachment"].sudo().create(
-            {
-                "name": receipt.filename or self.env._("Receipt"),
-                "datas": receipt.file,
-                "res_model": self._name,
-                "res_id": self.id,
-            }
-        )
+        # "attachments" and not "attachment_ids": the latter are ignored when the
+        # one who posts is a portal user, which is who uploads from the portal.
         receipt.message_post(
             body=self.env._("Payment receipt uploaded."),
-            attachment_ids=attachment.ids,
+            attachments=[
+                (
+                    receipt.filename or self.env._("Receipt"),
+                    base64.b64decode(receipt.file),
+                )
+            ],
             message_type="comment",
             subtype_xmlid="mail.mt_note",
             author_id=self.env.user.partner_id.id,
