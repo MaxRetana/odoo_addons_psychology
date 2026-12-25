@@ -1,0 +1,125 @@
+import base64
+from datetime import date
+
+from odoo import http
+from odoo.exceptions import AccessError, ValidationError
+from odoo.tests import HttpCase, new_test_user, tagged
+
+PNG = base64.b64encode(
+    base64.b64decode(
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAA"
+        "BQABh6FO1AAAAABJRU5ErkJggg=="
+    )
+).decode()
+
+
+@tagged("post_install", "-at_install")
+class TestPsychologyPortal(HttpCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.therapist = new_test_user(
+            cls.env, "psy_therapist", groups="psychology_base.group_therapist"
+        )
+        cls.adult, cls.parent, cls.stranger = (
+            new_test_user(cls.env, login, groups="base.group_portal")
+            for login in ("portal_adult", "portal_parent", "portal_stranger")
+        )
+        cls.env.company.resource_calendar_id.tz = "America/Mexico_City"
+        patients = cls.env["psychology.patient"]
+        cls.patient = patients.create(
+            {"partner_id": cls.adult.partner_id.id, "therapist_id": cls.therapist.id}
+        )
+        today = date.today()
+        cls.child = patients.create(
+            {
+                "name": "Test Child",
+                "birthdate": today.replace(year=today.year - 8, day=1),
+                "guardian_ids": cls.parent.partner_id.ids,
+                "therapist_id": cls.therapist.id,
+            }
+        )
+        template = cls.env["psychology.consent.template"].create(
+            {"name": "Privacy", "kind": "privacy", "body": "<p>x</p>", "approved": True}
+        )
+        cls.consent = cls.env["psychology.consent"].create(
+            {"patient_id": cls.patient.id, "template_id": template.id}
+        )
+
+    def _slots(self, patient=None):
+        return self.env["psychology.appointment"]._portal_slots(patient or self.patient)
+
+    def test_who_acts_for_whom(self):
+        patients = self.env["psychology.patient"]
+        self.assertEqual(patients._portal_patients(self.adult.partner_id), self.patient)
+        self.assertEqual(patients._portal_patients(self.parent.partner_id), self.child)
+        self.assertFalse(patients._portal_patients(self.stranger.partner_id))
+
+    def test_no_direct_access_for_portal(self):
+        for model in ("psychology.patient", "psychology.appointment"):
+            with self.assertRaises(AccessError):
+                self.env[model].with_user(self.adult).search([])
+
+    def test_book_a_free_slot_once(self):
+        slot = self._slots()[0]
+        appointments = self.env["psychology.appointment"]
+        appointment = appointments._portal_book(self.patient, slot)
+        self.assertEqual(appointment.therapist_id, self.therapist)
+        self.assertEqual(appointment.state, "scheduled")
+        self.assertNotIn(slot, self._slots(self.child))
+        with self.assertRaises(ValidationError):
+            appointments._portal_book(self.child, slot)
+
+    def test_booking_limit(self):
+        appointments = self.env["psychology.appointment"]
+        for slot in self._slots()[:4]:
+            appointments._portal_book(self.patient, slot)
+        with self.assertRaises(ValidationError):
+            appointments._portal_book(self.patient, self._slots()[0])
+
+    def test_book_from_the_page(self):
+        self.authenticate("portal_adult", "portal_adult")
+        slot = self._slots()[0]
+        data = {"start": str(slot), "csrf_token": http.Request.csrf_token(self)}
+        response = self.url_open(
+            "/my/psychology/book", data={**data, "patient_id": self.patient.id}
+        )
+        self.assertIn("booked=1", response.url)
+        self.assertEqual(
+            self.env["psychology.appointment"]
+            .search([("patient_id", "=", self.patient.id)])
+            .start,
+            slot,
+        )
+        # Another person's patient cannot be booked.
+        response = self.url_open(
+            "/my/psychology/book", data={**data, "patient_id": self.child.id}
+        )
+        self.assertEqual(response.status_code, 404)
+
+    def test_sign_from_the_portal(self):
+        url = f"/my/psychology/documents/{self.consent.id}"
+        self.authenticate("portal_stranger", "portal_stranger")
+        for path in (url, f"{url}/pdf"):
+            self.assertEqual(self.url_open(path).status_code, 404)
+        self.authenticate("portal_adult", "portal_adult")
+        self.assertEqual(self.url_open(url).status_code, 200)
+        self.assertIn(
+            "error", self.make_jsonrpc_request(f"{url}/sign", {"signature": ""})
+        )
+        self.make_jsonrpc_request(f"{url}/sign", {"signature": PNG, "name": "x"})
+        self.assertEqual(self.consent.state, "signed")
+        self.assertEqual(self.consent.signer_id, self.adult.partner_id)
+        self.assertEqual(self.consent.recorded_by_id, self.adult)
+        self.assertIn(
+            "error", self.make_jsonrpc_request(f"{url}/sign", {"signature": PNG})
+        )
+
+    def test_pages_render(self):
+        self.authenticate("portal_parent", "portal_parent")
+        for path in ("/my", "/my/psychology/appointments", "/my/psychology/book"):
+            response = self.url_open(path)
+            self.assertEqual(response.status_code, 200, path)
+        self.assertNotIn(
+            self.patient.name, self.url_open("/my/psychology/documents").text
+        )

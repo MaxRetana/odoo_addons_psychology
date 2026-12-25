@@ -1,0 +1,36 @@
+# psychology_portal
+
+## Problema
+Que el paciente, o su tutor, reserve citas, firme documentos y consulte sus
+citas y recibos sin llamar al consultorio.
+
+## Cómo funciona en Odoo
+- El portal es un conjunto de rutas HTTP y plantillas; `portal.signature_form`
+  ya resuelve la firma.
+- Las facturas ya se ven en `/my/invoices`.
+- Las horas hábiles salen de `resource.calendar`.
+
+## Decisiones
+- Los usuarios del portal no tienen permisos sobre los modelos: cada ruta busca
+  con `sudo()` a partir de `_portal_patients`, que decide por quién actúa cada
+  contacto.
+- Un adulto actúa por sí mismo; un menor, por medio de sus tutores. Al cumplir
+  18 años el tutor deja de ver sus datos.
+- La reserva queda como «Programada» para que el consultorio la confirme.
+- La firma desde el portal queda registrada por el usuario del portal.
+- No se instala el módulo de sitio web: con `portal` basta.
+
+## Aprendizajes
+Si un controlador atrapa un error de validación, la operación debe ir dentro de
+un `savepoint`, o lo que alcanzó a guardarse se queda.
+
+## Cómo probar
+    odoo-bin -d pruebas -i psychology_portal --test-enable --test-tags /psychology_portal --stop-after-init
+
+En pantalla: dar acceso de portal a un paciente inventado, entrar con ese
+usuario, reservar y firmar.
+
+## Pendientes
+- Cancelar y reprogramar desde el portal.
+- Horario por terapeuta y sus ausencias.
+- Aviso al reservar.
