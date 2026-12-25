@@ -21,6 +21,14 @@ class PsychologyAppointment(models.Model):
         """Free starts (naive UTC) of the patient's therapist, within the working
         hours of the company, holidays excluded.
         """
+        return [start for start, free in self._portal_schedule(patient) if free]
+
+    @api.model
+    def _portal_schedule(self, patient):
+        """Every hour of the patient's therapist within the working hours as
+        (start, free), start being naive UTC. Only whether the hour is taken is
+        known to the caller: never whose appointment it is.
+        """
         patient = patient.sudo()
         therapist = patient.therapist_id
         calendar = patient.company_id.resource_calendar_id
@@ -48,8 +56,8 @@ class PsychologyAppointment(models.Model):
             if start.minute or start.second or start.microsecond:
                 start = start.replace(minute=0, second=0, microsecond=0) + SLOT
             while start + SLOT <= stop:
-                if not any(a.start < start + SLOT and a.stop > start for a in busy):
-                    slots.append(start)
+                free = not any(a.start < start + SLOT and a.stop > start for a in busy)
+                slots.append((start, free))
                 start += SLOT
         return slots
 
