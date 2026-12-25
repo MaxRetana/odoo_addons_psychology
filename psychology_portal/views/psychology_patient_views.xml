@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="psychology_patient_view_form" model="ir.ui.view">
+        <field name="name">psychology.patient.form.portal</field>
+        <field name="model">psychology.patient</field>
+        <field name="inherit_id" ref="psychology_base.psychology_patient_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <button
+                        name="action_invite_portal"
+                        type="object"
+                        string="Invite to Portal"
+                        groups="psychology_base.group_reception"
+                        invisible="not id"
+                    />
+                </header>
+            </xpath>
+        </field>
+    </record>
+</odoo>

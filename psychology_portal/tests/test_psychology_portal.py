@@ -123,3 +123,57 @@ class TestPsychologyPortal(HttpCase):
         self.assertNotIn(
             self.patient.name, self.url_open("/my/psychology/documents").text
         )
+
+    def _wizard_partners(self, patient, user):
+        action = patient.with_user(user).action_invite_portal()
+        wizard = self.env["portal.wizard"].browse(action["res_id"])
+        return wizard.partner_ids
+
+    def test_reception_invites_the_adult(self):
+        reception = new_test_user(
+            self.env, "psy_reception", groups="psychology_base.group_reception"
+        )
+        partners = self._wizard_partners(self.patient, reception)
+        self.assertEqual(partners, self.adult.partner_id)
+
+    def test_reception_invites_the_guardian_of_a_minor(self):
+        reception = new_test_user(
+            self.env, "psy_reception", groups="psychology_base.group_reception"
+        )
+        partners = self._wizard_partners(self.child, reception)
+        self.assertEqual(partners, self.parent.partner_id)
+        self.assertNotIn(self.child.partner_id, partners)
+
+    def test_only_reception_invites(self):
+        with self.assertRaises(AccessError):
+            self.patient.with_user(self.therapist).action_invite_portal()
+        with self.assertRaises(AccessError):
+            self.patient.with_user(self.adult).action_invite_portal()
+
+    def test_nobody_signs_up_alone(self):
+        scope = self.env["ir.config_parameter"].sudo().get_param(
+            "auth_signup.invitation_scope"
+        )
+        self.assertEqual(scope, "b2b")
+
+    def test_portal_cannot_choose_or_change_the_therapist(self):
+        other = new_test_user(
+            self.env, "psy_other", groups="psychology_base.group_therapist"
+        )
+        with self.assertRaises(AccessError):
+            self.patient.with_user(self.adult).write({"therapist_id": other.id})
+        # Booking always uses the assigned therapist.
+        slots = self._slots()
+        self.assertTrue(slots)
+        booked = self.env["psychology.appointment"]._portal_book(
+            self.patient, slots[0]
+        )
+        self.assertEqual(booked.therapist_id, self.therapist)
+
+    def test_legacy_patient_without_therapist_sees_no_times(self):
+        self.env.cr.execute(
+            "UPDATE psychology_patient SET therapist_id = NULL WHERE id = %s",
+            [self.patient.id],
+        )
+        self.patient.invalidate_recordset()
+        self.assertFalse(self._slots())

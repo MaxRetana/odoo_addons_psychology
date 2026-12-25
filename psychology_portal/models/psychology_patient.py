@@ -1,4 +1,5 @@
 from odoo import api, models
+from odoo.exceptions import AccessError
 
 
 class PsychologyPatient(models.Model):
@@ -18,3 +19,20 @@ class PsychologyPatient(models.Model):
             if p.is_minor
             else p.partner_id == partner
         )
+
+    def action_invite_portal(self):
+        """Open the portal invitation for who acts for the patient: the patient
+        if adult, the guardians if a minor. Nobody registers by themselves.
+        """
+        self.ensure_one()
+        if not self.env.user.has_group("psychology_base.group_reception"):
+            raise AccessError(
+                self.env._("Only reception can give access to the portal.")
+            )
+        targets = self.guardian_ids if self.is_minor else self.partner_id
+        wizard = (
+            self.env["portal.wizard"]
+            .with_context(default_partner_ids=targets.ids)
+            .create({})
+        )
+        return wizard._action_open_modal()

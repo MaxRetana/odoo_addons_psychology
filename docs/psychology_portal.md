@@ -19,6 +19,9 @@ citas y recibos sin llamar al consultorio.
 - La reserva queda como «Programada» para que el consultorio la confirme.
 - La firma desde el portal queda registrada por el usuario del portal.
 - No se instala el módulo de sitio web: con `portal` basta.
+- El paciente nunca se registra solo ni elige terapeuta: recepción lo da de alta
+  y lo invita desde su ficha con el asistente de acceso de `portal` (al tutor si
+  es menor). El registro abierto queda fijado en «solo por invitación».
 
 ## Aprendizajes
 Si un controlador atrapa un error de validación, la operación debe ir dentro de
