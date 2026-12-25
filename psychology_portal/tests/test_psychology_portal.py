@@ -363,7 +363,8 @@ class TestPsychologyPortal(HttpCase):
         self.assertEqual(appointment.therapist_id, self.therapist)
 
     def test_a_failing_notification_keeps_the_booking(self):
-        with patch.object(
+        logger = "odoo.addons.psychology_portal.models.psychology_appointment"
+        with self.assertLogs(logger, "ERROR"), patch.object(
             MailThread, "message_notify", side_effect=RuntimeError("no mail")
         ):
             appointment = self.env["psychology.appointment"]._portal_book(
