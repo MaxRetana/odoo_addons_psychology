@@ -288,3 +288,28 @@ msgstr "Sesiones usadas"
 #: code:addons/psychology_billing/models/psychology_appointment.py:0
 msgid "id"
 msgstr ""
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_appointment.py
+msgid "Say why a no-show or late cancellation is forgiven."
+msgstr "Indica por qué se perdona una inasistencia o cancelación tardía."
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_appointment.py
+msgid "There is a pending payment for the appointment of %s. No new appointment can be made until it is paid."
+msgstr "Hay un pago pendiente de la cita del %s. No se puede agendar otra hasta que se pague."
+
+#. module: psychology_billing
+#: model_terms:ir.ui.view,arch_db:psychology_billing.psychology_appointment_view_search
+msgid "Pending payment"
+msgstr "Pago pendiente"
+
+#. module: psychology_billing
+#: model_terms:ir.ui.view,arch_db:psychology_billing.psychology_patient_view_form
+msgid "This patient owes a no-show or late cancellation and cannot be given new appointments until it is paid or forgiven."
+msgstr "Este paciente debe una inasistencia o cancelación tardía y no se le pueden agendar citas hasta que se pague o se perdone."
+
+#. module: psychology_billing
+#: model:ir.model.fields,field_description:psychology_billing.field_psychology_appointment__waive_reason
+msgid "Waive reason"
+msgstr "Motivo del perdón"

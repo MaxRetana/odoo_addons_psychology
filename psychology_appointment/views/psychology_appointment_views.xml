@@ -84,6 +84,7 @@
                         </group>
                     </group>
                     <group invisible="state != 'cancelled'">
+                        <field name="cancelled_by" readonly="1" />
                         <field name="cancel_reason" readonly="1" />
                         <field name="cancel_date" readonly="1" />
                         <field name="late_cancel" />

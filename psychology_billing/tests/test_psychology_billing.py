@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 from dateutil.relativedelta import relativedelta
 
 from odoo import Command, fields
-from odoo.exceptions import AccessError, UserError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import new_test_user, tagged
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
@@ -120,3 +120,92 @@ class TestPsychologyBilling(AccountTestInvoicingCommon):
             appointment.read(["price"])
         with self.assertRaises(AccessError):
             self.env["psychology.package"].with_user(self.therapist).search([])
+
+    def _cancel(self, appointment, by="patient", hours_ahead=1):
+        appointment.sudo().start = fields.Datetime.now() + timedelta(hours=hours_ahead)
+        self.env["psychology.appointment.cancel"].with_user(self.reception).create(
+            {"appointment_id": appointment.id, "reason": "x", "cancelled_by": by}
+        ).action_apply()
+        return appointment
+
+    def _no_show(self, appointment):
+        appointment.with_user(self.therapist).action_no_show()
+        return appointment
+
+    def test_late_cancel_by_patient_blocks_new_appointments(self):
+        owed = self._cancel(self._book(0))
+        self.assertTrue(owed.late_cancel)
+        self.assertTrue(owed.sudo().penalty_pending)
+        self.assertEqual(self.patient.sudo()._get_pending_penalties(), owed.sudo())
+        for user in (self.reception, self.therapist):
+            with self.assertRaises(ValidationError):
+                self.env["psychology.appointment"].with_user(user).create(
+                    {"patient_id": self.patient.id, "start": datetime(2031, 1, 6, 9)}
+                )
+
+    def test_no_show_blocks_new_appointments(self):
+        self._no_show(self._book(0))
+        with self.assertRaises(ValidationError):
+            self._book(7)
+
+    def test_series_is_blocked_too(self):
+        appointment = self._book(0)
+        self._no_show(self._book(1))
+        with self.assertRaises(ValidationError):
+            self.env["psychology.appointment.repeat"].with_user(
+                self.reception
+            ).create({"appointment_id": appointment.id, "count": 2}).action_apply()
+
+    def test_cancellations_that_do_not_block(self):
+        # With enough notice, or made by the practice: nothing is owed.
+        self._cancel(self._book(0), hours_ahead=72)
+        self._cancel(self._book(1), by="practice", hours_ahead=1)
+        self.assertFalse(self.patient.sudo()._get_pending_penalties())
+        self._book(2)
+
+    def test_forgiving_with_a_reason_unblocks(self):
+        owed = self._cancel(self._book(0))
+        with self.assertRaises(ValidationError):
+            owed.with_user(self.reception).waived = True
+        owed.with_user(self.reception).write(
+            {"waived": True, "waive_reason": "Emergency"}
+        )
+        self.assertFalse(owed.sudo().penalty_pending)
+        self._book(3)
+
+    def test_only_reception_forgives(self):
+        owed = self._cancel(self._book(0))
+        with self.assertRaises(AccessError):
+            owed.with_user(self.therapist).write({"waived": True})
+
+    def test_paying_unblocks(self):
+        owed = self._cancel(self._book(0))
+        owed.action_create_invoices()
+        self.assertTrue(owed.sudo().penalty_pending)
+        owed.invoice_id.with_user(self.reception).action_post()
+        self.env["account.payment.register"].with_user(self.reception).with_context(
+            active_model="account.move", active_ids=owed.invoice_id.ids
+        ).create({})._create_payments()
+        self.assertFalse(owed.sudo().penalty_pending)
+        self._book(3)
+
+    def test_authorized_payment_unblocks(self):
+        owed = self._cancel(self._book(0))
+        owed.sudo().penalty_paid = True
+        self.assertFalse(owed.sudo().penalty_pending)
+        self._book(3)
+
+    def test_booked_appointments_are_not_touched(self):
+        later = self._book(5)
+        self._no_show(self._book(0))
+        later.with_user(self.reception).action_confirm()
+        self.assertEqual(later.state, "confirmed")
+
+    def test_session_in_a_package_is_not_owed(self):
+        self.env["psychology.package"].with_user(self.reception).create(
+            {"patient_id": self.patient.id, "sessions": 4, "amount": 1600}
+        )
+        covered = self._no_show(self._book(0))
+        self.assertEqual(covered.sudo().billing_state, "package")
+        self.assertFalse(covered.sudo().penalty_pending)
+        self._book(3)

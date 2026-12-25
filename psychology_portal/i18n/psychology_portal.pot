@@ -199,3 +199,9 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:psychology_portal.portal_book
 msgid "Taken"
 msgstr ""
+
+#. module: psychology_portal
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_appointments
+#: model_terms:ir.ui.view,arch_db:psychology_portal.portal_book
+msgid "You have a pending payment, so you cannot book new appointments until it is paid:"
+msgstr ""

@@ -35,6 +35,7 @@ class TestPsychologyReport(TransactionCase):
         appointments[4].write(
             {
                 "state": "cancelled",
+                "cancelled_by": "patient",
                 "cancel_date": appointments[4].start - timedelta(hours=1),
             }
         )

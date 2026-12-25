@@ -10,6 +10,14 @@ Cobrar sesiones sueltas y en paquete, registrar anticipos y cerrar el mes.
   ve importes aunque abra la cita.
 
 ## Decisiones
+- Una inasistencia o cancelación tardía sin pagar (`penalty_pending`) bloquea que
+  se agende al paciente. El bloqueo está en `create`, no en pantallas, así que
+  alcanza a recepción, terapeuta, series y portal. Las citas ya agendadas no se
+  tocan y una sesión cubierta por paquete no se adeuda. Se libera al pagar la
+  factura, al perdonarla con motivo (`waive_reason`) o al autorizar un
+  comprobante (`penalty_paid`).
+- Cancelar pide quién cancela (`cancelled_by`): una cancelación del consultorio
+  nunca es tardía.
 - Sin CFDI por ahora (decidido el 2026-12-15).
 - Se cobran sesiones realizadas, inasistencias y cancelaciones tardías; cada una
   se puede marcar como "No cobrar".

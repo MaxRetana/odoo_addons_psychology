@@ -1,5 +1,9 @@
 from odoo import api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
+
+from odoo.addons.psychology_appointment.models.psychology_appointment import (
+    OPEN_STATES,
+)
 
 RECEPTION = "psychology_base.group_reception"
 # Changes that can move a session in or out of a package.
@@ -18,6 +22,20 @@ class PsychologyAppointment(models.Model):
         groups=RECEPTION,
     )
     waived = fields.Boolean(string="Do not charge", copy=False, groups=RECEPTION)
+    waive_reason = fields.Char(copy=False, groups=RECEPTION)
+    penalty_paid = fields.Boolean(
+        copy=False,
+        readonly=True,
+        groups=RECEPTION,
+        help="The payment of a no-show or late cancellation was authorized.",
+    )
+    penalty_pending = fields.Boolean(
+        compute="_compute_penalty_pending",
+        store=True,
+        groups=RECEPTION,
+        help="A no-show or late cancellation that is still owed. The patient "
+        "cannot be given new appointments until it is paid or forgiven.",
+    )
     package_id = fields.Many2one(
         "psychology.package",
         readonly=True,
@@ -51,6 +69,64 @@ class PsychologyAppointment(models.Model):
             patient = appointment.patient_id
             appointment.price = patient._get_session_price() if patient else 0
 
+    def _is_penalty(self):
+        """Owed because of the patient: no-show or late cancellation."""
+        self.ensure_one()
+        appointment = self.sudo()
+        return appointment.state == "no_show" or (
+            appointment.state == "cancelled" and appointment.late_cancel
+        )
+
+    @api.depends("state", "late_cancel", "penalty_paid", "billing_state")
+    def _compute_penalty_pending(self):
+        for appointment in self:
+            appointment.penalty_pending = (
+                appointment._is_penalty()
+                and not appointment.sudo().penalty_paid
+                and appointment.sudo().billing_state in ("to_invoice", "invoiced")
+            )
+
+    @api.constrains("waived", "waive_reason", "state", "late_cancel")
+    def _check_waive_reason(self):
+        for appointment in self.sudo():
+            if (
+                appointment.waived
+                and appointment._is_penalty()
+                and not appointment.waive_reason
+            ):
+                raise ValidationError(
+                    self.env._("Say why a no-show or late cancellation is forgiven.")
+                )
+
+    @api.model
+    def _check_not_blocked(self, patients):
+        """A patient who owes a no-show or late cancellation gets no new one."""
+        for patient in patients.sudo():
+            owed = self.sudo().search(
+                [("patient_id", "=", patient.id), ("penalty_pending", "=", True)],
+                order="start",
+                limit=1,
+            )
+            if owed:
+                day = fields.Datetime.context_timestamp(patient, owed.start)
+                raise ValidationError(
+                    self.env._(
+                        "There is a pending payment for the appointment of %s. "
+                        "No new appointment can be made until it is paid.",
+                        day.strftime("%Y-%m-%d"),
+                    )
+                )
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        opening = [
+            vals["patient_id"]
+            for vals in vals_list
+            if vals.get("patient_id") and vals.get("state", "scheduled") in OPEN_STATES
+        ]
+        self._check_not_blocked(self.env["psychology.patient"].browse(opening))
+        return super().create(vals_list)
+
     def _is_chargeable(self):
         """Held sessions, no-shows and late cancellations are charged."""
         self.ensure_one()
@@ -82,6 +158,14 @@ class PsychologyAppointment(models.Model):
                 appointment.billing_state = "none"
 
     def write(self, vals):
+        if vals.get("patient_id"):
+            moved = self.filtered(
+                lambda a: a.state in OPEN_STATES and a.patient_id.id != vals["patient_id"]
+            )
+            if moved:
+                self._check_not_blocked(
+                    self.env["psychology.patient"].browse(vals["patient_id"])
+                )
         result = super().write(vals)
         if PACKAGE_TRIGGERS & set(vals):
             self._apply_packages()

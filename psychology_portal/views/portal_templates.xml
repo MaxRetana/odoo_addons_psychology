@@ -58,6 +58,14 @@
                 <h3>Appointments</h3>
                 <a t-if="can_book" href="/my/psychology/book" class="btn btn-primary">Book an appointment</a>
             </div>
+            <div t-if="owed" class="alert alert-warning" role="alert">
+                <p class="mb-1">You have a pending payment, so you cannot book new appointments until it is paid:</p>
+                <ul class="mb-0">
+                    <li t-foreach="owed" t-as="penalty">
+                        <span t-out="local(penalty.start, 'medium')" />
+                    </li>
+                </ul>
+            </div>
             <h5>Upcoming</h5>
             <p t-if="not upcoming">You have no upcoming appointments.</p>
             <t t-else="" t-call="psychology_portal.portal_appointment_table">
@@ -82,8 +90,16 @@
                     <a t-attf-href="/my/psychology/book?patient_id=#{other.id}" t-attf-class="nav-link #{'active' if other == patient else ''}" t-out="other.name" />
                 </li>
             </ul>
-            <p t-if="not has_free">There are no free times. Contact the practice.</p>
-            <form t-if="days" action="/my/psychology/book" method="post">
+            <div t-if="owed" class="alert alert-warning" role="alert">
+                <p class="mb-1">You have a pending payment, so you cannot book new appointments until it is paid:</p>
+                <ul class="mb-0">
+                    <li t-foreach="owed" t-as="penalty">
+                        <span t-out="local(penalty.start, 'medium')" />
+                    </li>
+                </ul>
+            </div>
+            <p t-if="not owed and not has_free">There are no free times. Contact the practice.</p>
+            <form t-if="days and not owed" action="/my/psychology/book" method="post">
                 <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()" />
                 <input type="hidden" name="patient_id" t-att-value="patient.id" />
                 <p class="text-muted">
