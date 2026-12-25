@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="template_privacy" model="psychology.consent.template">
+        <field name="name">Aviso de privacidad (borrador)</field>
+        <field name="kind">privacy</field>
+        <field name="body" type="html">
+            <p><strong>BORRADOR: debe revisarlo un abogado antes de usarse.</strong></p>
+            <p>[NOMBRE DEL RESPONSABLE], con domicilio en [DOMICILIO], es responsable
+            del tratamiento de sus datos personales.</p>
+            <p><strong>Datos que se recaban:</strong> identificación, contacto y datos
+            personales sensibles sobre su salud.</p>
+            <p><strong>Finalidades:</strong> prestar la atención psicológica, integrar
+            el expediente clínico, agendar citas y cobrar el servicio.</p>
+            <p><strong>Transferencias:</strong> [INDICAR O ESCRIBIR QUE NO SE REALIZAN].</p>
+            <p><strong>Derechos:</strong> puede acceder, rectificar, cancelar u oponerse
+            al tratamiento, y revocar este consentimiento, escribiendo a [CONTACTO].</p>
+            <p>Consiento de forma expresa el tratamiento de mis datos personales
+            sensibles.</p>
+        </field>
+    </record>
+
+    <record id="template_treatment" model="psychology.consent.template">
+        <field name="name">Consentimiento informado (borrador)</field>
+        <field name="kind">treatment</field>
+        <field name="body" type="html">
+            <p><strong>BORRADOR: debe revisarlo un abogado antes de usarse.</strong></p>
+            <p>Acepto recibir atención psicológica en [NOMBRE DEL CONSULTORIO].</p>
+            <p>Se me explicó en qué consiste el proceso, sus beneficios y riesgos, la
+            duración de las sesiones, los honorarios y la política de cancelación.</p>
+            <p>La información es confidencial, salvo riesgo para la vida o la
+            integridad de alguna persona, o mandato de autoridad.</p>
+            <p>Puedo suspender la atención en cualquier momento.</p>
+        </field>
+    </record>
+</odoo>
