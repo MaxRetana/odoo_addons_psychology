@@ -438,6 +438,20 @@ class TestPsychologyBilling(AccountTestInvoicingCommon):
         self.assertEqual(receipt.state, "rejected")
         self.assertEqual(receipt.sudo().log_ids[-1].reason, "Wrong amount")
 
+    def test_each_step_closes_the_activities_it_answers(self):
+        def open_for(receipt):
+            return receipt.sudo().activity_ids.user_id
+
+        receipt = self._owed_receipt()
+        self.assertIn(self.reception, open_for(receipt))
+        receipt.with_user(self.reception).action_reception_approve()
+        self.assertEqual(open_for(receipt), self.therapist)
+        receipt.with_user(self.therapist).action_approve()
+        self.assertFalse(open_for(receipt))
+        rejected = self._owed_receipt()
+        rejected.with_user(self.reception).action_reject("Blurry")
+        self.assertFalse(open_for(rejected))
+
     def test_reviewed_receipts_and_the_log_are_final(self):
         receipt = self._owed_receipt()
         self._approve_fully(receipt)

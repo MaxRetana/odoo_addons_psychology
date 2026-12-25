@@ -14,7 +14,7 @@
    Only reception and the patient's therapist can see it, and the file also
    shows in the chatter of the receipt, with its preview. It is reviewed in two
    steps, in order: reception approves, then the patient's therapist approves
-   (nobody can approve both). Each step is told by an activity. When both
+   (nobody can approve both). Each step is told by an activity, which is closed when that step is taken. When both
    approve, the payment counts as paid and the patient can book again; if one
    rejects, with a reason, the patient is told and can upload another. The log
    of who did what cannot be changed, and a reviewed receipt cannot be edited or

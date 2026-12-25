@@ -494,3 +494,8 @@ msgstr "Bitácora"
 #: code:addons/psychology_billing/models/psychology_receipt.py
 msgid "Payment receipt uploaded."
 msgstr "Comprobante de pago subido."
+
+#. module: psychology_billing
+#: code:addons/psychology_billing/models/psychology_receipt.py
+msgid "Reviewed in the receipt flow."
+msgstr "Revisado en el flujo del comprobante."

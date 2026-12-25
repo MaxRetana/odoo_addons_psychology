@@ -186,6 +186,7 @@ class PsychologyReceipt(models.Model):
                 {"state": "reception_approved", "reception_user_id": self.env.user.id}
             )
             receipt._log("reception_approved")
+            receipt._close_activities()
             receipt._notify_therapist()
 
     def action_approve(self):
@@ -205,6 +206,7 @@ class PsychologyReceipt(models.Model):
                 )
             receipt._flow({"state": "approved", "therapist_user_id": self.env.user.id})
             receipt._log("approved")
+            receipt._close_activities()
             # What the patient owed is now paid: they can book again.
             receipt.sudo().appointment_ids.penalty_paid = True
             receipt._notify_patient(
@@ -227,12 +229,20 @@ class PsychologyReceipt(models.Model):
                 raise UserError(self.env._("Say why the receipt is rejected."))
             receipt._flow({"state": "rejected", "reject_reason": reason})
             receipt._log("rejected", reason)
+            receipt._close_activities()
             receipt._notify_patient(
                 self.env._("Your receipt was rejected"),
                 self.env._(
                     "Your receipt was rejected: %s. You can upload another one.", reason
                 ),
             )
+
+    def _close_activities(self):
+        """What was asked of the reviewers is done once a step is taken."""
+        self.ensure_one()
+        self.sudo().activity_ids._action_done(
+            feedback=self.env._("Reviewed in the receipt flow.")
+        )
 
     def _notify_reception(self):
         self.ensure_one()
