@@ -1,0 +1,25 @@
+# psychology_billing
+
+## Problema
+Cobrar sesiones sueltas y en paquete, registrar anticipos y cerrar el mes.
+
+## Cómo funciona en Odoo
+- Las facturas son `account.move`; los anticipos son pagos sin factura y el
+  saldo sale de `credit - debit` del contacto.
+- Los campos con `groups` no existen para los demás roles: así el terapeuta no
+  ve importes aunque abra la cita.
+
+## Decisiones
+- Sin CFDI por ahora (decidido el 2026-12-15).
+- Se cobran sesiones realizadas, inasistencias y cancelaciones tardías; cada una
+  se puede marcar como "No cobrar".
+- Una factura borrador por pagador; la de un menor va al tutor.
+- Recepción recibe el acceso de Facturación de Odoo.
+
+## Cómo probar
+    odoo-bin -d pruebas -i psychology_billing --test-enable --test-tags /psychology_billing --stop-after-init
+
+## Pendientes
+- Definir impuestos con el contador (los productos van sin impuesto).
+- Los paquetes no vencen y no cubren sesiones anteriores a su creación.
+- Revisión visual de la interfaz.
