@@ -1,11 +1,17 @@
+import logging
 from datetime import UTC, timedelta
+
+from markupsafe import Markup
 
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.tools import format_datetime
 
 from odoo.addons.psychology_appointment.models.psychology_appointment import (
     OPEN_STATES,
 )
+
+_logger = logging.getLogger(__name__)
 
 BOOKING_DAYS = 14
 NOTICE_HOURS = 24
@@ -81,7 +87,7 @@ class PsychologyAppointment(models.Model):
             )
         if start not in self._portal_slots(patient):
             raise ValidationError(self.env._("That time is no longer available."))
-        return (
+        appointment = (
             self.sudo()
             .with_company(patient.company_id)
             .create(
@@ -92,3 +98,40 @@ class PsychologyAppointment(models.Model):
                 }
             )
         )
+        appointment._portal_notify_booking()
+        return appointment
+
+    def _portal_notify_booking(self):
+        """Tell reception and the therapist about a booking made by the patient.
+        Only who, when and with whom: nothing clinical. A failing notification
+        must never undo the booking.
+        """
+        self.ensure_one()
+        appointment = self.sudo()
+        calendar = appointment.company_id.resource_calendar_id
+        when = format_datetime(
+            self.env, appointment.start, tz=calendar.tz or None, dt_format="medium"
+        )
+        reception = (
+            self.env.ref("psychology_base.group_reception")
+            .sudo()
+            .all_user_ids.filtered(
+                lambda u: appointment.company_id in u.company_ids and not u.share
+            )
+        )
+        recipients = (reception | appointment.therapist_id).partner_id
+        body = self.env._(
+            "%(patient)s booked an appointment with %(therapist)s for %(when)s.",
+            patient=appointment.patient_id.name,
+            therapist=appointment.therapist_id.name,
+            when=when,
+        )
+        try:
+            with self.env.cr.savepoint():
+                self.env["mail.thread"].sudo().message_notify(
+                    partner_ids=recipients.ids,
+                    subject=self.env._("New appointment booked"),
+                    body=Markup("<p>%s</p>") % body,
+                )
+        except Exception:  # noqa: BLE001
+            _logger.exception("Could not notify the booking %s", appointment.id)

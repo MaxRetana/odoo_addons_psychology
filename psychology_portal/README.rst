@@ -23,7 +23,9 @@ Usage
    - **Appointments**: see them and book one hour with their therapist, from 24
      hours to 14 days ahead, with at most 4 upcoming ones. The booking page shows
      the therapist's whole schedule: free hours in green, taken hours in grey.
-     Taken hours show only the time, never who or why.
+     Taken hours show only the time, never who or why. Booking tells reception
+     and the patient's therapist (inbox and email, according to each user's
+     preference), with who, when and with whom, nothing clinical.
      A patient with a pending payment sees it and cannot book until it is paid;
      there they upload the receipt of the transfer (JPG, PNG or PDF, up to 5 MB)
      and follow its status.
@@ -39,7 +41,6 @@ Known limitations
   events are not considered. No room is assigned.
 - Two bookings sent at the very same instant could take the same time.
 - The limits (1 hour, 24 hours, 14 days, 4 appointments) are not configurable.
-- No notification is sent when an appointment is booked.
 
 Support
 -------

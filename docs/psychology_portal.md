@@ -20,6 +20,9 @@ citas y recibos sin llamar al consultorio.
   horas libres en verde y ocupadas en gris. `_portal_schedule` devuelve solo
   (hora, libre): de una hora ocupada el portal no recibe paciente, motivo ni
   consultorio, así que no hay forma de que se filtren en la plantilla.
+- Al reservar se avisa a recepción y al terapeuta con `message_notify` (bandeja o
+  correo según cada usuario), sin colgarlo de la cita para no abrir su chatter.
+  Si el aviso falla se registra y la reserva se conserva.
 - La reserva queda como «Programada» para que el consultorio la confirme.
 - La firma desde el portal queda registrada por el usuario del portal.
 - No se instala el módulo de sitio web: con `portal` basta.

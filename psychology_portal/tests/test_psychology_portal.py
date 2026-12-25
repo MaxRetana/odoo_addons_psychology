@@ -1,9 +1,12 @@
 import base64
 from datetime import date, timedelta
+from unittest.mock import patch
 
 from odoo import fields, http
 from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import HttpCase, new_test_user, tagged
+
+from odoo.addons.mail.models.mail_thread import MailThread
 
 PNG = base64.b64encode(
     base64.b64decode(
@@ -332,3 +335,40 @@ class TestPsychologyPortal(HttpCase):
         self.authenticate("portal_stranger", "portal_stranger")
         for method in (self.url_open("/my/psychology/receipts?patient_id=%s" % self.child.id),):
             self.assertEqual(method.status_code, 404)
+
+    def _booking_messages(self):
+        return self.env["mail.message"].search(
+            [("subject", "=", "New appointment booked")]
+        )
+
+    def test_booking_tells_reception_and_the_therapist(self):
+        reception = new_test_user(
+            self.env, "psy_reception", groups="psychology_base.group_reception"
+        )
+        other = new_test_user(
+            self.env, "psy_other", groups="psychology_base.group_therapist"
+        )
+        before = self._booking_messages()
+        appointment = self.env["psychology.appointment"]._portal_book(
+            self.patient, self._slots()[0]
+        )
+        [message] = self._booking_messages() - before
+        recipients = message.partner_ids
+        self.assertIn(reception.partner_id, recipients)
+        self.assertIn(self.therapist.partner_id, recipients)
+        # The therapist of somebody else is not told, and neither is the patient.
+        self.assertNotIn(other.partner_id, recipients)
+        self.assertNotIn(self.adult.partner_id, recipients)
+        self.assertIn(self.patient.name, message.body)
+        self.assertEqual(appointment.therapist_id, self.therapist)
+
+    def test_a_failing_notification_keeps_the_booking(self):
+        logger = "odoo.addons.psychology_portal.models.psychology_appointment"
+        with self.assertLogs(logger, "ERROR"), patch.object(
+            MailThread, "message_notify", side_effect=RuntimeError("no mail")
+        ):
+            appointment = self.env["psychology.appointment"]._portal_book(
+                self.patient, self._slots()[0]
+            )
+        self.assertTrue(appointment.exists())
+        self.assertEqual(appointment.state, "scheduled")
